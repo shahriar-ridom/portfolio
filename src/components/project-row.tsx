@@ -8,8 +8,18 @@ import { StatusBadge } from "./status-badge";
 const linkClass =
   "inline-flex items-center gap-1.5 text-[0.95rem] text-ink underline decoration-line-strong underline-offset-4 transition-colors hover:decoration-ink";
 
-export function ProjectRow({ project, index }: { project: Project; index: number }) {
+export function ProjectRow({
+  project,
+  index,
+  headingLevel = 3,
+}: {
+  project: Project;
+  index: number;
+  /** Keep the outline unbroken: h3 under a section h2, h2 directly under a page h1. */
+  headingLevel?: 2 | 3;
+}) {
   const flip = index % 2 === 1;
+  const Heading = headingLevel === 2 ? "h2" : "h3";
   return (
     <article className="group grid [contain-intrinsic-size:auto_560px] [content-visibility:auto] items-center gap-6 border-t border-line py-10 first:border-t-0 md:grid-cols-2 md:gap-14">
       <div className={flip ? "md:order-2" : ""}>
@@ -17,11 +27,11 @@ export function ProjectRow({ project, index }: { project: Project; index: number
       </div>
       <div className="max-w-md">
         <StatusBadge status={project.status} />
-        <h3 className="mt-4 text-[1.75rem] font-semibold leading-tight tracking-tight text-ink">
+        <Heading className="mt-4 text-[1.75rem] font-semibold leading-tight tracking-tight text-ink">
           <Link href={`/projects/${project.slug}`} className="underline-offset-4 hover:underline">
             {project.name}
           </Link>
-        </h3>
+        </Heading>
         <p className="mt-2 text-[1.02rem] leading-relaxed text-ink-soft">{project.description}</p>
         <ul className="mt-4 flex flex-wrap gap-x-3 gap-y-1 text-sm text-ink-soft" aria-label="Technologies">
           {project.tech.map((t, i) => (

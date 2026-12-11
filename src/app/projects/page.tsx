@@ -8,7 +8,7 @@ import { socials } from "@/data/profile";
 
 export const metadata: Metadata = pageMetadata({
   title: "Projects",
-  description: "Native Linux apps, Rust tools, and web projects by Shahriar: desktop tools, experiments, and web apps.",
+  description: "Web apps, native Linux apps and Rust tools built by Shahriar Ridom.",
   path: "/projects",
 });
 
@@ -29,7 +29,7 @@ export default async function ProjectsPage() {
         {projects.length === 0 ? (
           <p className="border-t border-line py-10 text-ink-soft">Nothing here yet. Check back soon.</p>
         ) : (
-          projects.map((p, i) => <ProjectRow key={p.slug} project={p} index={i} />)
+          projects.map((p, i) => <ProjectRow key={p.slug} project={p} index={i} headingLevel={2} />)
         )}
       </div>
       <p className="mt-4 text-center text-[0.95rem] text-ink-soft">

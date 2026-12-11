@@ -115,12 +115,13 @@
     animation: slide 0.7s cubic-bezier(0.2, 0.7, 0.2, 1) both;
     animation-delay: var(--delay, 0ms);
   }
+  /* Ambient motion plays once and stops within 5 seconds (WCAG 2.2.2 Pause, Stop, Hide),
+     so nothing keeps moving next to text people are reading. */
   .animate-float {
-    animation: float 6s ease-in-out infinite;
-    will-change: transform;
+    animation: float 4s ease-in-out 1;
   }
   .animate-drift {
-    animation: drift 5s ease-in-out infinite;
+    animation: drift 3s ease-in-out 1;
     animation-delay: var(--delay, 0ms);
   }
 }

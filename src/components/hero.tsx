@@ -14,7 +14,7 @@ export function Hero() {
           className="animate-slide mt-3 text-[2.4rem] font-semibold leading-[1.12] tracking-tight text-ink sm:text-[2.85rem]"
           style={{ ["--delay" as string]: "140ms" }}
         >
-          I Build Things for the Digital World.
+          {profile.headline}
         </h1>
         <p
           className="animate-rise mt-5 text-[1.05rem] leading-relaxed text-ink-soft"
@@ -27,16 +27,16 @@ export function Hero() {
           style={{ ["--delay" as string]: "340ms" }}
         >
           <Link
-            href="/#projects"
+            href="/contact"
             className="rounded-full border border-ink px-6 py-2.5 text-[0.95rem] text-ink transition-[background-color,color,transform] duration-300 hover:bg-ink hover:text-white active:scale-[0.97]"
           >
-            Explore My Work
+            Get your store checked
           </Link>
           <Link
-            href="/contact"
+            href="/#services"
             className="text-[0.95rem] text-ink-soft underline decoration-line-strong underline-offset-4 transition-colors hover:text-ink hover:decoration-ink"
           >
-            Get in Touch
+            See how it works
           </Link>
         </div>
       </div>

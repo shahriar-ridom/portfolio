@@ -11,8 +11,8 @@ export const personSchema = {
   url: siteUrl,
   email: `mailto:${profile.email}`,
   description: profile.summary,
-  jobTitle: "Software developer",
-  knowsAbout: ["Rust", "Linux", "GTK", "Systems programming", "TypeScript", "Next.js"],
+  jobTitle: "Web accessibility developer",
+  knowsAbout: ["Web accessibility", "WCAG 2.2", "Next.js", "React", "TypeScript", "Rust", "Linux", "GTK"],
   sameAs: [socials.github.href, socials.linkedin.href],
 };
 
@@ -46,10 +46,28 @@ const projectList = (projects: Project[]) => ({
   })),
 });
 
+/** The accessibility service offered on the home page. */
+export const serviceSchema = {
+  "@type": "Service",
+  "@id": `${siteUrl}/#service`,
+  name: "Accessibility fixes for Next.js and React online stores",
+  serviceType: "Web accessibility audit and remediation",
+  description: profile.siteDescription,
+  provider: { "@id": personId },
+  areaServed: ["United States", "European Union"],
+  url: `${siteUrl}/#services`,
+};
+
 /** Person + project list. Used by the home page and /projects. */
 export const projectsSchema = (projects: Project[]) => ({
   "@context": "https://schema.org",
   "@graph": [personSchema, projectList(projects)],
+});
+
+/** Home page: person, service and project list. */
+export const homeSchema = (projects: Project[]) => ({
+  "@context": "https://schema.org",
+  "@graph": [personSchema, serviceSchema, projectList(projects)],
 });
 
 export const aboutSchema = {

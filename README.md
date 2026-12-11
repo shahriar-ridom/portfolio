@@ -1,6 +1,6 @@
 # Shahriar Ridom's Portfolio
 
-A personal website where I show the software I build, say a little about who I am, and let people get in touch.
+A personal website where I offer accessibility fixes for online stores built with Next.js and React, show the software I build, and let people get in touch.
 
 It is a clean, light, minimalist site with hand-drawn line art. It is fast, works well with a keyboard and screen readers, and is easy for me to update without touching code.
 
@@ -8,7 +8,7 @@ It is a clean, light, minimalist site with hand-drawn line art. It is fast, work
 
 Visitors can:
 
-- **Home (`/`)**: meet me and see my featured projects.
+- **Home (`/`)**: meet me, read what the accessibility service covers (`/#services`), and see my featured projects.
 - **Projects (`/projects`)**: browse everything I've built. Each project also has its own page (`/projects/<name>`) with a description, the tech used, its status, and links to the source code and live demo.
 - **About (`/about`)**: read how I work, what I'm interested in, and the tools I use.
 - **Contact (`/contact`)**: send me a message through a form that is delivered straight to my inbox.

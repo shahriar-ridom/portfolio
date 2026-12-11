@@ -10,7 +10,7 @@ import { about, profile, socials } from "@/data/profile";
 export const metadata: Metadata = pageMetadata({
   title: "About",
   description:
-    "About Shahriar: a developer building native Linux apps, Rust tools and web projects. How I work, what I'm into, and the tools I use.",
+    "About Shahriar: a Next.js developer who makes online stores accessible, and builds native Linux apps and Rust tools on the side. How I work, what I'm into, and the tools I use.",
   path: "/about",
 });
 
@@ -93,9 +93,9 @@ export default function AboutPage() {
 
         <section aria-labelledby="work-together" className="border-t border-line pt-10">
           <h2 id="work-together" className="text-[1.5rem] font-semibold tracking-tight text-ink">
-            Want to work together?
+            Want your store checked?
           </h2>
-          <p className="mt-2 text-ink-soft">Tell me about your project or idea.</p>
+          <p className="mt-2 text-ink-soft">Tell me about your store and what it&apos;s built with.</p>
           <Link
             href="/contact"
             className="mt-5 inline-block rounded-full border border-ink px-6 py-2.5 text-[0.95rem] text-ink transition-[background-color,color,transform] duration-300 hover:bg-ink hover:text-white active:scale-[0.97]"

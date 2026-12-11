@@ -97,10 +97,10 @@ export function ContactForm() {
         </Field>
       </div>
       <Field id="subject" label="Subject" error={errors.subject}>
-        <input {...props("subject")} defaultValue={v?.subject} maxLength={contactLimits.subject} className={inputClass} placeholder="What's this about?" />
+        <input {...props("subject")} defaultValue={v?.subject} maxLength={contactLimits.subject} className={inputClass} placeholder="For example: accessibility check for my store" />
       </Field>
       <Field id="message" label="Message" error={errors.message}>
-        <textarea {...props("message")} defaultValue={v?.message} rows={6} maxLength={contactLimits.message} className={`${inputClass} resize-y`} placeholder="Tell me a bit about your idea or question." />
+        <textarea {...props("message")} defaultValue={v?.message} rows={6} maxLength={contactLimits.message} className={`${inputClass} resize-y`} placeholder="Your store's address, what it's built with, and what you'd like checked." />
       </Field>
 
       {/* honeypot */}
