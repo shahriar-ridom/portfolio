@@ -9,7 +9,7 @@ export function SiteHeader() {
     <header className="grid grid-cols-[1fr_auto] items-center gap-y-4 pt-6 sm:pt-8 lg:grid-cols-[1fr_auto_1fr]">
       <Link
         href="/"
-        className="col-start-1 row-start-1 justify-self-start whitespace-nowrap text-[1.3rem] font-semibold tracking-tight text-ink sm:text-[1.45rem]"
+        className="col-start-1 row-start-1 justify-self-start whitespace-nowrap text-[1.15rem] font-semibold tracking-tight text-ink sm:text-[1.45rem]"
       >
         {profile.fullName}
       </Link>
@@ -38,7 +38,7 @@ export function SiteHeader() {
 
       <Link
         href="/contact"
-        className={`${button.primary} col-start-2 row-start-1 min-h-10 justify-self-end px-5 py-2 text-[0.95rem] lg:col-start-3`}
+        className={`${button.compact} col-start-2 row-start-1 justify-self-end lg:col-start-3`}
       >
         Get in touch
       </Link>

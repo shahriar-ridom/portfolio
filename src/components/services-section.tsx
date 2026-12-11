@@ -100,7 +100,7 @@ export function ProcessSection() {
             <li key={s.title} className="relative">
               <span
                 aria-hidden
-                className="absolute -left-[3.65rem] top-0 grid size-10 place-items-center rounded-full border border-line-strong bg-paper text-[0.95rem] font-semibold text-ink"
+                className="absolute -left-[3.78rem] top-0 grid size-10 place-items-center rounded-full border border-line-strong bg-paper text-[0.95rem] font-semibold text-ink"
               >
                 {i + 1}
               </span>
