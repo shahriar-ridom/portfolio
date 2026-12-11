@@ -1,11 +1,10 @@
 import type { Metadata } from "next";
-import { Mail } from "lucide-react";
-import { Github, Linkedin } from "@/components/icons";
 import { ContactForm } from "@/components/contact-form";
 import { JsonLd } from "@/components/json-ld";
 import { pageMetadata } from "@/lib/seo";
 import { contactSchema } from "@/lib/schema";
 import { profile, socials } from "@/data/profile";
+import { eyebrow, textLink } from "@/lib/ui";
 
 export const metadata: Metadata = pageMetadata({
   title: "Contact",
@@ -13,44 +12,43 @@ export const metadata: Metadata = pageMetadata({
   path: "/contact",
 });
 
-const row =
-  "group flex items-center gap-3 py-3 text-ink transition-colors hover:text-ink-soft";
+const next = [
+  "I read your message and look at your store.",
+  "I reply by email with questions, or with a fixed quote and a date.",
+  "Nothing starts, and nothing is charged, until you say yes.",
+];
 
 export default function ContactPage() {
   return (
-    <section aria-labelledby="contact-heading" className="grid gap-12 pb-4 pt-14 md:grid-cols-[0.9fr_1.1fr] md:gap-16 md:pt-20">
+    <div className="grid gap-12 pb-4 pt-12 md:pt-20 lg:grid-cols-[0.85fr_1.15fr] lg:gap-20">
       <JsonLd data={contactSchema} />
-      <div className="max-w-sm">
-        <h1 id="contact-heading" className="text-[2.4rem] font-semibold leading-[1.12] tracking-tight text-ink sm:text-[2.85rem]">
-          Let&apos;s make your store easier to use.
+      <div>
+        <p className={eyebrow}>Contact</p>
+        <h1 className="mt-3 text-[2.6rem] font-semibold leading-[1.05] tracking-[-0.02em] text-ink sm:text-[3.4rem]">
+          Tell me about your store.
         </h1>
-        <p className="mt-5 text-[1.05rem] leading-relaxed text-ink-soft">
-          Send me your store&apos;s address, what it&apos;s built with, and anything customers have had trouble with. I&apos;ll get back to you.
+        <p className="mt-5 max-w-md text-[1.125rem] leading-relaxed text-ink-soft">
+          A few lines are enough to start. You can also email me at{" "}
+          <a className={textLink} href={socials.email.href}>
+            {profile.email}
+          </a>
+          .
         </p>
-        <ul className="mt-8 divide-y divide-line border-y border-line">
-          <li>
-            <a className={row} href={socials.email.href}>
-              <Mail size={19} strokeWidth={1.25} aria-hidden />
-              {profile.email}
-            </a>
-          </li>
-          <li>
-            <a className={row} href={socials.github.href} target="_blank" rel="noreferrer">
-              <Github size={19} strokeWidth={1.25} />
-              GitHub<span className="sr-only"> (opens in a new tab)</span>
-            </a>
-          </li>
-          <li>
-            <a className={row} href={socials.linkedin.href} target="_blank" rel="noreferrer">
-              <Linkedin size={19} strokeWidth={1.25} />
-              LinkedIn<span className="sr-only"> (opens in a new tab)</span>
-            </a>
-          </li>
-        </ul>
+        <h2 className="mt-12 text-[1.25rem] font-semibold tracking-tight text-ink">What happens next</h2>
+        <ol className="mt-4 space-y-4">
+          {next.map((step, i) => (
+            <li key={step} className="flex gap-4">
+              <span aria-hidden className="grid size-8 shrink-0 place-items-center rounded-full border border-line-strong text-[0.9rem] font-semibold text-ink">
+                {i + 1}
+              </span>
+              <span className="pt-0.5 leading-relaxed text-ink">{step}</span>
+            </li>
+          ))}
+        </ol>
       </div>
-      <div className="relative">
+      <div>
         <ContactForm />
       </div>
-    </section>
+    </div>
   );
 }

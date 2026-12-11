@@ -16,15 +16,15 @@ export default function OpenGraphImage() {
           flexDirection: "column",
           justifyContent: "center",
           padding: 96,
-          background: "#ffffff",
-          color: "#353535",
+          background: "#fbfaf7",
+          color: "#15181d",
         }}
       >
-        <div style={{ fontSize: 44, color: "#6a6a6a" }}>{profile.name}</div>
+        <div style={{ fontSize: 44, color: "#4a5160" }}>{profile.fullName}</div>
         <div style={{ fontSize: 88, fontWeight: 600, lineHeight: 1.1, marginTop: 24 }}>
-          I make online stores usable by everyone.
+          {profile.headline}
         </div>
-        <div style={{ fontSize: 34, color: "#6a6a6a", marginTop: 36 }}>
+        <div style={{ fontSize: 34, color: "#4a5160", marginTop: 36 }}>
           Accessibility fixes for Next.js and React stores · WCAG 2.2 AA
         </div>
       </div>

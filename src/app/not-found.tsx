@@ -11,7 +11,7 @@ export default function NotFound() {
         It may have moved or never existed. Try one of these instead.
       </p>
       <ul className="mt-8 flex flex-wrap gap-x-7 gap-y-3 text-ink">
-        {[["/", "Home"], ["/projects", "Projects"], ["/about", "About"], ["/contact", "Contact"]].map(([href, label]) => (
+        {[["/", "Home"], ["/#services", "Services"], ["/projects", "Projects"], ["/about", "About"], ["/contact", "Contact"]].map(([href, label]) => (
           <li key={href}>
             <Link href={href} className="underline decoration-line-strong underline-offset-4 hover:decoration-ink">
               {label}

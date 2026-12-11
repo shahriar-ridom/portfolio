@@ -15,6 +15,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       priority: 0.7,
     })),
     { url: `${siteUrl}/about`, priority: 0.5 },
-    { url: `${siteUrl}/contact`, priority: 0.4 },
+    { url: `${siteUrl}/contact`, priority: 0.6 },
+    { url: `${siteUrl}/accessibility`, priority: 0.3 },
   ];
 }

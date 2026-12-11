@@ -1,8 +1,11 @@
 import type { Metadata } from "next";
+import { CtaBand } from "@/components/cta-band";
+import { FaqSection } from "@/components/faq-section";
 import { Hero } from "@/components/hero";
 import { JsonLd } from "@/components/json-ld";
-import { ProjectsSection } from "@/components/projects-section";
-import { ServicesSection } from "@/components/services-section";
+import { ReportSection } from "@/components/report-section";
+import { ProcessSection, ServicesSection, WhySection } from "@/components/services-section";
+import { WorkSection } from "@/components/work-section";
 import { getProjects } from "@/db/queries";
 import { pageMetadata } from "@/lib/seo";
 import { homeSchema } from "@/lib/schema";
@@ -21,8 +24,13 @@ export default async function Home() {
     <>
       <JsonLd data={homeSchema(projects)} />
       <Hero />
+      <WhySection />
       <ServicesSection />
-      <ProjectsSection />
+      <ProcessSection />
+      <ReportSection />
+      <WorkSection />
+      <FaqSection />
+      <CtaBand />
     </>
   );
 }

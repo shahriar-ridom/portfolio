@@ -15,14 +15,15 @@ export const metadata: Metadata = pageMetadata({
 export default async function ProjectsPage() {
   const projects = await getProjects();
   return (
-    <section aria-labelledby="projects-page-heading" className="pt-14 md:pt-20">
+    <section aria-labelledby="projects-page-heading" className="pt-12 md:pt-20">
       <JsonLd data={projectsSchema(projects)} />
       <div className="max-w-xl">
-        <h1 id="projects-page-heading" className="text-[2.4rem] font-semibold leading-[1.12] tracking-tight text-ink sm:text-[2.85rem]">
+        <h1 id="projects-page-heading" className="text-[2.6rem] font-semibold leading-[1.05] tracking-[-0.02em] text-ink sm:text-[3.4rem]">
           Projects.
         </h1>
-        <p className="mt-4 text-[1.05rem] text-ink-soft">
-          Everything I&apos;ve built and kept: desktop tools, experiments, and web apps.
+        <p className="mt-5 text-[1.125rem] leading-relaxed text-ink-soft">
+          Software I build outside client work: native Linux tools, experiments and web apps. They show how I write
+          and structure code.
         </p>
       </div>
       <div className="mt-10">

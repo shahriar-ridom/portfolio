@@ -3,93 +3,192 @@ export const profile = {
   fullName: "Shahriar Ridom",
   role: "Accessibility fixes for Next.js and React stores",
   email: "info@ridom.dev",
-  intro: "Hello, I'm Shahriar.",
-  headline: "I make online stores usable by everyone.",
+  location: "Bangladesh (UTC+6)",
+  headline: "Your store, usable by every customer.",
   summary:
-    "I find and fix accessibility problems in the code of online stores built with Next.js and React, so customers who use a screen reader, a keyboard or zoom can browse, choose and check out. Every fix is checked against WCAG 2.2 AA.",
+    "I find what stops people who shop with a screen reader, a keyboard or zoom from using your Next.js or React store. Then I fix it in your own code and show you every change, checked against WCAG 2.2 AA.",
   siteDescription:
-    "Shahriar Ridom finds and fixes accessibility problems in Next.js and React online stores, checked against WCAG 2.2 AA, so every customer can shop and check out.",
+    "Shahriar Ridom finds and fixes accessibility problems in Next.js and React online stores, in your own code and checked against WCAG 2.2 AA, so every customer can shop and check out.",
 } as const;
 
 export const socials = {
   email: { label: "Email", href: `mailto:${profile.email}` },
   github: { label: "GitHub", href: "https://github.com/shahriar-ridom" },
   linkedin: { label: "LinkedIn", href: "https://www.linkedin.com/in/shahriar-ridom" },
+  source: { label: "This site's source code", href: "https://github.com/shahriar-ridom/portfolio" },
 } as const;
 
 export const navLinks = [
-  { label: "Home", href: "/" },
   { label: "Services", href: "/#services" },
+  { label: "Process", href: "/#process" },
+  { label: "FAQ", href: "/#faq" },
   { label: "Projects", href: "/projects" },
   { label: "About", href: "/about" },
 ] as const;
 
-/** The accessibility service, shown on the home page. Keep every claim here true: no invented clients or results. */
-export const services = {
-  heading: "What I do.",
-  lead: "I work in your store's own code, so the fixes last and your team can see every change.",
-  steps: [
-    {
-      title: "Check your store",
-      body: "I test the pages that matter most: home, category, product, cart and checkout. I use the keyboard alone, the NVDA screen reader, zoom up to 400% and automated tools like axe.",
-    },
-    {
-      title: "Fix the code",
-      body: "I fix what I find in your React or Next.js code: missing labels, lost focus, low contrast, missing alt text, unclear error messages, and menus or pop-ups that trap people. You get the changes as a pull request your team can review.",
-    },
-    {
-      title: "Show what changed",
-      body: "You get a plain report that lists each problem, the WCAG 2.2 rule it breaks, where it was and how it was fixed. Then I test those pages again.",
-    },
+/**
+ * Everything the home page says about the service. Keep every claim true: no invented clients,
+ * results, prices, reply times or legal promises. Facts carry their source.
+ */
+export const service = {
+  /** Four short, checkable statements shown under the hero. */
+  proof: [
+    { title: "WCAG 2.2 AA", body: "Every finding is tied to the rule it breaks." },
+    { title: "Tested by hand", body: "Keyboard, the NVDA screen reader and 400% zoom, plus axe." },
+    { title: "Fixed in your code", body: "Changes arrive as a pull request your team can review." },
+    { title: "No overlays", body: "No widget on top of your store. The fixes live in the code." },
   ],
-  audience:
-    "Small and mid-size online stores in the US and Europe built with Next.js or React, especially home goods, clothing and beauty stores.",
-  why: [
-    "More than 1 in 4 adults in the US has a disability, according to the CDC. A store they can't use is a sale that never happens.",
-    "Most website accessibility lawsuits in the US are filed against online stores, and in the EU the European Accessibility Act has covered most online stores since June 2025.",
-  ],
+
+  why: {
+    heading: "Shoppers leave when they can't get through checkout.",
+    lead: "A missing label or a pop-up that traps the keyboard can end a sale before it starts. It also carries legal risk.",
+    facts: [
+      {
+        figure: "1 in 4",
+        body: "More than 1 in 4 adults in the US have some type of disability.",
+        source: { label: "CDC, 2026", href: "https://www.cdc.gov/disability-and-health/articles-documents/disability-impacts-all-of-us-infographic.html" },
+      },
+      {
+        figure: "~70%",
+        body: "Online stores faced nearly 70% of US website accessibility lawsuits under the ADA in 2025, and most companies sued made under $25 million a year.",
+        source: { label: "UsableNet, 2026", href: "https://blog.usablenet.com/ada-web-lawsuit-trends-2026" },
+      },
+      {
+        figure: "June 2025",
+        body: "The European Accessibility Act has applied to e-commerce in the EU since 28 June 2025. Very small businesses providing services are exempt.",
+        source: { label: "Council of the EU", href: "https://www.consilium.europa.eu/en/policies/accessibility-goods-services/" },
+      },
+    ],
+  },
+
+  offers: {
+    heading: "Two ways to work together.",
+    lead: "Both cover the pages where people buy: home, category, product, cart and checkout. You get a fixed quote once I've seen your store.",
+    items: [
+      {
+        id: "check",
+        name: "Accessibility check",
+        forWho: "For stores with developers who can make the fixes.",
+        includes: [
+          "Manual testing of your key pages with a keyboard, NVDA and zoom",
+          "An automated axe scan to catch what's quick to find",
+          "A report of each issue: where it is, the WCAG 2.2 rule, who it affects and how to fix it",
+          "Issues in priority order, starting with anything that blocks checkout",
+        ],
+        cta: "Ask about a check",
+      },
+      {
+        id: "fix",
+        name: "Check and fix",
+        forWho: "For stores that want the problems gone, not just listed.",
+        includes: [
+          "Everything in the accessibility check",
+          "Fixes in your React or Next.js code, sent as pull requests",
+          "A retest of every page after the fixes",
+          "A before-and-after record of what was found and fixed",
+        ],
+        cta: "Ask about check and fix",
+        featured: true,
+      },
+    ],
+    stores:
+      "I work on online stores built with Next.js or React, including headless Shopify front ends, especially home goods, clothing and beauty stores in the US and Europe.",
+  },
+
+  process: {
+    heading: "How it works.",
+    steps: [
+      {
+        title: "You tell me about your store",
+        body: "Send the address, what it's built with and any trouble customers have mentioned. I reply with questions or a fixed quote. Nothing starts until you say yes.",
+      },
+      {
+        title: "I test the pages that make you money",
+        body: "Home, category, product, cart and checkout, with a keyboard, a screen reader, zoom and automated tools.",
+      },
+      {
+        title: "I fix the code",
+        body: "Each fix is a small, reviewed change in your repository, with notes your team can follow. Your developers stay in control of what ships.",
+      },
+      {
+        title: "I retest and hand over the record",
+        body: "I test the same pages again and give you a written report of every problem, the rule it broke and how it was fixed.",
+      },
+    ],
+  },
+
+  report: {
+    heading: "What you get for every issue.",
+    lead: "Not a score. A list your team can act on, one finding at a time. Here's what each finding covers.",
+    fields: [
+      { term: "Where", body: "The page, the component and the steps to see the problem." },
+      { term: "Rule", body: "The WCAG 2.2 success criterion it breaks, and its level." },
+      { term: "Who it affects", body: "Which customers get stuck, and how badly." },
+      { term: "Priority", body: "Anything that blocks a purchase comes first." },
+      { term: "Fix", body: "The change in your code, or exact steps for your developers." },
+      { term: "Retest", body: "How it was checked again after the fix." },
+    ],
+  },
+
   honesty:
     "I won't promise that my work protects you from a lawsuit, because no developer honestly can. What you get is a store more people can use, and a written record of what was found and fixed.",
+
+  faq: [
+    {
+      q: "Which stores do you work on?",
+      a: "Online stores built with Next.js or React, including headless Shopify stores with a Next.js or React front end. I don't work on theme-based Shopify, WordPress or Wix sites.",
+    },
+    {
+      q: "What do you need from me?",
+      a: "Your store's address to start. For fixes, access to the code repository, or a copy of it, and ideally a staging site where changes can be tested before they go live.",
+    },
+    {
+      q: "Will this make my store compliant, or stop a lawsuit?",
+      a: "I test and fix against WCAG 2.2 AA, the newest version of the standard that US settlements and the EU's rules build on. But no developer can honestly promise you won't be sued, and I don't. What I can give you is a store more people can use and a dated record of the work.",
+    },
+    {
+      q: "Why not just install an accessibility widget?",
+      a: "Overlay widgets sit on top of your store and don't change the code a screen reader reads, so the barriers stay where they are. I fix the code itself.",
+    },
+    {
+      q: "How much does it cost, and how long does it take?",
+      a: "It depends on how many templates your store has and how many problems they have. After I've looked at your store, you get a fixed quote and a date before any work starts.",
+    },
+    {
+      q: "Where are you based?",
+      a: "I'm in Bangladesh (UTC+6). I work by email and pull requests, so we don't need to be online at the same time.",
+    },
+  ],
 } as const;
 
 export const about = {
   introduction: [
-    "I'm Shahriar, a Next.js developer. Right now I help online stores built with Next.js and React become usable by everyone, including people who shop with a screen reader, a keyboard or zoom.",
-    "In my own projects, I like software that feels native: fast to start, light on memory, and at home on the desktop it runs on.",
-    "Many of those projects are Linux-first. I build desktop tools in Rust and GTK4, script my Hyprland setup, and tinker with the small utilities that make a daily workflow smoother.",
+    "I'm Shahriar, a Next.js and React developer. I help online stores become usable by everyone, including people who shop with a screen reader, a keyboard or zoom.",
+    "I came to accessibility through building things myself. When a page doesn't work with a keyboard or a screen reader, it isn't finished, so I test that way before I call anything done.",
+    "Outside client work, I build native Linux tools in Rust and GTK4. They keep me close to how software really behaves: focus, input, memory and speed.",
   ],
   approach: [
     {
       title: "Build for everyone",
-      body: "If someone can't use a page with a keyboard, a screen reader or zoom, it isn't finished. I test that way before I call anything done.",
+      body: "If someone can't use a page with a keyboard, a screen reader or zoom, it isn't finished.",
     },
     {
-      title: "Start small, ship early",
-      body: "I get a rough version working first, then refine it. A working tool teaches more than a perfect plan.",
+      title: "Fix the cause",
+      body: "I change the component that causes a problem, so the fix holds everywhere it's used.",
     },
     {
-      title: "Respect the platform",
-      body: "Native toolkits, standard formats, and sensible defaults. If the system already does something well, I use it.",
+      title: "Show the work",
+      body: "Small pull requests, plain notes and a written record, so your team knows exactly what changed.",
     },
     {
-      title: "Keep it readable",
-      body: "Simple code, honest names, small interfaces. Future me is the main reader of everything I write.",
+      title: "Be honest",
+      body: "I tell you what I found, what I fixed and what still needs work. I don't promise what I can't deliver.",
     },
-  ],
-  interests: [
-    "Web accessibility",
-    "Systems programming",
-    "Linux desktop",
-    "Rust",
-    "Web development",
-    "Tiling window managers",
-    "Developer tooling",
   ],
   toolbox: [
-    { group: "Languages", items: ["Rust", "TypeScript", "JavaScript", "QML", "Bash"] },
-    { group: "Desktop", items: ["GTK4", "GStreamer", "WebKitGTK", "Quickshell", "Hyprland"] },
-    { group: "Web", items: ["Next.js", "React", "Tailwind CSS", "Node.js"] },
-    { group: "Daily tools", items: ["Neovim", "Git", "Arch Linux", "Linux terminal"] },
+    { group: "Accessibility", items: ["WCAG 2.2", "NVDA", "axe", "Keyboard and zoom testing"] },
+    { group: "Web", items: ["Next.js", "React", "TypeScript", "Tailwind CSS", "Node.js"] },
+    { group: "Systems", items: ["Rust", "GTK4", "GStreamer", "Linux"] },
   ],
 } as const;
 

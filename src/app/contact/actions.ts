@@ -2,7 +2,7 @@
 
 import { profile } from "@/data/profile";
 import { clientIp, hit } from "@/lib/rate-limit";
-import { validateContact, type ContactState, type ContactValues } from "@/lib/contact";
+import { serviceOptions, validateContact, type ContactState, type ContactValues } from "@/lib/contact";
 
 const read = (data: FormData, key: string) => {
   const v = data.get(key);
@@ -16,7 +16,8 @@ export async function sendMessage(_prev: ContactState, data: FormData): Promise<
   const values: ContactValues = {
     name: read(data, "name"),
     email: read(data, "email"),
-    subject: read(data, "subject"),
+    store: read(data, "store"),
+    service: read(data, "service"),
     message: read(data, "message"),
   };
 
@@ -50,8 +51,14 @@ export async function sendMessage(_prev: ContactState, data: FormData): Promise<
         from,
         to,
         reply_to: values.email.trim(),
-        subject: `[Portfolio] ${values.subject.replace(/[\r\n]+/g, " ").trim()}`,
-        text: `From: ${values.name.trim()} <${values.email.trim()}>\n\n${values.message.trim()}`,
+        subject: `[Portfolio] Store enquiry from ${values.name.replace(/[\r\n]+/g, " ").trim()}`,
+        text: [
+          `From: ${values.name.trim()} <${values.email.trim()}>`,
+          `Store: ${values.store.trim() || "not given"}`,
+          `Interested in: ${serviceOptions.find((o) => o.value === values.service)?.label ?? "Not sure yet"}`,
+          "",
+          values.message.trim(),
+        ].join("\n"),
       }),
     });
     if (!res.ok) {

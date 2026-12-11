@@ -17,15 +17,25 @@
   size-adjust: 93.76%;
 }
 
+/* Design tokens. Every text pair here is at least 4.5:1, most are above 7:1 (see README). */
 @theme inline {
-  --color-paper: #ffffff;
-  --color-ink: #353535;
-  --color-ink-soft: #6a6a6a;
-  --color-line: #eaeaea;
-  --color-line-strong: #d4d6d5;
-  --color-control: #8a8d8c;
-  --color-wash: #f6f6f5;
+  --color-paper: #fbfaf7;
+  --color-surface: #ffffff;
+  --color-ink: #15181d;
+  --color-ink-soft: #4a5160;
+  --color-line: #e5e2da;
+  --color-line-strong: #c9c5bb;
+  --color-control: #767b85;
+  --color-wash: #f3f1ec;
+  --color-pass: #0d6b45;
+  --color-pass-wash: #e5f2eb;
+  --color-fail: #a3271d;
+  --color-fail-wash: #fbebe8;
+  --color-night: #15181d;
+  --color-night-soft: #c3c8d1;
+  --color-focus: #ffd23f;
   --font-sans: "Source Sans 3", "Source Sans 3 Fallback", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: ui-monospace, "SF Mono", "Cascadia Mono", "Segoe UI Mono", Menlo, Consolas, monospace;
 }
 
 @layer base {
@@ -42,14 +52,29 @@
     color: var(--color-ink);
     font-family: var(--font-sans);
     -webkit-font-smoothing: antialiased;
+    font-size: 1.0625rem;
+    line-height: 1.6;
   }
+  /* Two-tone focus ring: a dark outline inside a yellow halo stays visible on light and dark
+     backgrounds alike (meets WCAG 2.4.13 Focus Appearance, not just 2.4.7). */
   :focus-visible {
-    outline: 2px solid var(--color-ink);
-    outline-offset: 3px;
+    outline: 3px solid var(--color-ink);
+    outline-offset: 2px;
+    box-shadow: 0 0 0 7px var(--color-focus);
+  }
+  .on-night :focus-visible {
+    outline-color: var(--color-focus);
+    box-shadow: 0 0 0 7px var(--color-night);
   }
   ::selection {
-    background: #353535;
+    background: var(--color-ink);
     color: #fff;
+  }
+  details > summary {
+    list-style: none;
+  }
+  details > summary::-webkit-details-marker {
+    display: none;
   }
   [id] {
     scroll-margin-top: 1.5rem;
@@ -84,24 +109,6 @@
     transform: none;
   }
 }
-@keyframes float {
-  0%,
-  100% {
-    transform: translateY(0);
-  }
-  50% {
-    transform: translateY(-8px);
-  }
-}
-@keyframes drift {
-  0%,
-  100% {
-    transform: translateY(0) rotate(var(--r, 0deg));
-  }
-  50% {
-    transform: translateY(-5px) rotate(calc(var(--r, 0deg) + 3deg));
-  }
-}
 
 @layer utilities {
   .animate-rise {
@@ -113,15 +120,6 @@
   }
   .animate-slide {
     animation: slide 0.7s cubic-bezier(0.2, 0.7, 0.2, 1) both;
-    animation-delay: var(--delay, 0ms);
-  }
-  /* Ambient motion plays once and stops within 5 seconds (WCAG 2.2.2 Pause, Stop, Hide),
-     so nothing keeps moving next to text people are reading. */
-  .animate-float {
-    animation: float 4s ease-in-out 1;
-  }
-  .animate-drift {
-    animation: drift 3s ease-in-out 1;
     animation-delay: var(--delay, 0ms);
   }
 }
@@ -182,25 +180,5 @@
   .doodle.is-drawn .d-fade {
     animation: doodle-fade 0.7s ease-out both;
     animation-delay: calc(var(--i, 0) * 110ms);
-  }
-}
-
-/* Hero scene draws itself on load: outlines first, fills and eyes fade in as the drawing lands. */
-@media (prefers-reduced-motion: no-preference) {
-  .hero-draw .h {
-    stroke-dasharray: 1 2;
-    animation:
-      doodle-draw 0.9s cubic-bezier(0.65, 0, 0.35, 1) backwards,
-      doodle-fill 0.5s ease-out backwards;
-    animation-delay: calc(var(--i, 0) * 40ms + 150ms), calc(var(--i, 0) * 40ms + 800ms);
-  }
-  .hero-draw .hf {
-    animation: doodle-fade 0.5s ease-out backwards;
-    animation-delay: calc(var(--i, 0) * 40ms + 800ms);
-  }
-}
-@media (prefers-reduced-motion: reduce) {
-  .hero-draw .h {
-    stroke-dasharray: none;
   }
 }

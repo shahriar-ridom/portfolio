@@ -2,16 +2,17 @@
 
 A personal website where I offer accessibility fixes for online stores built with Next.js and React, show the software I build, and let people get in touch.
 
-It is a clean, light, minimalist site with hand-drawn line art. It is fast, works well with a keyboard and screen readers, and is easy for me to update without touching code.
+It is a clean, light, editorial site built to show the work: real text examples of report findings instead of stock images. It is fast, works well with a keyboard and screen readers, and is easy for me to update without touching code.
 
 ## What is this site?
 
 Visitors can:
 
-- **Home (`/`)**: meet me, read what the accessibility service covers (`/#services`), and see my featured projects.
+- **Home (`/`)**: the accessibility service for online stores: why it matters, the two offers (`/#services`), the process (`/#process`), an example report finding (`/#report`), proof you can check, and an FAQ (`/#faq`).
 - **Projects (`/projects`)**: browse everything I've built. Each project also has its own page (`/projects/<name>`) with a description, the tech used, its status, and links to the source code and live demo.
 - **About (`/about`)**: read how I work, what I'm interested in, and the tools I use.
-- **Contact (`/contact`)**: send me a message through a form that is delivered straight to my inbox.
+- **Contact (`/contact`)**: send me a message about your store through a form that is delivered straight to my inbox.
+- **Accessibility statement (`/accessibility`)**: the standard this site aims for, how it's tested and how to report a problem.
 
 I also have a private **admin panel (`/admin`)**. After I sign in with a password, I can add, edit, reorder and delete projects from the browser. I can also pick or upload a small doodle for each one. No code change or redeploy is needed.
 
@@ -92,7 +93,8 @@ npm run db:push     # sync the database schema
 
 - **Personal info** (name, email, bio, social links, About page text): edit `src/data/profile.ts`.
 - **Projects**: use the admin panel at `/admin`. They are stored in the database.
-- **Look and feel** (colours, spacing, fonts): the design tokens are in `src/app/globals.css`.
+- **Service copy** (offers, process, FAQ, facts and their sources): edit `service` in `src/data/profile.ts`. Keep every claim true.
+- **Look and feel** (colours, spacing, fonts): the design tokens are in `src/app/globals.css`. Every text colour pair is at least 4.5:1 against its background; re-check contrast if you change one. Shared button and link styles live in `src/lib/ui.ts`.
 
 ## Project layout
 

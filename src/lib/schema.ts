@@ -1,4 +1,4 @@
-import { profile, siteUrl, socials } from "@/data/profile";
+import { profile, service, siteUrl, socials } from "@/data/profile";
 import type { Project } from "./project-types";
 
 const personId = `${siteUrl}/#person`;
@@ -56,6 +56,24 @@ export const serviceSchema = {
   provider: { "@id": personId },
   areaServed: ["United States", "European Union"],
   url: `${siteUrl}/#services`,
+  hasOfferCatalog: {
+    "@type": "OfferCatalog",
+    name: "Accessibility services",
+    itemListElement: service.offers.items.map((o) => ({
+      "@type": "Offer",
+      itemOffered: { "@type": "Service", name: o.name, description: o.forWho },
+    })),
+  },
+};
+
+/** FAQ shown on the home page. */
+const faqSchema = {
+  "@type": "FAQPage",
+  mainEntity: service.faq.map((f) => ({
+    "@type": "Question",
+    name: f.q,
+    acceptedAnswer: { "@type": "Answer", text: f.a },
+  })),
 };
 
 /** Person + project list. Used by the home page and /projects. */
@@ -67,7 +85,7 @@ export const projectsSchema = (projects: Project[]) => ({
 /** Home page: person, service and project list. */
 export const homeSchema = (projects: Project[]) => ({
   "@context": "https://schema.org",
-  "@graph": [personSchema, serviceSchema, projectList(projects)],
+  "@graph": [personSchema, serviceSchema, faqSchema, projectList(projects)],
 });
 
 export const aboutSchema = {
