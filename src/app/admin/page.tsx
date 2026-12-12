@@ -1,8 +1,8 @@
 import Link from "next/link";
 import { adminListProjects } from "@/db/queries";
 import { requireAdmin } from "@/lib/auth";
-import { logout } from "./actions";
 import { DeleteButton } from "@/components/admin/delete-button";
+import { AdminNav } from "@/components/admin/admin-nav";
 import { buttonGhost } from "@/components/admin/styles";
 
 // Admin is private and per-request, so it is allowed to block on navigation instead of showing a static shell.
@@ -13,20 +13,14 @@ export default async function AdminPage() {
   const rows = await adminListProjects();
 
   return (
-    <section className="pb-10 pt-14">
-      <div className="flex flex-wrap items-end justify-between gap-4">
+    <section className="pb-10 pt-10">
+      <AdminNav current="/admin" />
+      <div className="mt-8 flex flex-wrap items-end justify-between gap-4">
         <div>
-          <h1 className="text-[2rem] font-semibold tracking-tight text-ink">Projects</h1>
-          <p className="mt-1 text-ink-soft">{rows.length} total</p>
+          <h1 className="text-[2rem] font-semibold tracking-tight text-ink">Side projects</h1>
+          <p className="mt-1 text-ink-soft">{rows.length} total. Shown on the About page and at /projects.</p>
         </div>
-        <div className="flex items-center gap-3">
-          <Link href="/admin/projects/new" className={buttonGhost}>Add project</Link>
-          <form action={logout}>
-            <button type="submit" className="text-[0.9rem] text-ink-soft underline decoration-line-strong underline-offset-4 hover:text-ink">
-              Sign out
-            </button>
-          </form>
-        </div>
+        <Link href="/admin/projects/new" className={buttonGhost}>Add project</Link>
       </div>
 
       <ul className="mt-8 divide-y divide-line border-y border-line">

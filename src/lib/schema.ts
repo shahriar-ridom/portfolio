@@ -1,6 +1,6 @@
 import { profile, service, siteUrl, socials } from "@/data/profile";
 import type { Project } from "./project-types";
-import { caseStudies, type CaseStudy } from "@/data/case-studies";
+import type { CaseStudy } from "./case-study-types";
 
 const personId = `${siteUrl}/#person`;
 
@@ -142,12 +142,12 @@ const caseStudyArticle = (c: CaseStudy) => ({
   dateModified: c.statusDate,
   inLanguage: "en",
   author: { "@id": personId },
-  about: ["Web accessibility", c.standard, c.project.name],
+  about: ["Web accessibility", c.standard, c.projectName].filter(Boolean),
   isBasedOn: c.links[0]?.href,
 });
 
 /** /work: person and the list of case studies. */
-export const caseStudiesSchema = {
+export const caseStudiesSchema = (caseStudies: CaseStudy[]) => ({
   "@context": "https://schema.org",
   "@graph": [
     personSchema,
@@ -157,7 +157,7 @@ export const caseStudiesSchema = {
       itemListElement: caseStudies.map((c, i) => ({ "@type": "ListItem", position: i + 1, item: caseStudyArticle(c) })),
     },
   ],
-};
+});
 
 export const caseStudySchema = (c: CaseStudy) => ({
   "@context": "https://schema.org",

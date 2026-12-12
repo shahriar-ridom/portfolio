@@ -34,6 +34,9 @@
   --color-night: #15181d;
   --color-night-soft: #c3c8d1;
   --color-focus: #ffd23f;
+  /* Brand accent: a highlighter yellow. Only ever a background behind ink text, never yellow text on white. */
+  --color-highlight: #ffd23f;
+  --color-highlight-wash: #fff4c7;
   --font-sans: "Source Sans 3", "Source Sans 3 Fallback", ui-sans-serif, system-ui, sans-serif;
   --font-mono: ui-monospace, "SF Mono", "Cascadia Mono", "Segoe UI Mono", Menlo, Consolas, monospace;
 }
@@ -58,6 +61,12 @@
   /* Two-tone focus ring: a dark outline inside a yellow halo stays visible on light and dark
      backgrounds alike (meets WCAG 2.4.13 Focus Appearance, not just 2.4.7). */
   :focus-visible {
+    outline: 3px solid var(--color-ink);
+    outline-offset: 2px;
+    box-shadow: 0 0 0 7px var(--color-focus);
+  }
+  /* A styled <label> wraps the hidden file input in the admin image uploader: show the ring on the label. */
+  .file-trigger:has(:focus-visible) {
     outline: 3px solid var(--color-ink);
     outline-offset: 2px;
     box-shadow: 0 0 0 7px var(--color-focus);

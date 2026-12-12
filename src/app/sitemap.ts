@@ -1,25 +1,25 @@
 import type { MetadataRoute } from "next";
-import { getProjects } from "@/db/queries";
+import { getCaseStudies, getProjects } from "@/db/queries";
 import { siteUrl } from "@/data/profile";
-import { caseStudies } from "@/data/case-studies";
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
-  const projects = await getProjects();
+  const [projects, caseStudies] = await Promise.all([getProjects(), getCaseStudies()]);
   const latest = projects.reduce((m, p) => (p.updatedAt > m ? p.updatedAt : m), "");
   const lastModified = latest ? new Date(latest) : undefined;
   return [
     { url: siteUrl, lastModified, priority: 1 },
+    { url: `${siteUrl}/services`, priority: 0.9 },
     { url: `${siteUrl}/work`, priority: 0.9 },
     ...caseStudies.map((c) => ({
       url: `${siteUrl}/work/${c.slug}`,
-      lastModified: new Date(c.statusDate),
+      lastModified: new Date(c.updatedAt),
       priority: 0.8,
     })),
-    { url: `${siteUrl}/projects`, lastModified, priority: 0.8 },
+    { url: `${siteUrl}/projects`, lastModified, priority: 0.5 },
     ...projects.map((p) => ({
       url: `${siteUrl}/projects/${p.slug}`,
       lastModified: new Date(p.updatedAt),
-      priority: 0.7,
+      priority: 0.4,
     })),
     { url: `${siteUrl}/about`, priority: 0.5 },
     { url: `${siteUrl}/contact`, priority: 0.6 },
