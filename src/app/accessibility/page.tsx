@@ -9,7 +9,7 @@ export const metadata: Metadata = pageMetadata({
   path: "/accessibility",
 });
 
-/** Update this date whenever the site is tested again. */
+/** Update this date, and the lists below, whenever the site is tested again. Only list checks that were really done. */
 const lastReviewed = "December 2026";
 
 const h2 = "text-[1.6rem] font-semibold tracking-tight text-ink";
@@ -46,7 +46,7 @@ export default function AccessibilityPage() {
             <li>A skip link, clear landmarks and one heading outline on every page.</li>
             <li>A thick two-colour focus ring that stays visible on light and dark backgrounds.</li>
             <li>Text colours with a contrast ratio of at least 4.5 to 1, most above 7 to 1.</li>
-            <li>Layouts that reflow at 400% zoom without sideways scrolling.</li>
+            <li>Layouts designed to reflow at 400% zoom without sideways scrolling.</li>
             <li>Form fields with visible labels, and errors that say what to fix in words, not only colour.</li>
             <li>Animations that stop on their own, and none at all if you turn on reduced motion.</li>
             <li>No overlay widgets, and nothing that needs a mouse.</li>
@@ -58,12 +58,28 @@ export default function AccessibilityPage() {
             How it&apos;s tested
           </h2>
           <ul className={list}>
-            <li>An automated axe-core scan of every page type against WCAG 2.0, 2.1 and 2.2 A and AA rules.</li>
-            <li>Colour contrast measured for every text colour pair.</li>
-            <li>Manual checks with a keyboard alone, the NVDA screen reader and browser zoom.</li>
+            <li>
+              An automated axe-core scan of every page type, the admin panel included, against WCAG 2.0, 2.1 and 2.2 A
+              and AA rules. The last scan found no issues.
+            </li>
+            <li>Colour contrast measured with the WCAG formula for every text colour pair.</li>
+            <li>A check by hand using only a keyboard.</li>
+            <li>A review of the code for headings, landmarks, labels and focus handling.</li>
+            <li>The accessibility rules that come with Next.js&apos;s code checker, run on every change.</li>
           </ul>
           <p className={body}>
-            Automated tools find only part of the problems, which is why the manual checks matter.
+            Automated tools find only part of the problems, so these checks don&apos;t prove the site is fully
+            accessible.
+          </p>
+        </section>
+
+        <section aria-labelledby="not-tested">
+          <h2 id="not-tested" className={h2}>
+            Not tested yet
+          </h2>
+          <p className={body}>
+            I haven&apos;t yet tested this site with a screen reader such as NVDA, or at 400% browser zoom. This page
+            will say so when that&apos;s done.
           </p>
         </section>
 

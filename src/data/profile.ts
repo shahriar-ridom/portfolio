@@ -32,7 +32,7 @@ export const service = {
   /** Four short, checkable statements shown under the hero. */
   proof: [
     { title: "WCAG 2.2 AA", body: "Every finding is tied to the rule it breaks." },
-    { title: "Tested by hand", body: "Keyboard, the NVDA screen reader and 400% zoom, plus axe." },
+    { title: "Tested by hand", body: "I check your store with a keyboard, the NVDA screen reader and 400% zoom, plus axe." },
     { title: "Fixed in your code", body: "Changes arrive as a pull request your team can review." },
     { title: "No overlays", body: "No widget on top of your store. The fixes live in the code." },
   ],
