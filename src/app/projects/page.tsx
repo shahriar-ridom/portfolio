@@ -5,9 +5,10 @@ import { getProjects } from "@/db/queries";
 import { pageMetadata } from "@/lib/seo";
 import { projectsSchema } from "@/lib/schema";
 import { socials } from "@/data/profile";
+import { eyebrow } from "@/lib/ui";
 
 export const metadata: Metadata = pageMetadata({
-  title: "Projects",
+  title: "Side projects",
   description: "Web apps, native Linux apps and Rust tools built by Shahriar Ridom.",
   path: "/projects",
 });
@@ -18,8 +19,9 @@ export default async function ProjectsPage() {
     <section aria-labelledby="projects-page-heading" className="pt-12 md:pt-20">
       <JsonLd data={projectsSchema(projects)} />
       <div className="max-w-xl">
-        <h1 id="projects-page-heading" className="text-[2.6rem] font-semibold leading-[1.05] tracking-[-0.02em] text-ink sm:text-[3.4rem]">
-          Projects.
+        <p className={eyebrow}>Side projects</p>
+        <h1 id="projects-page-heading" className="mt-3 text-[2.6rem] font-semibold leading-[1.05] tracking-[-0.02em] text-ink sm:text-[3.4rem]">
+          Things I build for myself.
         </h1>
         <p className="mt-5 text-[1.125rem] leading-relaxed text-ink-soft">
           Software I build outside client work: native Linux tools, experiments and web apps. They show how I write

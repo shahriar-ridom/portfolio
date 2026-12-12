@@ -38,7 +38,7 @@ export default function ContactPage() {
         <ol className="mt-4 space-y-4">
           {next.map((step, i) => (
             <li key={step} className="flex gap-4">
-              <span aria-hidden className="grid size-8 shrink-0 place-items-center rounded-full border border-line-strong text-[0.9rem] font-semibold text-ink">
+              <span aria-hidden className="grid size-8 shrink-0 place-items-center rounded-full bg-highlight font-mono text-[0.9rem] font-semibold text-ink">
                 {i + 1}
               </span>
               <span className="pt-0.5 leading-relaxed text-ink">{step}</span>

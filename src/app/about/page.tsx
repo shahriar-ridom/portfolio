@@ -3,6 +3,9 @@ import { CtaBand } from "@/components/cta-band";
 import { JsonLd } from "@/components/json-ld";
 import { pageMetadata } from "@/lib/seo";
 import { aboutSchema } from "@/lib/schema";
+import Link from "next/link";
+import { ArrowRight } from "lucide-react";
+import { getFeaturedProjects, getProjects } from "@/db/queries";
 import { about, profile, socials } from "@/data/profile";
 import { eyebrow, textLink } from "@/lib/ui";
 
@@ -13,7 +16,9 @@ export const metadata: Metadata = pageMetadata({
   path: "/about",
 });
 
-export default function AboutPage() {
+export default async function AboutPage() {
+  const featured = await getFeaturedProjects();
+  const projects = featured.length > 0 ? featured : (await getProjects()).slice(0, 4);
   return (
     <>
       <JsonLd data={aboutSchema} />
@@ -66,6 +71,28 @@ export default function AboutPage() {
             </dl>
           </section>
 
+          <section aria-labelledby="test-this-site" className="rounded-[24px] border border-line bg-surface p-7 sm:p-8">
+            <h2 id="test-this-site" className="text-[1.75rem] font-semibold tracking-tight text-ink">
+              Test this site before you trust me
+            </h2>
+            <p className="mt-4 leading-relaxed text-ink-soft">
+              Press Tab to move through this page, zoom it to 400%, or turn on a screen reader. I built it to the same
+              WCAG 2.2 AA standard I use on stores, and its code is public, so you can see how I work before we talk.
+            </p>
+            <ul className="mt-6 flex flex-wrap gap-x-8 gap-y-3">
+              <li>
+                <Link href="/accessibility" className={textLink}>
+                  Read the accessibility statement
+                </Link>
+              </li>
+              <li>
+                <a href={socials.source.href} target="_blank" rel="noreferrer" className={textLink}>
+                  See the source code<span className="sr-only"> (opens in a new tab)</span>
+                </a>
+              </li>
+            </ul>
+          </section>
+
           <section aria-labelledby="toolbox">
             <h2 id="toolbox" className="text-[1.75rem] font-semibold tracking-tight text-ink">
               Tools I use
@@ -79,6 +106,33 @@ export default function AboutPage() {
               ))}
             </dl>
           </section>
+
+          {projects.length > 0 && (
+            <section aria-labelledby="side-projects">
+              <h2 id="side-projects" className="text-[1.75rem] font-semibold tracking-tight text-ink">
+                Side projects
+              </h2>
+              <p className="mt-2 leading-relaxed text-ink-soft">Software I build outside client work, mostly native Linux tools.</p>
+              <ul className="mt-6 divide-y divide-line border-y border-line">
+                {projects.map((p) => (
+                  <li key={p.slug}>
+                    <Link href={`/projects/${p.slug}`} className="group flex items-start justify-between gap-4 py-4">
+                      <span>
+                        <span className="block font-semibold text-ink underline decoration-transparent decoration-2 underline-offset-4 group-hover:decoration-ink">
+                          {p.name}
+                        </span>
+                        <span className="mt-0.5 block font-mono text-[0.85rem] text-ink-soft">{p.tech.join(" · ")}</span>
+                      </span>
+                      <ArrowRight size={18} strokeWidth={1.75} aria-hidden className="mt-1 shrink-0 text-ink-soft transition-transform group-hover:translate-x-0.5" />
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+              <Link href="/projects" className={`${textLink} mt-5 inline-block`}>
+                See all side projects
+              </Link>
+            </section>
+          )}
         </div>
       </div>
       <CtaBand />

@@ -88,7 +88,7 @@ export function ContactForm() {
       action={action}
       noValidate
       aria-label="Tell me about your store"
-      className="space-y-6 rounded-[28px] border border-line bg-surface p-6 sm:p-9"
+      className="space-y-6 rounded-[28px] border border-line bg-surface p-6 shadow-[8px_8px_0_var(--color-highlight)] sm:p-9"
       onSubmit={(e) => {
         const f = new FormData(e.currentTarget);
         const values = Object.fromEntries(fields.map((k) => [k, String(f.get(k) ?? "")])) as ContactValues;

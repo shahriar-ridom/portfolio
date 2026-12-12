@@ -47,7 +47,7 @@ const projectList = (projects: Project[]) => ({
   })),
 });
 
-/** The accessibility service offered on the home page. */
+/** The accessibility service, described in full on /services. */
 export const serviceSchema = {
   "@type": "Service",
   "@id": `${siteUrl}/#service`,
@@ -56,7 +56,7 @@ export const serviceSchema = {
   description: profile.siteDescription,
   provider: { "@id": personId },
   areaServed: ["United States", "European Union"],
-  url: `${siteUrl}/#services`,
+  url: `${siteUrl}/services`,
   hasOfferCatalog: {
     "@type": "OfferCatalog",
     name: "Accessibility services",
@@ -67,7 +67,7 @@ export const serviceSchema = {
   },
 };
 
-/** FAQ shown on the home page. */
+/** FAQ shown on the services page. */
 const faqSchema = {
   "@type": "FAQPage",
   mainEntity: service.faq.map((f) => ({
@@ -83,11 +83,17 @@ export const projectsSchema = (projects: Project[]) => ({
   "@graph": [personSchema, projectList(projects)],
 });
 
-/** Home page: person, service and project list. */
-export const homeSchema = (projects: Project[]) => ({
+/** Home page: person and service. */
+export const homeSchema = {
   "@context": "https://schema.org",
-  "@graph": [personSchema, serviceSchema, faqSchema, projectList(projects)],
-});
+  "@graph": [personSchema, serviceSchema],
+};
+
+/** Services page: the service, its offers and the FAQ. */
+export const servicesSchema = {
+  "@context": "https://schema.org",
+  "@graph": [personSchema, serviceSchema, faqSchema],
+};
 
 export const aboutSchema = {
   "@context": "https://schema.org",
@@ -125,7 +131,7 @@ export const projectSchema = (p: Project) => ({
       "@type": "BreadcrumbList",
       itemListElement: [
         { "@type": "ListItem", position: 1, name: "Home", item: siteUrl },
-        { "@type": "ListItem", position: 2, name: "Projects", item: `${siteUrl}/projects` },
+        { "@type": "ListItem", position: 2, name: "Side projects", item: `${siteUrl}/projects` },
         { "@type": "ListItem", position: 3, name: p.name, item: `${siteUrl}/projects/${p.slug}` },
       ],
     },

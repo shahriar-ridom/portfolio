@@ -1,0 +1,44 @@
+import type { Metadata } from "next";
+import Link from "next/link";
+import { CtaBand } from "@/components/cta-band";
+import { FaqSection } from "@/components/faq-section";
+import { JsonLd } from "@/components/json-ld";
+import { ReportSection } from "@/components/report-section";
+import { ProcessSection, ServicesSection } from "@/components/services-section";
+import { pageMetadata } from "@/lib/seo";
+import { servicesSchema } from "@/lib/schema";
+import { eyebrow, textLink } from "@/lib/ui";
+
+export const metadata: Metadata = pageMetadata({
+  title: "Services",
+  description:
+    "An accessibility check, or a check and fix, for Next.js and React online stores: tested by hand against WCAG 2.2 AA and fixed in your own code.",
+  path: "/services",
+});
+
+export default function ServicesPage() {
+  return (
+    <>
+      <JsonLd data={servicesSchema} />
+      <header className="max-w-3xl pb-4 pt-12 md:pt-20">
+        <p className={eyebrow}>Services</p>
+        <h1 className="mt-3 text-[2.6rem] font-semibold leading-[1.05] tracking-[-0.02em] text-ink sm:text-[3.4rem]">
+          Find the barriers, then fix them in your code.
+        </h1>
+        <p className="mt-5 text-[1.125rem] leading-relaxed text-ink-soft">
+          I check the pages where people buy, write up every problem against WCAG 2.2 AA, and can fix them for you as
+          pull requests your team reviews. For a real example, read the{" "}
+          <Link href="/work" className={textLink}>
+            case studies
+          </Link>
+          .
+        </p>
+      </header>
+      <ServicesSection />
+      <ReportSection />
+      <ProcessSection />
+      <FaqSection />
+      <CtaBand />
+    </>
+  );
+}

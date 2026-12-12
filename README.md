@@ -57,14 +57,15 @@ npm install
 cp .env.example .env.local
 # then fill in the values (see the table below)
 
-# 3. Create the database table
+# 3. Create the database tables, then load the first case study
 npm run db:push
+npm run db:seed
 
 # 4. Start the dev server at http://localhost:3000
 npm run dev
 ```
 
-Then open `/admin`, sign in, and add your first project.
+Then open `/admin`, sign in, and write case studies or add side projects.
 
 ### Settings (`.env.local`)
 
@@ -77,6 +78,22 @@ Then open `/admin`, sign in, and add your first project.
 | `RESEND_API_KEY` | For contact form | Your Resend API key |
 | `CONTACT_FROM_EMAIL` | For contact form | Verified sender, e.g. `Portfolio <contact@your-domain.com>` |
 | `CONTACT_TO_EMAIL` | Optional | Where messages go. Defaults to the email in `src/data/profile.ts` |
+| `R2_ACCOUNT_ID` | For image uploads | Your Cloudflare account ID |
+| `R2_ACCESS_KEY_ID` | For image uploads | Access key ID of an R2 API token |
+| `R2_SECRET_ACCESS_KEY` | For image uploads | Secret access key of that token |
+| `R2_BUCKET` | For image uploads | The bucket name |
+| `R2_PUBLIC_URL` | For image uploads | The bucket's public URL, e.g. `https://pub-xxxx.r2.dev`, with no trailing slash |
+
+### Case study images (Cloudflare R2)
+
+Case study screenshots are uploaded from the admin panel to a Cloudflare R2 bucket. Without the five `R2_*` settings, everything else works and uploads are switched off.
+
+1. In the Cloudflare dashboard, open **R2 Object Storage** and create a bucket.
+2. In the bucket's **Settings**, turn on public access: either the `r2.dev` URL or, better for production, a custom domain such as `images.your-domain.com`. That address is `R2_PUBLIC_URL`.
+3. Back in R2, open **Manage API tokens** and create a token with **Object Read & Write**, limited to that one bucket. Copy the access key ID and secret into `R2_ACCESS_KEY_ID` and `R2_SECRET_ACCESS_KEY`. Your account ID is shown on the R2 overview page.
+4. Set the same five values in Vercel (Settings → Environment Variables) and redeploy. The site's Content Security Policy allows images from `R2_PUBLIC_URL` automatically.
+
+Uploads accept PNG, JPEG and WebP up to 4 MB. Each one needs alt text before the case study can be saved.
 
 ### Useful commands
 
@@ -87,12 +104,15 @@ npm start           # serve the production build
 npm run lint        # check code style
 npx tsc --noEmit    # type check
 npm run db:push     # sync the database schema
+npm run db:seed     # add the Saleor case study (skips it if it's already there)
+npm test            # run the tests
 ```
 
 ## Making it yours
 
 - **Personal info** (name, email, bio, social links, About page text): edit `src/data/profile.ts`.
-- **Projects**: use the admin panel at `/admin`. They are stored in the database.
+- **Case studies**: write them in the admin panel at `/admin/case-studies`. Drafts stay hidden until you publish, and Preview shows the page exactly as it will look. The status (under review, merged, not merged, delivered) drives every label, so the site never claims more than it should.
+- **Side projects**: also in the admin panel. They show on the About page and at `/projects`.
 - **Service copy** (offers, process, FAQ, facts and their sources): edit `service` in `src/data/profile.ts`. Keep every claim true.
 - **Look and feel** (colours, spacing, fonts): the design tokens are in `src/app/globals.css`. Every text colour pair is at least 4.5:1 against its background; re-check contrast if you change one. Shared button and link styles live in `src/lib/ui.ts`.
 
@@ -100,7 +120,7 @@ npm run db:push     # sync the database schema
 
 ```
 src/
-  app/            Pages and routes (home, projects, about, contact, admin)
+  app/            Pages and routes (home, services, case studies, about, contact, admin)
   components/     UI pieces (header, footer, hero, project rows, forms, admin tools)
   components/illustrations/   Hand-drawn SVG art
   data/profile.ts Personal info and About content

@@ -28,15 +28,21 @@ export function ExampleCard({ example, status, index }: { example: CaseStudyExam
       <div className="mt-5 grid gap-4 lg:grid-cols-2">
         <div>
           <p className="mb-2 text-[0.9rem] font-semibold text-fail">Before</p>
-          <pre className={`${panel} border-fail/25 bg-fail-wash text-ink`} tabIndex={0} aria-label={`Code before the fix: ${example.title}`}>
-            <code className="block whitespace-pre px-4">{example.before}</code>
-          </pre>
+          {/* A scrollable region needs to be focusable so keyboard users can scroll long lines. */}
+          <div role="region" tabIndex={0} aria-label={`Code before the fix: ${example.title}`} className={`${panel} border-fail/25 bg-fail-wash text-ink`}>
+            <pre>
+              <code className="block whitespace-pre px-4">{example.before}</code>
+            </pre>
+          </div>
         </div>
         <div>
           <p className="mb-2 text-[0.9rem] font-semibold text-pass">After</p>
-          <pre className={`${panel} border-pass/25 bg-pass-wash text-ink`} tabIndex={0} aria-label={`Code after the fix: ${example.title}`}>
-            <code className="block whitespace-pre px-4">{example.after}</code>
-          </pre>
+          {/* A scrollable region needs to be focusable so keyboard users can scroll long lines. */}
+          <div role="region" tabIndex={0} aria-label={`Code after the fix: ${example.title}`} className={`${panel} border-pass/25 bg-pass-wash text-ink`}>
+            <pre>
+              <code className="block whitespace-pre px-4">{example.after}</code>
+            </pre>
+          </div>
         </div>
       </div>
       {example.result && <p className="mt-4 leading-relaxed text-ink-soft">{example.result}</p>}

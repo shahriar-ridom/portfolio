@@ -1,7 +1,8 @@
 import Link from "next/link";
 import { profile, socials } from "@/data/profile";
 
-const link = "text-ink-soft underline-offset-4 hover:text-ink hover:underline";
+const link = "inline-flex min-h-8 items-center text-ink-soft underline-offset-4 hover:text-ink hover:underline";
+const heading = "font-mono text-[0.78rem] font-semibold uppercase tracking-[0.12em] text-ink";
 
 export function SiteFooter() {
   return (
@@ -9,17 +10,18 @@ export function SiteFooter() {
       <div className="grid gap-10 md:grid-cols-[1.4fr_1fr_1fr]">
         <div>
           <p className="text-[1.15rem] font-semibold text-ink">{profile.fullName}</p>
-          <p className="mt-2 max-w-sm text-ink-soft">{profile.role}. Based in {profile.location}.</p>
+          <p className="mt-2 max-w-sm text-ink-soft">
+            {profile.role}. Based in {profile.location}, working by email and pull requests.
+          </p>
         </div>
         <nav aria-label="Site">
-          <h2 className="font-semibold text-ink">Site</h2>
-          <ul className="mt-3 space-y-2">
+          <h2 className={heading}>Site</h2>
+          <ul className="mt-3 space-y-1">
             {[
-              ["/#services", "Services"],
+              ["/services", "Services"],
               ["/work", "Case studies"],
-              ["/#faq", "FAQ"],
-              ["/projects", "Projects"],
               ["/about", "About"],
+              ["/projects", "Side projects"],
               ["/contact", "Contact"],
               ["/accessibility", "Accessibility statement"],
             ].map(([href, label]) => (
@@ -32,8 +34,8 @@ export function SiteFooter() {
           </ul>
         </nav>
         <nav aria-label="Elsewhere">
-          <h2 className="font-semibold text-ink">Elsewhere</h2>
-          <ul className="mt-3 space-y-2">
+          <h2 className={heading}>Elsewhere</h2>
+          <ul className="mt-3 space-y-1">
             <li>
               <a className={link} href={socials.email.href}>
                 {profile.email}
@@ -47,6 +49,11 @@ export function SiteFooter() {
             <li>
               <a className={link} href={socials.linkedin.href} target="_blank" rel="noreferrer">
                 LinkedIn<span className="sr-only"> (opens in a new tab)</span>
+              </a>
+            </li>
+            <li>
+              <a className={link} href={socials.source.href} target="_blank" rel="noreferrer">
+                This site&apos;s code<span className="sr-only"> (opens in a new tab)</span>
               </a>
             </li>
           </ul>

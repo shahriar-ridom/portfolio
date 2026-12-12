@@ -1,13 +1,9 @@
 import type { Metadata } from "next";
 import { CaseStudySection } from "@/components/case-study-section";
 import { CtaBand } from "@/components/cta-band";
-import { FaqSection } from "@/components/faq-section";
 import { Hero } from "@/components/hero";
 import { JsonLd } from "@/components/json-ld";
-import { ReportSection } from "@/components/report-section";
-import { ProcessSection, ServicesSection, WhySection } from "@/components/services-section";
-import { WorkSection } from "@/components/work-section";
-import { getProjects } from "@/db/queries";
+import { ProcessStrip, ServicesBrief, WhySection } from "@/components/services-section";
 import { pageMetadata } from "@/lib/seo";
 import { homeSchema } from "@/lib/schema";
 import { profile } from "@/data/profile";
@@ -19,19 +15,15 @@ export const metadata: Metadata = pageMetadata({
   absoluteTitle: true,
 });
 
-export default async function Home() {
-  const projects = await getProjects();
+export default function Home() {
   return (
     <>
-      <JsonLd data={homeSchema(projects)} />
+      <JsonLd data={homeSchema} />
       <Hero />
       <WhySection />
-      <ServicesSection />
-      <ProcessSection />
-      <ReportSection />
+      <ServicesBrief />
       <CaseStudySection />
-      <WorkSection />
-      <FaqSection />
+      <ProcessStrip />
       <CtaBand />
     </>
   );
