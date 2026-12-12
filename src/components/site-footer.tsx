@@ -16,6 +16,7 @@ export function SiteFooter() {
           <ul className="mt-3 space-y-2">
             {[
               ["/#services", "Services"],
+              ["/work", "Case studies"],
               ["/#faq", "FAQ"],
               ["/projects", "Projects"],
               ["/about", "About"],

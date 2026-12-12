@@ -21,6 +21,7 @@ export const socials = {
 export const navLinks = [
   { label: "Services", href: "/#services" },
   { label: "Process", href: "/#process" },
+  { label: "Case studies", href: "/work" },
   { label: "FAQ", href: "/#faq" },
   { label: "Projects", href: "/projects" },
   { label: "About", href: "/about" },

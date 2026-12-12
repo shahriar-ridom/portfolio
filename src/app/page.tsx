@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { CaseStudySection } from "@/components/case-study-section";
 import { CtaBand } from "@/components/cta-band";
 import { FaqSection } from "@/components/faq-section";
 import { Hero } from "@/components/hero";
@@ -28,6 +29,7 @@ export default async function Home() {
       <ServicesSection />
       <ProcessSection />
       <ReportSection />
+      <CaseStudySection />
       <WorkSection />
       <FaqSection />
       <CtaBand />

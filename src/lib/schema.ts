@@ -1,5 +1,6 @@
 import { profile, service, siteUrl, socials } from "@/data/profile";
 import type { Project } from "./project-types";
+import { caseStudies, type CaseStudy } from "@/data/case-studies";
 
 const personId = `${siteUrl}/#person`;
 
@@ -126,6 +127,49 @@ export const projectSchema = (p: Project) => ({
         { "@type": "ListItem", position: 1, name: "Home", item: siteUrl },
         { "@type": "ListItem", position: 2, name: "Projects", item: `${siteUrl}/projects` },
         { "@type": "ListItem", position: 3, name: p.name, item: `${siteUrl}/projects/${p.slug}` },
+      ],
+    },
+  ],
+});
+
+const caseStudyArticle = (c: CaseStudy) => ({
+  "@type": "TechArticle",
+  "@id": `${siteUrl}/work/${c.slug}#article`,
+  url: `${siteUrl}/work/${c.slug}`,
+  headline: c.title,
+  description: c.summary,
+  datePublished: c.publishedAt,
+  dateModified: c.statusDate,
+  inLanguage: "en",
+  author: { "@id": personId },
+  about: ["Web accessibility", c.standard, c.project.name],
+  isBasedOn: c.links[0]?.href,
+});
+
+/** /work: person and the list of case studies. */
+export const caseStudiesSchema = {
+  "@context": "https://schema.org",
+  "@graph": [
+    personSchema,
+    {
+      "@type": "ItemList",
+      name: "Case studies",
+      itemListElement: caseStudies.map((c, i) => ({ "@type": "ListItem", position: i + 1, item: caseStudyArticle(c) })),
+    },
+  ],
+};
+
+export const caseStudySchema = (c: CaseStudy) => ({
+  "@context": "https://schema.org",
+  "@graph": [
+    caseStudyArticle(c),
+    personSchema,
+    {
+      "@type": "BreadcrumbList",
+      itemListElement: [
+        { "@type": "ListItem", position: 1, name: "Home", item: siteUrl },
+        { "@type": "ListItem", position: 2, name: "Case studies", item: `${siteUrl}/work` },
+        { "@type": "ListItem", position: 3, name: c.title, item: `${siteUrl}/work/${c.slug}` },
       ],
     },
   ],
