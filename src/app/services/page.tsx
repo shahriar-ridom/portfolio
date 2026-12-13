@@ -34,7 +34,7 @@ export default function ServicesPage() {
           .
         </p>
       </header>
-      <ServicesSection />
+      <ServicesSection label="Options" />
       <ReportSection />
       <ProcessSection />
       <FaqSection />

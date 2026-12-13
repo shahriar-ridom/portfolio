@@ -32,11 +32,11 @@ export function WhySection() {
   );
 }
 
-export function ServicesSection() {
+export function ServicesSection({ label = "Services" }: { label?: string } = {}) {
   const { offers } = service;
   return (
     <section id="services" aria-labelledby="services-heading" className="border-t border-line py-20 md:py-24">
-      <p className={eyebrow}>Services</p>
+      <p className={eyebrow}>{label}</p>
       <h2 id="services-heading" className={`${h2} mt-3`}>
         {offers.heading}
       </h2>

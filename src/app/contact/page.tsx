@@ -4,7 +4,7 @@ import { JsonLd } from "@/components/json-ld";
 import { pageMetadata } from "@/lib/seo";
 import { contactSchema } from "@/lib/schema";
 import { profile, socials } from "@/data/profile";
-import { eyebrow, textLink } from "@/lib/ui";
+import { button, eyebrow, textLink } from "@/lib/ui";
 
 export const metadata: Metadata = pageMetadata({
   title: "Contact",
@@ -18,7 +18,42 @@ const next = [
   "Nothing starts, and nothing is charged, until you say yes.",
 ];
 
+/**
+ * True when the form can deliver mail (Resend is set up). Without it the page offers email
+ * instead, so nobody fills in a form only to be told it didn't send.
+ */
+const contactFormConfigured = () => Boolean(process.env.RESEND_API_KEY && process.env.CONTACT_FROM_EMAIL);
+
+function EmailPanel() {
+  return (
+    <section
+      aria-labelledby="email-heading"
+      className="rounded-[28px] border border-line bg-surface p-6 shadow-[8px_8px_0_var(--color-highlight)] sm:p-9"
+    >
+      <h2 id="email-heading" className="text-[1.5rem] font-semibold tracking-tight text-ink">
+        Email me
+      </h2>
+      <p className="mt-3 leading-relaxed text-ink-soft">
+        Write to{" "}
+        <a className={textLink} href={socials.email.href}>
+          {profile.email}
+        </a>{" "}
+        with:
+      </p>
+      <ul className="mt-4 list-disc space-y-2 pl-5 leading-relaxed text-ink marker:text-ink-soft">
+        <li>your store&apos;s web address</li>
+        <li>what it&apos;s built with, like Next.js or a headless Shopify front end</li>
+        <li>anything customers have had trouble with</li>
+      </ul>
+      <a className={`${button.primary} mt-8`} href={socials.email.href}>
+        Email {profile.email}
+      </a>
+    </section>
+  );
+}
+
 export default function ContactPage() {
+  const formReady = contactFormConfigured();
   return (
     <div className="grid gap-12 pb-4 pt-12 md:pt-20 lg:grid-cols-[0.85fr_1.15fr] lg:gap-20">
       <JsonLd data={contactSchema} />
@@ -28,11 +63,17 @@ export default function ContactPage() {
           Tell me about your store.
         </h1>
         <p className="mt-5 max-w-md text-[1.125rem] leading-relaxed text-ink-soft">
-          A few lines are enough to start. You can also email me at{" "}
-          <a className={textLink} href={socials.email.href}>
-            {profile.email}
-          </a>
-          .
+          {formReady ? (
+            <>
+              A few lines are enough to start. You can also email me at{" "}
+              <a className={textLink} href={socials.email.href}>
+                {profile.email}
+              </a>
+              .
+            </>
+          ) : (
+            "A few lines are enough to start."
+          )}
         </p>
         <h2 className="mt-12 text-[1.25rem] font-semibold tracking-tight text-ink">What happens next</h2>
         <ol className="mt-4 space-y-4">
@@ -46,9 +87,7 @@ export default function ContactPage() {
           ))}
         </ol>
       </div>
-      <div>
-        <ContactForm />
-      </div>
+      <div>{formReady ? <ContactForm /> : <EmailPanel />}</div>
     </div>
   );
 }

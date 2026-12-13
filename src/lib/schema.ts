@@ -22,7 +22,7 @@ export const websiteSchema = {
   "@type": "WebSite",
   "@id": `${siteUrl}/#website`,
   url: siteUrl,
-  name: `${profile.name} — ${profile.role}`,
+  name: `${profile.fullName} — ${profile.role}`,
   description: profile.siteDescription,
   inLanguage: "en",
   publisher: { "@id": personId },

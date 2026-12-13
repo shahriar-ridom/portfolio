@@ -16,12 +16,12 @@ export function pageMetadata({
   path: string;
   absoluteTitle?: boolean;
 }): Metadata {
-  const full = absoluteTitle ? title : `${title} — ${profile.name}`;
+  const full = absoluteTitle ? title : `${title} — ${profile.fullName}`;
   return {
     title: absoluteTitle ? { absolute: title } : title,
     description,
     alternates: { canonical: path },
-    openGraph: { type: "website", siteName: `${profile.name}'s portfolio`, locale: "en_US", title: full, description, url: path },
+    openGraph: { type: "website", siteName: profile.fullName, locale: "en_US", title: full, description, url: path },
     twitter: { card: "summary_large_image", title: full, description },
   };
 }

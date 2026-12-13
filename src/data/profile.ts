@@ -162,7 +162,7 @@ export const service = {
 export const about = {
   introduction: [
     "I'm Shahriar, a Next.js and React developer. I help online stores become usable by everyone, including people who shop with a screen reader, a keyboard or zoom.",
-    "I came to accessibility through building things myself. When a page doesn't work with a keyboard or a screen reader, it isn't finished, so I test that way before I call anything done.",
+    "I came to accessibility through building things myself. When a page doesn't work with a keyboard or a screen reader, it isn't finished. So I check my work that way before I call anything done.",
     "Outside client work, I build native Linux tools in Rust and GTK4. They keep me close to how software really behaves: focus, input, memory and speed.",
   ],
   approach: [
@@ -184,7 +184,7 @@ export const about = {
     },
   ],
   toolbox: [
-    { group: "Accessibility", items: ["WCAG 2.2", "NVDA", "axe", "Keyboard and zoom testing"] },
+    { group: "Accessibility", items: ["WCAG 2.2", "NVDA", "axe", "keyboard and zoom testing"] },
     { group: "Web", items: ["Next.js", "React", "TypeScript", "Tailwind CSS", "Node.js"] },
     { group: "Systems", items: ["Rust", "GTK4", "GStreamer", "Linux"] },
   ],

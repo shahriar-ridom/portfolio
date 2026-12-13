@@ -14,7 +14,7 @@ export async function CaseStudySection() {
         <div>
           <p className={eyebrow}>Case studies</p>
           <h2 id="case-studies-heading" className={`${h2} mt-3`}>
-            The work, on real stores.
+            The work, in real code.
           </h2>
           <p className={sectionLead}>Every finding, the rule it broke and the code I changed, so you can check it yourself.</p>
         </div>

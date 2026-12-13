@@ -10,19 +10,19 @@ const fontHref = typeof fontFile === "string" ? (fontFile as string) : (fontFile
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
-  title: { default: `${profile.name} — ${profile.role}`, template: `%s — ${profile.name}` },
+  title: { default: `${profile.fullName} — ${profile.role}`, template: `%s — ${profile.fullName}` },
   description: profile.siteDescription,
-  applicationName: `${profile.name}'s portfolio`,
+  applicationName: profile.fullName,
   authors: [{ name: profile.fullName, url: siteUrl }],
   creator: profile.fullName,
   openGraph: {
     type: "website",
-    siteName: `${profile.name}'s portfolio`,
+    siteName: profile.fullName,
     locale: "en_US",
-    title: `${profile.name} — ${profile.role}`,
+    title: `${profile.fullName} — ${profile.role}`,
     description: profile.siteDescription,
   },
-  twitter: { card: "summary_large_image", title: `${profile.name} — ${profile.role}`, description: profile.siteDescription },
+  twitter: { card: "summary_large_image", title: `${profile.fullName} — ${profile.role}`, description: profile.siteDescription },
   robots: isIndexable
     ? { index: true, follow: true, googleBot: { index: true, follow: true, "max-image-preview": "large", "max-snippet": -1 } }
     : { index: false, follow: false },

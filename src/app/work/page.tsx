@@ -25,7 +25,7 @@ export default async function WorkPage() {
           id="work-page-heading"
           className="mt-3 text-[2.6rem] font-semibold leading-[1.05] tracking-[-0.02em] text-ink sm:text-[3.4rem]"
         >
-          Real stores, real fixes, code you can check.
+          Real fixes, in code you can check.
         </h1>
         <p className="mt-5 text-[1.125rem] leading-relaxed text-ink-soft">
           Each case study shows what I found, the WCAG 2.2 rule it broke and how I fixed it, with links to the code so
