@@ -16,7 +16,7 @@ export async function generateStaticParams() {
 export async function generateMetadata({ params }: PageProps<"/work/[slug]">): Promise<Metadata> {
   const study = await getCaseStudyBySlug((await params).slug);
   if (!study) return { title: "Case study not found", robots: { index: false } };
-  return pageMetadata({ title: study.title, description: study.summary.slice(0, 160), path: `/work/${study.slug}` });
+  return pageMetadata({ title: study.title, description: study.summary.slice(0, 160), path: `/work/${study.slug}`, imageBase: `/work/${study.slug}` });
 }
 
 export default async function CaseStudyPage({ params }: PageProps<"/work/[slug]">) {
