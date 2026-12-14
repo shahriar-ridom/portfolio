@@ -11,7 +11,7 @@ const highlight = "#ffd23f";
 
 /** The shared link-preview card: the site's paper background, SR badge and yellow-shadow panel. */
 export function ogCard({ eyebrow, title, subtitle }: { eyebrow: string; title: string; subtitle: string }) {
-  const titleSize = title.length > 60 ? 54 : title.length > 40 ? 62 : 72;
+  const titleSize = title.length > 60 ? 54 : 62;
   return new ImageResponse(
     (
       <div
@@ -57,7 +57,7 @@ export function ogCard({ eyebrow, title, subtitle }: { eyebrow: string; title: s
             border: `2px solid ${line}`,
             borderRadius: 32,
             boxShadow: `14px 14px 0 ${highlight}`,
-            padding: "44px 52px",
+            padding: "40px 52px",
             marginRight: 14,
           }}
         >
@@ -68,7 +68,7 @@ export function ogCard({ eyebrow, title, subtitle }: { eyebrow: string; title: s
             </div>
           </div>
           <div style={{ fontSize: titleSize, fontWeight: 700, lineHeight: 1.08, marginTop: 20 }}>{title}</div>
-          <div style={{ fontSize: 30, color: inkSoft, marginTop: 22, lineHeight: 1.3 }}>{subtitle}</div>
+          <div style={{ fontSize: 28, color: inkSoft, marginTop: 18, lineHeight: 1.3 }}>{subtitle}</div>
         </div>
 
         <div style={{ display: "flex" }}>
