@@ -31,7 +31,7 @@ export function SiteHeader() {
         </nav>
 
         <div className="flex items-center gap-2">
-          <Link href="/contact" className={`${button.compact} hidden sm:inline-flex`}>
+          <Link href="/contact" className={`${button.compact} max-sm:hidden`}>
             Get in touch
           </Link>
           <MobileMenu>
