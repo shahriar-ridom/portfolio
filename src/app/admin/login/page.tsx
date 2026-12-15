@@ -9,7 +9,7 @@ export default async function LoginPage() {
   if (await isAdmin()) redirect("/admin");
   return (
     <section className="mx-auto max-w-sm pb-10 pt-16">
-      <h1 className="text-[2rem] font-semibold tracking-tight text-ink">Admin</h1>
+      <h1 className="text-h2 font-semibold tracking-tight text-ink">Admin</h1>
       <p className="mt-2 text-ink-soft">Sign in to manage projects.</p>
       <LoginForm />
     </section>

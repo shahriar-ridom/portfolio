@@ -89,7 +89,7 @@ export function ProjectForm({ id, initial = blank, storedUploadMarkup = null }: 
         {text("live", "Live URL", { placeholder: "https://…" })}
       </div>
 
-      <label className="flex items-center gap-3 text-[0.95rem] text-ink">
+      <label className="flex items-center gap-3 text-body text-ink">
         <input type="checkbox" name="featured" defaultChecked={v.featured} className="size-4 accent-[#353535]" />
         Feature on the home page
       </label>

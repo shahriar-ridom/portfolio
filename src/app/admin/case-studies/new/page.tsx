@@ -11,10 +11,10 @@ export default async function NewCaseStudyPage() {
   await requireAdmin();
   return (
     <section className="pb-10 pt-10">
-      <Link href="/admin/case-studies" className="text-[0.95rem] text-ink-soft hover:text-ink">
+      <Link href="/admin/case-studies" className="text-body text-ink-soft hover:text-ink">
         ← All case studies
       </Link>
-      <h1 className="mb-8 mt-4 text-[2rem] font-semibold tracking-tight text-ink">Add case study</h1>
+      <h1 className="mb-8 mt-4 text-h2 font-semibold tracking-tight text-ink">Add case study</h1>
       <CaseStudyForm initial={blankCaseStudy()} uploadsEnabled={r2Config() !== null} />
     </section>
   );

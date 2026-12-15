@@ -5,7 +5,7 @@ import { FindingCard, errorFinding } from "./finding-card";
 export function ReportSection() {
   const { report } = service;
   return (
-    <section id="report" aria-labelledby="report-heading" className="border-t border-line py-20 md:py-24">
+    <section id="report" aria-labelledby="report-heading" className="border-t border-line py-14 md:py-24">
       <div className="grid items-start gap-12 lg:grid-cols-2 lg:gap-20">
         <div>
           <p className={eyebrow}>The report</p>

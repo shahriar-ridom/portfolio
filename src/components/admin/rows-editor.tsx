@@ -80,7 +80,7 @@ export function RowsEditor({
 
   return (
     <fieldset className="rounded-2xl border border-line p-5 sm:p-6">
-      <legend className="px-2 text-[1.1rem] font-semibold text-ink">{legend}</legend>
+      <legend className="px-2 text-lead font-semibold text-ink">{legend}</legend>
       {description && <p className={`${hint} mt-0`}>{description}</p>}
       <input type="hidden" name={name} value={JSON.stringify(rows.map((r) => r.values))} />
       <p className="sr-only" role="status">
@@ -91,7 +91,7 @@ export function RowsEditor({
         {rows.map((row, index) => (
           <li key={row.id} className="rounded-xl border border-line bg-surface p-4 sm:p-5">
             <div className="flex flex-wrap items-center justify-between gap-2">
-              <h3 className="text-[0.98rem] font-semibold text-ink">
+              <h3 className="text-body font-semibold text-ink">
                 {itemLabel} {index + 1}
               </h3>
               <div className="flex items-center gap-1">
@@ -141,7 +141,7 @@ export function RowsEditor({
                   "aria-invalid": err ? true : undefined,
                   "aria-describedby": describedBy,
                   "data-row-first": fi === 0 ? "" : undefined,
-                  className: `${field} ${f.code ? "font-mono text-[0.85rem]" : ""}`,
+                  className: `${field} ${f.code ? "font-mono text-secondary" : ""}`,
                 };
                 return (
                   <div key={f.key} className={f.half ? "" : "sm:col-span-2"}>

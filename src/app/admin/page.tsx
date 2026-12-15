@@ -17,7 +17,7 @@ export default async function AdminPage() {
       <AdminNav current="/admin" />
       <div className="mt-8 flex flex-wrap items-end justify-between gap-4">
         <div>
-          <h1 className="text-[2rem] font-semibold tracking-tight text-ink">Side projects</h1>
+          <h1 className="text-h2 font-semibold tracking-tight text-ink">Side projects</h1>
           <p className="mt-1 text-ink-soft">{rows.length} total. Shown on the About page and at /projects.</p>
         </div>
         <Link href="/admin/projects/new" className={buttonGhost}>Add project</Link>
@@ -30,11 +30,11 @@ export default async function AdminPage() {
             <div>
               <p className="font-medium text-ink">
                 {p.name}
-                {p.featured && <span className="ml-2 rounded-full border border-line px-2 py-0.5 text-[0.75rem] font-normal text-ink-soft">Featured</span>}
+                {p.featured && <span className="ml-2 rounded-full border border-line px-2 py-0.5 text-meta font-normal text-ink-soft">Featured</span>}
               </p>
-              <p className="text-[0.85rem] text-ink-soft">/{p.slug} · {p.status} · {p.tech.join(", ") || "no tech listed"}</p>
+              <p className="text-secondary text-ink-soft">/{p.slug} · {p.status} · {p.tech.join(", ") || "no tech listed"}</p>
             </div>
-            <div className="flex items-center gap-4 text-[0.9rem]">
+            <div className="flex items-center gap-4 text-secondary">
               <Link href={`/admin/projects/${p.id}`} className="text-ink underline decoration-line-strong underline-offset-4 hover:decoration-ink">
                 Edit<span className="sr-only"> {p.name}</span>
               </Link>

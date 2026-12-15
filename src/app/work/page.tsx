@@ -17,17 +17,17 @@ export const metadata: Metadata = pageMetadata({
 export default async function WorkPage() {
   const studies = await getCaseStudies();
   return (
-    <section aria-labelledby="work-page-heading" className="pt-12 md:pt-20">
+    <section aria-labelledby="work-page-heading" className="pt-8 md:pt-20">
       <JsonLd data={caseStudiesSchema(studies)} />
       <div className="max-w-2xl">
         <p className={eyebrow}>Case studies</p>
         <h1
           id="work-page-heading"
-          className="mt-3 text-[2.6rem] font-semibold leading-[1.05] tracking-[-0.02em] text-ink sm:text-[3.4rem]"
+          className="mt-3 text-h2-lg font-semibold leading-[1.1] tracking-[-0.02em] text-ink sm:text-display"
         >
           Real fixes, in code you can check.
         </h1>
-        <p className="mt-5 text-[1.125rem] leading-relaxed text-ink-soft">
+        <p className="mt-5 text-lead leading-relaxed text-ink-soft">
           Each case study shows what I found, the WCAG 2.2 rule it broke and how I fixed it, with links to the code so
           you can check every change yourself.
         </p>

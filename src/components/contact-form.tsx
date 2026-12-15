@@ -18,7 +18,7 @@ const initial: ContactState = { status: "idle" };
 const fields: ContactField[] = ["name", "email", "store", "service", "message"];
 
 const inputClass =
-  "block w-full rounded-2xl border border-control bg-surface px-4 py-3 text-[1.05rem] text-ink placeholder:text-[#6b717c] transition-colors hover:border-ink focus:border-ink aria-[invalid=true]:border-2 aria-[invalid=true]:border-fail";
+  "block w-full rounded-2xl border border-control bg-surface px-4 py-3 text-body text-ink placeholder:text-[#6b717c] hover:border-ink focus:border-ink aria-[invalid=true]:border-2 aria-[invalid=true]:border-fail";
 
 function Field({
   id,
@@ -41,13 +41,13 @@ function Field({
         {label} <span className="font-normal text-ink-soft">{optional ? "(optional)" : "(required)"}</span>
       </label>
       {hint && (
-        <p id={`${id}-hint`} className="mt-0.5 text-[0.95rem] text-ink-soft">
+        <p id={`${id}-hint`} className="mt-0.5 text-body text-ink-soft">
           {hint}
         </p>
       )}
       <div className="mt-2">{children}</div>
       {error && (
-        <p id={`${id}-error`} className="mt-2 flex items-start gap-1.5 text-[0.95rem] font-semibold text-fail">
+        <p id={`${id}-error`} className="mt-2 flex items-start gap-1.5 text-body font-semibold text-fail">
           <AlertCircle size={17} strokeWidth={2} aria-hidden className="mt-0.5 shrink-0" />
           {error}
         </p>
@@ -75,9 +75,9 @@ export function ContactForm() {
 
   if (state.status === "success") {
     return (
-      <div role="status" className="rounded-[28px] border border-line bg-surface p-8 sm:p-10">
+      <div role="status" className="rounded-[28px] border border-line bg-surface p-6 sm:p-10">
         <CheckCircle2 size={30} strokeWidth={1.75} aria-hidden className="text-pass" />
-        <p className="mt-4 text-[1.4rem] font-semibold text-ink">Message sent</p>
+        <p className="mt-4 text-h3 font-semibold text-ink">Message sent</p>
         <p className="mt-1 text-ink-soft">{state.message}</p>
       </div>
     );
@@ -88,7 +88,7 @@ export function ContactForm() {
       action={action}
       noValidate
       aria-label="Tell me about your store"
-      className="space-y-6 rounded-[28px] border border-line bg-surface p-6 shadow-[8px_8px_0_var(--color-highlight)] sm:p-9"
+      className="space-y-6 rounded-[28px] border border-line bg-surface p-5 shadow-[6px_6px_0_var(--color-highlight)] sm:p-9 sm:shadow-[8px_8px_0_var(--color-highlight)]"
       onSubmit={(e) => {
         const f = new FormData(e.currentTarget);
         const values = Object.fromEntries(fields.map((k) => [k, String(f.get(k) ?? "")])) as ContactValues;

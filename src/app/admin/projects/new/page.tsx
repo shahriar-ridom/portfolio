@@ -8,7 +8,7 @@ export default async function NewProjectPage() {
   await requireAdmin();
   return (
     <section className="pb-10 pt-14">
-      <h1 className="mb-8 text-[2rem] font-semibold tracking-tight text-ink">Add project</h1>
+      <h1 className="mb-8 text-h2 font-semibold tracking-tight text-ink">Add project</h1>
       <ProjectForm />
     </section>
   );

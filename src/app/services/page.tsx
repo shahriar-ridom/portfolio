@@ -20,12 +20,12 @@ export default function ServicesPage() {
   return (
     <>
       <JsonLd data={servicesSchema} />
-      <header className="max-w-3xl pb-4 pt-12 md:pt-20">
+      <header className="max-w-3xl pb-4 pt-8 md:pt-20">
         <p className={eyebrow}>Services</p>
-        <h1 className="mt-3 text-[2.6rem] font-semibold leading-[1.05] tracking-[-0.02em] text-ink sm:text-[3.4rem]">
+        <h1 className="mt-3 text-h2-lg font-semibold leading-[1.1] tracking-[-0.02em] text-ink sm:text-display">
           Find the barriers, then fix them in your code.
         </h1>
-        <p className="mt-5 text-[1.125rem] leading-relaxed text-ink-soft">
+        <p className="mt-5 text-lead leading-relaxed text-ink-soft">
           I check the pages where people buy, write up every problem against WCAG 2.2 AA, and can fix them for you as
           pull requests your team reviews. For a real example, read the{" "}
           <Link href="/work" className={textLink}>

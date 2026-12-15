@@ -39,6 +39,38 @@
   --color-highlight-wash: #fff4c7;
   --font-sans: "Source Sans 3", "Source Sans 3 Fallback", ui-sans-serif, system-ui, sans-serif;
   --font-mono: ui-monospace, "SF Mono", "Cascadia Mono", "Segoe UI Mono", Menlo, Consolas, monospace;
+
+  /* Type scale. Three text sizes (meta 12, secondary 14, body 16) and a short heading scale.
+     Use these utilities (text-body, text-h2...) instead of one-off rem values. Nothing goes below 12px. */
+  --text-meta: 0.75rem;
+  --text-meta--line-height: 1.4;
+  --text-secondary: 0.875rem;
+  --text-secondary--line-height: 1.5;
+  --text-body: 1rem;
+  --text-body--line-height: 1.6;
+  --text-lead: 1.125rem;
+  --text-lead--line-height: 1.6;
+  --text-title: 1.25rem;
+  --text-title--line-height: 1.3;
+  --text-h3: 1.5rem;
+  --text-h3--line-height: 1.25;
+  --text-h2: 2rem;
+  --text-h2--line-height: 1.15;
+  --text-h2-lg: 2.5rem;
+  --text-h2-lg--line-height: 1.1;
+  --text-h1: 3rem;
+  --text-h1--line-height: 1.1;
+  --text-display: 3.5rem;
+  --text-display--line-height: 1.1;
+  --text-hero: 4rem;
+  --text-hero--line-height: 1.1;
+  /* Body copy sits at 1.6; headings and card titles stay between 1.1 and 1.3. */
+  --leading-relaxed: 1.6;
+  --leading-snug: 1.3;
+
+  /* Motion tokens: 100 / 150 / 200 / 300ms only. Ease-out to enter, ease-in to leave. */
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-in: cubic-bezier(0.7, 0, 0.84, 0);
 }
 
 @layer base {
@@ -55,7 +87,7 @@
     color: var(--color-ink);
     font-family: var(--font-sans);
     -webkit-font-smoothing: antialiased;
-    font-size: 1.0625rem;
+    font-size: 1rem;
     line-height: 1.6;
   }
   /* Two-tone focus ring: a dark outline inside a yellow halo stays visible on light and dark
@@ -90,7 +122,7 @@
   }
 }
 
-/* One orchestrated entrance for the hero, one fade for page changes. */
+/* One short entrance for the hero and one fade for page changes, both within the 300ms motion budget. */
 @keyframes rise {
   from {
     opacity: 0;
@@ -111,24 +143,23 @@
 }
 @keyframes page-in {
   from {
-    transform: translateY(6px);
+    opacity: 0;
   }
   to {
     opacity: 1;
-    transform: none;
   }
 }
 
 @layer utilities {
   .animate-rise {
-    animation: rise 0.7s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+    animation: rise 300ms var(--ease-out) both;
     animation-delay: var(--delay, 0ms);
   }
   .animate-page {
-    animation: page-in 0.45s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+    animation: page-in 200ms var(--ease-out) both;
   }
   .animate-slide {
-    animation: slide 0.7s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+    animation: slide 300ms var(--ease-out) both;
     animation-delay: var(--delay, 0ms);
   }
 }
@@ -182,12 +213,12 @@
   .doodle.is-drawn .d {
     /* Outline draws first; any fill fades in once the stroke has mostly landed. */
     animation:
-      doodle-draw 1.1s cubic-bezier(0.65, 0, 0.35, 1) both,
-      doodle-fill 0.6s ease-out backwards;
-    animation-delay: calc(var(--i, 0) * 110ms), calc(var(--i, 0) * 110ms + 700ms);
+      doodle-draw 300ms var(--ease-out) both,
+      doodle-fill 200ms var(--ease-out) backwards;
+    animation-delay: calc(var(--i, 0) * 100ms), calc(var(--i, 0) * 100ms + 200ms);
   }
   .doodle.is-drawn .d-fade {
-    animation: doodle-fade 0.7s ease-out both;
-    animation-delay: calc(var(--i, 0) * 110ms);
+    animation: doodle-fade 200ms var(--ease-out) both;
+    animation-delay: calc(var(--i, 0) * 100ms);
   }
 }

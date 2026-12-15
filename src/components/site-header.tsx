@@ -1,47 +1,55 @@
 import Link from "next/link";
 import { Suspense } from "react";
-import { NavLinks } from "./nav-links";
-import { navLinks, profile } from "@/data/profile";
-import { button, navLinkClass } from "@/lib/ui";
+import { MobileMenu } from "./mobile-menu";
+import { NavLinks, NavLinksFallback } from "./nav-links";
+import { profile } from "@/data/profile";
+import { button, container } from "@/lib/ui";
 
+/**
+ * Full-width bar. From 768px the three links sit in the bar; below that they move into the Menu
+ * disclosure, which also holds the contact button, so the bar keeps to one 64px row on a phone.
+ */
 export function SiteHeader() {
   return (
-    <header className="grid grid-cols-[1fr_auto] items-center gap-y-3 pt-5 sm:pt-7 lg:grid-cols-[1fr_auto_1fr]">
-      <Link
-        href="/"
-        className="col-start-1 row-start-1 inline-flex items-center gap-2.5 justify-self-start whitespace-nowrap text-[1.15rem] font-semibold tracking-tight text-ink sm:text-[1.35rem]"
-      >
-        <span aria-hidden className="grid size-8 place-items-center rounded-lg bg-ink font-mono text-[0.85rem] font-semibold text-highlight">
-          SR
-        </span>
-        {profile.fullName}
-      </Link>
-
-      <nav
-        aria-label="Main"
-        className="col-span-2 row-start-2 -mx-1 border-t border-line pt-2 lg:col-span-1 lg:col-start-2 lg:row-start-1 lg:mx-0 lg:border-0 lg:pt-0"
-      >
-        {/* usePathname is dynamic on routes with params (admin edit), so give it a static fallback. */}
-        <Suspense
-          fallback={
-            <ul className="flex flex-wrap gap-x-1 gap-y-1">
-              {navLinks.map((l) => (
-                <li key={l.href}>
-                  <Link href={l.href} className={navLinkClass}>
-                    {l.label}
-                  </Link>
-                </li>
-              ))}
-            </ul>
-          }
+    <header className="relative border-b border-line bg-paper">
+      <div className={`${container} flex min-h-16 items-center justify-between gap-4 py-2.5 md:min-h-20`}>
+        <Link
+          href="/"
+          className="inline-flex min-h-11 items-center gap-2.5 whitespace-nowrap text-title font-semibold tracking-tight text-ink"
         >
-          <NavLinks />
-        </Suspense>
-      </nav>
+          <span aria-hidden className="grid size-8 place-items-center rounded-lg bg-ink font-mono text-secondary font-semibold text-highlight">
+            SR
+          </span>
+          {profile.fullName}
+        </Link>
 
-      <Link href="/contact" className={`${button.compact} col-start-2 row-start-1 justify-self-end lg:col-start-3`}>
-        Get in touch
-      </Link>
+        <nav aria-label="Main" className="hidden md:block">
+          {/* usePathname is dynamic on routes with params (admin edit), so give it a static fallback. */}
+          <Suspense fallback={<NavLinksFallback />}>
+            <NavLinks />
+          </Suspense>
+        </nav>
+
+        <div className="flex items-center gap-2">
+          <Link href="/contact" className={`${button.compact} hidden sm:inline-flex`}>
+            Get in touch
+          </Link>
+          <MobileMenu>
+            <div className="absolute inset-x-0 top-full z-40 border-b border-line bg-paper shadow-[0_12px_24px_-12px_rgba(21,24,29,0.06)]">
+              <div className={`${container} pb-5 pt-3`}>
+                <nav aria-label="Main">
+                  <Suspense fallback={<NavLinksFallback variant="menu" />}>
+                    <NavLinks variant="menu" />
+                  </Suspense>
+                </nav>
+                <Link href="/contact" className={`${button.primary} mt-4 w-full sm:hidden`}>
+                  Get in touch
+                </Link>
+              </div>
+            </div>
+          </MobileMenu>
+        </div>
+      </div>
     </header>
   );
 }

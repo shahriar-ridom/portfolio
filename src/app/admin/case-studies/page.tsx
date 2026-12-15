@@ -20,7 +20,7 @@ export default async function AdminCaseStudiesPage() {
       <AdminNav current="/admin/case-studies" />
       <div className="mt-8 flex flex-wrap items-end justify-between gap-4">
         <div>
-          <h1 className="text-[2rem] font-semibold tracking-tight text-ink">Case studies</h1>
+          <h1 className="text-h2 font-semibold tracking-tight text-ink">Case studies</h1>
           <p className="mt-1 text-ink-soft">
             {rows.length} total, {rows.filter((r) => r.published).length} published.
           </p>
@@ -41,16 +41,16 @@ export default async function AdminCaseStudiesPage() {
             <div>
               <p className="font-semibold text-ink">
                 {c.title}
-                <span className={`ml-2 rounded-full px-2 py-0.5 text-[0.78rem] font-semibold ${c.published ? "bg-pass-wash text-pass" : "border border-line text-ink-soft"}`}>
+                <span className={`ml-2 rounded-full px-2 py-0.5 text-meta font-semibold ${c.published ? "bg-pass-wash text-pass" : "border border-line text-ink-soft"}`}>
                   {c.published ? "Published" : "Draft"}
                 </span>
-                {c.featured && <span className="ml-2 rounded-full border border-line px-2 py-0.5 text-[0.78rem] font-normal text-ink-soft">Featured</span>}
+                {c.featured && <span className="ml-2 rounded-full border border-line px-2 py-0.5 text-meta font-normal text-ink-soft">Featured</span>}
               </p>
-              <p className="text-[0.9rem] text-ink-soft">
+              <p className="text-secondary text-ink-soft">
                 /work/{c.slug} · {caseStudyStatusLabel(c)} · {c.fixes.length} fixes · updated {formatCaseStudyDate(c.updatedAt)}
               </p>
             </div>
-            <div className="flex items-center gap-5 text-[0.95rem]">
+            <div className="flex items-center gap-5 text-body">
               <Link href={`/admin/case-studies/${c.id}/preview`} className={link}>
                 Preview<span className="sr-only"> {c.title}</span>
               </Link>

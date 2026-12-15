@@ -6,7 +6,7 @@ import { ProjectVisual } from "./illustrations/project-visual";
 import { StatusBadge } from "./status-badge";
 
 const linkClass =
-  "inline-flex items-center gap-1.5 text-[0.95rem] text-ink underline decoration-line-strong underline-offset-4 transition-colors hover:decoration-ink";
+  "inline-flex items-center gap-1.5 text-body text-ink underline decoration-line-strong underline-offset-4 hover:decoration-ink";
 
 export function ProjectRow({
   project,
@@ -27,12 +27,12 @@ export function ProjectRow({
       </div>
       <div className="max-w-md">
         <StatusBadge status={project.status} />
-        <Heading className="mt-4 text-[1.75rem] font-semibold leading-tight tracking-tight text-ink">
+        <Heading className="mt-4 text-h2 font-semibold leading-tight tracking-tight text-ink">
           <Link href={`/projects/${project.slug}`} className="underline-offset-4 hover:underline">
             {project.name}
           </Link>
         </Heading>
-        <p className="mt-2 text-[1.02rem] leading-relaxed text-ink-soft">{project.description}</p>
+        <p className="mt-2 text-body leading-relaxed text-ink-soft">{project.description}</p>
         <ul className="mt-4 flex flex-wrap gap-x-3 gap-y-1 text-sm text-ink-soft" aria-label="Technologies">
           {project.tech.map((t, i) => (
             <li key={`${t}-${i}`} className="flex items-center gap-3">

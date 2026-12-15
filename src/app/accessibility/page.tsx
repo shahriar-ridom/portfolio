@@ -12,18 +12,18 @@ export const metadata: Metadata = pageMetadata({
 /** Update this date, and the lists below, whenever the site is tested again. Only list checks that were really done. */
 const lastReviewed = "December 2026";
 
-const h2 = "text-[1.6rem] font-semibold tracking-tight text-ink";
+const h2 = "text-h3 font-semibold tracking-tight text-ink";
 const body = "mt-3 leading-relaxed text-ink-soft";
 const list = "mt-3 list-disc space-y-2 pl-6 leading-relaxed text-ink-soft marker:text-ink-soft";
 
 export default function AccessibilityPage() {
   return (
-    <article className="max-w-3xl pb-8 pt-12 md:pt-20">
+    <article className="max-w-3xl pb-8 pt-8 md:pt-20">
       <p className={eyebrow}>Accessibility statement</p>
-      <h1 className="mt-3 text-[2.6rem] font-semibold leading-[1.05] tracking-[-0.02em] text-ink sm:text-[3.4rem]">
+      <h1 className="mt-3 text-h2-lg font-semibold leading-[1.1] tracking-[-0.02em] text-ink sm:text-display">
         This site should work for everyone.
       </h1>
-      <p className="mt-5 text-[1.2rem] leading-relaxed text-ink-soft">
+      <p className="mt-5 text-lead leading-relaxed text-ink-soft">
         I fix accessibility problems for a living, so this site is held to the same standard as the stores I work on.
         Last reviewed: {lastReviewed}.
       </p>

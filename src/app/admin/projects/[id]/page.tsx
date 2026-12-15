@@ -17,7 +17,7 @@ export default async function EditProjectPage({ params }: PageProps<"/admin/proj
 
   return (
     <section className="pb-10 pt-14">
-      <h1 className="mb-8 text-[2rem] font-semibold tracking-tight text-ink">Edit {p.name}</h1>
+      <h1 className="mb-8 text-h2 font-semibold tracking-tight text-ink">Edit {p.name}</h1>
       <ProjectForm
         id={p.id}
         storedUploadMarkup={p.doodleSvg}

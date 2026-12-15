@@ -22,13 +22,13 @@ export default async function AboutPage() {
   return (
     <>
       <JsonLd data={aboutSchema} />
-      <div className="grid gap-12 pb-12 pt-12 md:pt-20 lg:grid-cols-[0.8fr_1.2fr] lg:gap-20">
+      <div className="grid gap-12 pb-12 pt-8 md:pt-20 lg:grid-cols-[0.8fr_1.2fr] lg:gap-20">
         <header className="lg:sticky lg:top-10 lg:self-start">
           <p className={eyebrow}>About</p>
-          <h1 className="mt-3 text-[2.6rem] font-semibold leading-[1.05] tracking-[-0.02em] text-ink sm:text-[3.4rem]">
+          <h1 className="mt-3 text-h2-lg font-semibold leading-[1.1] tracking-[-0.02em] text-ink sm:text-display">
             Hi, I&apos;m {profile.name}.
           </h1>
-          <p className="mt-5 text-[1.125rem] text-ink-soft">
+          <p className="mt-5 text-lead text-ink-soft">
             {profile.role}. Based in {profile.location}.
           </p>
           <ul className="mt-6 flex flex-wrap gap-x-6 gap-y-2">
@@ -51,20 +51,20 @@ export default async function AboutPage() {
         </header>
 
         <div className="max-w-2xl space-y-16">
-          <section aria-label="Introduction" className="space-y-5 text-[1.2rem] leading-[1.7] text-ink">
+          <section aria-label="Introduction" className="space-y-5 text-lead leading-relaxed text-ink">
             {about.introduction.map((p) => (
               <p key={p}>{p}</p>
             ))}
           </section>
 
           <section aria-labelledby="approach">
-            <h2 id="approach" className="text-[1.75rem] font-semibold tracking-tight text-ink">
+            <h2 id="approach" className="text-h2 font-semibold tracking-tight text-ink">
               How I work
             </h2>
             <dl className="mt-6 grid gap-6 sm:grid-cols-2">
               {about.approach.map((a) => (
                 <div key={a.title} className="rounded-3xl border border-line bg-surface p-6">
-                  <dt className="text-[1.1rem] font-semibold text-ink">{a.title}</dt>
+                  <dt className="text-lead font-semibold text-ink">{a.title}</dt>
                   <dd className="mt-2 leading-relaxed text-ink-soft">{a.body}</dd>
                 </div>
               ))}
@@ -72,7 +72,7 @@ export default async function AboutPage() {
           </section>
 
           <section aria-labelledby="test-this-site" className="rounded-[24px] border border-line bg-surface p-7 sm:p-8">
-            <h2 id="test-this-site" className="text-[1.75rem] font-semibold tracking-tight text-ink">
+            <h2 id="test-this-site" className="text-h2 font-semibold tracking-tight text-ink">
               Test this site before you trust me
             </h2>
             <p className="mt-4 leading-relaxed text-ink-soft">
@@ -94,7 +94,7 @@ export default async function AboutPage() {
           </section>
 
           <section aria-labelledby="toolbox">
-            <h2 id="toolbox" className="text-[1.75rem] font-semibold tracking-tight text-ink">
+            <h2 id="toolbox" className="text-h2 font-semibold tracking-tight text-ink">
               Tools I use
             </h2>
             <dl className="mt-6 divide-y divide-line border-y border-line">
@@ -109,7 +109,7 @@ export default async function AboutPage() {
 
           {projects.length > 0 && (
             <section aria-labelledby="side-projects">
-              <h2 id="side-projects" className="text-[1.75rem] font-semibold tracking-tight text-ink">
+              <h2 id="side-projects" className="text-h2 font-semibold tracking-tight text-ink">
                 Side projects
               </h2>
               <p className="mt-2 leading-relaxed text-ink-soft">Software I build outside client work, mostly native Linux tools.</p>
@@ -121,9 +121,9 @@ export default async function AboutPage() {
                         <span className="block font-semibold text-ink underline decoration-transparent decoration-2 underline-offset-4 group-hover:decoration-ink">
                           {p.name}
                         </span>
-                        <span className="mt-0.5 block font-mono text-[0.85rem] text-ink-soft">{p.tech.join(" · ")}</span>
+                        <span className="mt-0.5 block font-mono text-secondary text-ink-soft">{p.tech.join(" · ")}</span>
                       </span>
-                      <ArrowRight size={18} strokeWidth={1.75} aria-hidden className="mt-1 shrink-0 text-ink-soft transition-transform group-hover:translate-x-0.5" />
+                      <ArrowRight size={18} strokeWidth={1.75} aria-hidden className="mt-1 shrink-0 text-ink-soft transition-transform duration-150 ease-out group-hover:translate-x-0.5" />
                     </Link>
                   </li>
                 ))}

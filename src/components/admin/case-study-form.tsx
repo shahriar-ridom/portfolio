@@ -101,7 +101,7 @@ export function CaseStudyForm({
   };
 
   const section = "grid gap-5 rounded-2xl border border-line p-5 sm:p-6";
-  const legend = "px-2 text-[1.1rem] font-semibold text-ink";
+  const legend = "px-2 text-lead font-semibold text-ink";
 
   return (
     <form ref={formRef} action={action} key={state.values ? `server-${errorCount}` : "initial"} className="grid max-w-3xl gap-8">
@@ -110,7 +110,7 @@ export function CaseStudyForm({
       {state.message && (
         <div role="alert" className="rounded-2xl border-2 border-fail bg-fail-wash p-4 text-fail">
           <p className="font-semibold">{state.message}</p>
-          {errorCount > 0 && <p className="mt-1 text-[0.95rem]">{errorCount === 1 ? "1 field needs" : `${errorCount} fields need`} attention.</p>}
+          {errorCount > 0 && <p className="mt-1 text-body">{errorCount === 1 ? "1 field needs" : `${errorCount} fields need`} attention.</p>}
         </div>
       )}
 
@@ -124,11 +124,11 @@ export function CaseStudyForm({
       <fieldset className={section}>
         <legend className={legend}>Publishing</legend>
         <div className="flex flex-wrap gap-x-8 gap-y-3">
-          <label className="flex min-h-10 items-center gap-3 text-[0.98rem] text-ink">
+          <label className="flex min-h-10 items-center gap-3 text-body text-ink">
             <input type="checkbox" name="published" defaultChecked={v.published} className="size-5 accent-[#15181d]" />
             Published (drafts are only visible here)
           </label>
-          <label className="flex min-h-10 items-center gap-3 text-[0.98rem] text-ink">
+          <label className="flex min-h-10 items-center gap-3 text-body text-ink">
             <input type="checkbox" name="featured" defaultChecked={v.featured} className="size-5 accent-[#15181d]" />
             Feature on the home page
           </label>

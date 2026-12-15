@@ -58,7 +58,7 @@ export function ImagesEditor({
 
   return (
     <fieldset className="rounded-2xl border border-line p-5 sm:p-6">
-      <legend className="px-2 text-[1.1rem] font-semibold text-ink">Screenshots</legend>
+      <legend className="px-2 text-lead font-semibold text-ink">Screenshots</legend>
       <p className={`${hint} mt-0`}>
         PNG, JPEG or WebP, up to 4 MB each. They show under the before-and-after code. Removed images are deleted when
         you save.
@@ -115,7 +115,7 @@ export function ImagesEditor({
                       setImages((list) => list.filter((x) => x.key !== img.key));
                       setStatus(`Image ${i + 1} removed.`);
                     }}
-                    className="inline-flex min-h-10 items-center gap-2 rounded-full px-3 text-[0.9rem] text-fail hover:bg-fail-wash"
+                    className="inline-flex min-h-10 items-center gap-2 rounded-full px-3 text-secondary text-fail hover:bg-fail-wash"
                   >
                     <Trash2 size={16} aria-hidden /> Remove image {i + 1}
                   </button>

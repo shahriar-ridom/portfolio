@@ -6,18 +6,19 @@ import {
   formatCaseStudyDate,
   type CaseStudy,
 } from "@/lib/case-study-types";
+import { bleed } from "@/lib/ui";
 import { CaseStudyStatus } from "./case-study-status";
 import { ExampleCard } from "./example-card";
 import { Prose } from "./prose";
 
-const h2 = "text-[1.75rem] font-semibold leading-tight tracking-tight text-ink sm:text-[2rem]";
-const label = "font-mono text-[0.78rem] uppercase tracking-[0.1em]";
+const h2 = "text-h2 font-semibold leading-tight tracking-tight text-ink sm:text-h2";
+const label = "font-mono text-meta uppercase tracking-[0.1em]";
 const externalLink =
-  "inline-flex items-center gap-1.5 font-semibold text-white underline decoration-white/40 decoration-2 underline-offset-4 transition-colors hover:decoration-highlight";
+  "inline-flex items-center gap-1.5 font-semibold text-white underline decoration-white/40 decoration-2 underline-offset-4 hover:decoration-highlight";
 
 function Section({ id, title, children, wide = false }: { id: string; title: string; children: React.ReactNode; wide?: boolean }) {
   return (
-    <section aria-labelledby={id} className={`mt-16 ${wide ? "" : "max-w-3xl"}`}>
+    <section aria-labelledby={id} className={`mt-12 min-w-0 md:mt-16 ${wide ? "" : "max-w-3xl"}`}>
       <h2 id={id} className={h2}>
         {title}
       </h2>
@@ -39,19 +40,19 @@ function Fact({ term, children }: { term: string; children: React.ReactNode }) {
 export function CaseStudyArticle({ study }: { study: CaseStudy }) {
   const fixStatus = caseStudyFixStatus(study);
   return (
-    <article className="pb-6 pt-8 md:pt-12">
+    <article className="pb-6 pt-4 md:pt-10">
       <nav aria-label="Breadcrumb">
-        <Link href="/work" className="inline-flex min-h-11 items-center gap-1.5 text-[0.95rem] text-ink-soft hover:text-ink">
+        <Link href="/work" className="inline-flex min-h-11 items-center gap-1.5 text-body text-ink-soft hover:text-ink">
           <ArrowLeft size={16} strokeWidth={1.5} aria-hidden /> All case studies
         </Link>
       </nav>
 
-      <header className="on-night mt-4 rounded-[28px] bg-night px-6 py-10 text-white sm:px-10 sm:py-14">
+      <header className={`on-night ${bleed} mt-2 bg-night px-5 py-10 text-white sm:mt-4 sm:px-10 sm:py-14`}>
         <CaseStudyStatus study={study} onNight />
-        <h1 className="mt-5 max-w-4xl text-[2.3rem] font-semibold leading-[1.08] tracking-[-0.02em] sm:text-[3.1rem]">
+        <h1 className="mt-5 max-w-4xl text-h2-lg font-semibold leading-[1.1] tracking-[-0.02em] sm:text-h1">
           {study.title}
         </h1>
-        <p className="mt-5 max-w-3xl text-[1.18rem] leading-relaxed text-night-soft">{study.summary}</p>
+        <p className="mt-5 max-w-3xl text-lead leading-relaxed text-night-soft">{study.summary}</p>
         {study.links.length > 0 && (
           <div className="mt-8 border-t border-white/15 pt-6">
             <p className={`${label} text-night-soft`}>Check the work</p>
@@ -103,22 +104,22 @@ export function CaseStudyArticle({ study }: { study: CaseStudy }) {
 
       {study.fixes.length > 0 && (
         <Section id="fixes" title={`The ${study.fixes.length} ${study.fixes.length === 1 ? "fix" : "fixes"}`} wide>
-          <ol className="grid gap-4 md:grid-cols-2">
+          <ol className="grid gap-4 md:grid-cols-2 [&>li]:min-w-0">
             {study.fixes.map((f, i) => (
-              <li key={i} className="rounded-[20px] border border-line bg-surface p-6">
+              <li key={i} className="rounded-[20px] border border-line bg-surface p-5 sm:p-6">
                 <div className="flex items-start gap-4">
-                  <span aria-hidden className="grid size-9 shrink-0 place-items-center rounded-full bg-highlight font-mono text-[0.9rem] font-semibold text-ink">
+                  <span aria-hidden className="grid size-9 shrink-0 place-items-center rounded-full bg-highlight font-mono text-secondary font-semibold text-ink">
                     {i + 1}
                   </span>
                   <div>
-                    <h3 className="text-[1.15rem] font-semibold leading-snug tracking-tight text-ink">
+                    <h3 className="text-lead font-semibold leading-snug tracking-tight text-ink">
                       <span className="sr-only">{i + 1}. </span>
                       {f.title}
                     </h3>
                     <p className={`${label} mt-2 text-ink-soft`}>WCAG {f.rule}</p>
                   </div>
                 </div>
-                <dl className="mt-4 grid gap-x-4 gap-y-2 text-[0.98rem] sm:grid-cols-[7.5rem_1fr]">
+                <dl className="mt-4 grid gap-x-4 gap-y-2 text-body sm:grid-cols-[7.5rem_1fr]">
                   {f.who && (
                     <>
                       <dt className="font-semibold text-ink">Who it affects</dt>
@@ -144,7 +145,7 @@ export function CaseStudyArticle({ study }: { study: CaseStudy }) {
             {study.examples.length === 1 ? "One of the fixes" : `${study.examples.length} of the fixes`}, as they appear in
             the code. Lines are shortened to the part that changed.
           </p>
-          <div className="mt-6 grid gap-6">
+          <div className="mt-6 grid gap-6 [&>*]:min-w-0">
             {study.examples.map((e, i) => (
               <ExampleCard key={i} example={e} status={fixStatus} index={i} />
             ))}
@@ -154,13 +155,13 @@ export function CaseStudyArticle({ study }: { study: CaseStudy }) {
 
       {study.images.length > 0 && (
         <Section id="screenshots" title="Screenshots" wide>
-          <div className="grid gap-6 md:grid-cols-2">
+          <div className="grid gap-6 md:grid-cols-2 [&>*]:min-w-0">
             {study.images.map((img) => (
               <figure key={img.key} className="overflow-hidden rounded-[20px] border border-line bg-surface">
                 {/* Images are already sized and compressed on upload, and served from Cloudflare R2. */}
                 {/* eslint-disable-next-line @next/next/no-img-element */}
                 <img src={img.url} alt={img.alt} width={img.width} height={img.height} loading="lazy" decoding="async" className="h-auto w-full" />
-                {img.caption && <figcaption className="px-5 py-3 text-[0.95rem] text-ink-soft">{img.caption}</figcaption>}
+                {img.caption && <figcaption className="px-5 py-3 text-body text-ink-soft">{img.caption}</figcaption>}
               </figure>
             ))}
           </div>

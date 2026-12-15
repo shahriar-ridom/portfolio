@@ -9,7 +9,7 @@ export async function CaseStudySection() {
   if (studies.length === 0) return null;
 
   return (
-    <section id="case-studies" aria-labelledby="case-studies-heading" className="border-t border-line py-20 md:py-24">
+    <section id="case-studies" aria-labelledby="case-studies-heading" className="border-t border-line py-14 md:py-24">
       <div className="flex flex-wrap items-end justify-between gap-6">
         <div>
           <p className={eyebrow}>Case studies</p>

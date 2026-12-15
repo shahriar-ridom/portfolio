@@ -11,7 +11,7 @@ import { projectSchema } from "@/lib/schema";
 import { pageMetadata } from "@/lib/seo";
 
 const linkClass =
-  "inline-flex items-center gap-1.5 text-[0.95rem] text-ink underline decoration-line-strong underline-offset-4 transition-colors hover:decoration-ink";
+  "inline-flex items-center gap-1.5 text-body text-ink underline decoration-line-strong underline-offset-4 hover:decoration-ink";
 
 export async function generateStaticParams() {
   const projects = await getProjects();
@@ -37,17 +37,17 @@ export default async function ProjectPage({ params }: PageProps<"/projects/[slug
     <article className="pb-6 pt-14 md:pt-20">
       <JsonLd data={projectSchema(project)} />
       <nav aria-label="Breadcrumb">
-        <Link href="/projects" className="inline-flex items-center gap-1.5 text-[0.95rem] text-ink-soft hover:text-ink">
+        <Link href="/projects" className="inline-flex items-center gap-1.5 text-body text-ink-soft hover:text-ink">
           <ArrowLeft size={16} strokeWidth={1.5} aria-hidden /> All projects
         </Link>
       </nav>
       <div className="mt-8 grid items-center gap-10 md:grid-cols-2 md:gap-14">
         <div className="max-w-md">
           <StatusBadge status={project.status} />
-          <h1 className="mt-4 text-[2.4rem] font-semibold leading-[1.12] tracking-tight text-ink sm:text-[2.85rem]">
+          <h1 className="mt-4 text-h2-lg font-semibold leading-[1.1] tracking-tight text-ink sm:text-h1">
             {project.name}
           </h1>
-          <p className="mt-4 text-[1.05rem] leading-relaxed text-ink-soft">{project.description}</p>
+          <p className="mt-4 text-body leading-relaxed text-ink-soft">{project.description}</p>
           <ul className="mt-5 flex flex-wrap gap-x-3 gap-y-1 text-sm text-ink-soft" aria-label="Technologies">
             {project.tech.map((t, i) => (
               <li key={`${t}-${i}`} className="flex items-center gap-3">

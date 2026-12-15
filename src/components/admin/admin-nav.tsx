@@ -17,7 +17,7 @@ export function AdminNav({ current }: { current: (typeof tabs)[number]["href"] }
               <Link
                 href={t.href}
                 aria-current={t.href === current ? "page" : undefined}
-                className="inline-flex min-h-11 items-center rounded-full px-4 text-[0.98rem] text-ink-soft hover:bg-wash hover:text-ink aria-[current=page]:bg-ink aria-[current=page]:font-semibold aria-[current=page]:text-white"
+                className="inline-flex min-h-11 items-center rounded-full px-4 text-body text-ink-soft hover:bg-wash hover:text-ink aria-[current=page]:bg-ink aria-[current=page]:font-semibold aria-[current=page]:text-white"
               >
                 {t.label}
               </Link>
@@ -26,7 +26,7 @@ export function AdminNav({ current }: { current: (typeof tabs)[number]["href"] }
         </ul>
       </nav>
       <form action={logout}>
-        <button type="submit" className="inline-flex min-h-10 items-center text-[0.95rem] text-ink-soft underline decoration-line-strong underline-offset-4 hover:text-ink">
+        <button type="submit" className="inline-flex min-h-10 items-center text-body text-ink-soft underline decoration-line-strong underline-offset-4 hover:text-ink">
           Sign out
         </button>
       </form>

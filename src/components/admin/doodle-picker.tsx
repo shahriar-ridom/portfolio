@@ -24,7 +24,7 @@ export function DoodlePicker({ initialSource, initialTemplate, storedUploadMarku
 
   const tab = (value: "template" | "upload", text: string) => (
     <label
-      className={`cursor-pointer rounded-full border px-4 py-1.5 text-[0.9rem] transition-colors has-[:focus-visible]:outline has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-offset-2 has-[:focus-visible]:outline-ink ${
+      className={`cursor-pointer rounded-full border px-4 py-1.5 text-secondary transition-colors has-[:focus-visible]:outline has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-offset-2 has-[:focus-visible]:outline-ink ${
         source === value ? "border-ink bg-ink text-white" : "border-line-strong text-ink hover:border-ink"
       }`}
     >
@@ -42,7 +42,7 @@ export function DoodlePicker({ initialSource, initialTemplate, storedUploadMarku
 
   return (
     <fieldset>
-      <legend className="mb-1.5 text-[0.9rem] font-medium text-ink">Doodle</legend>
+      <legend className="mb-1.5 text-secondary font-medium text-ink">Doodle</legend>
       <div className="flex gap-2">
         {tab("template", "Choose a template")}
         {tab("upload", "Upload SVG")}
@@ -67,7 +67,7 @@ export function DoodlePicker({ initialSource, initialTemplate, storedUploadMarku
               <svg viewBox="0 0 240 150" aria-hidden className="w-full" fill="none" stroke="#232323" strokeWidth={3} strokeLinecap="round" strokeLinejoin="round">
                 <g dangerouslySetInnerHTML={{ __html: templateMarkup(t.key) }} />
               </svg>
-              <span className="mt-1 block text-center text-[0.8rem] text-ink-soft">{t.label}</span>
+              <span className="mt-1 block text-center text-secondary text-ink-soft">{t.label}</span>
             </button>
           ))}
         </div>
@@ -82,7 +82,7 @@ export function DoodlePicker({ initialSource, initialTemplate, storedUploadMarku
             const f = e.target.files?.[0];
             setPreviewUrl(f ? URL.createObjectURL(f) : null);
           }}
-          className="block w-full text-[0.9rem] text-ink-soft file:mr-4 file:rounded-full file:border file:border-ink file:bg-transparent file:px-4 file:py-1.5 file:text-ink hover:file:bg-ink hover:file:text-white"
+          className="block w-full text-secondary text-ink-soft file:mr-4 file:rounded-full file:border file:border-ink file:bg-transparent file:px-4 file:py-1.5 file:text-ink hover:file:bg-ink hover:file:text-white"
         />
         <p className={hint}>
           One drawing made of paths and basic shapes, 100 KB max. It&apos;s centered, resized to fit and
@@ -95,7 +95,7 @@ export function DoodlePicker({ initialSource, initialTemplate, storedUploadMarku
           ) : storedUploadMarkup ? (
             <Doodle markup={storedUploadMarkup} label="Current uploaded doodle" className="w-[78%]" />
           ) : (
-            <span className="text-[0.85rem] text-ink-soft">No file chosen</span>
+            <span className="text-secondary text-ink-soft">No file chosen</span>
           )}
         </div>
       </div>

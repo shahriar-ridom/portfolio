@@ -21,14 +21,14 @@ export default async function EditCaseStudyPage({ params }: PageProps<"/admin/ca
   return (
     <section className="pb-10 pt-10">
       <div className="flex flex-wrap items-center justify-between gap-3">
-        <Link href="/admin/case-studies" className="text-[0.95rem] text-ink-soft hover:text-ink">
+        <Link href="/admin/case-studies" className="text-body text-ink-soft hover:text-ink">
           ← All case studies
         </Link>
-        <Link href={`/admin/case-studies/${study.id}/preview`} className="text-[0.95rem] text-ink underline decoration-line-strong underline-offset-4">
+        <Link href={`/admin/case-studies/${study.id}/preview`} className="text-body text-ink underline decoration-line-strong underline-offset-4">
           Preview this case study
         </Link>
       </div>
-      <h1 className="mb-8 mt-4 text-[2rem] font-semibold tracking-tight text-ink">Edit {study.title}</h1>
+      <h1 className="mb-8 mt-4 text-h2 font-semibold tracking-tight text-ink">Edit {study.title}</h1>
       <CaseStudyForm id={study.id} initial={initial} uploadsEnabled={r2Config() !== null} />
     </section>
   );
