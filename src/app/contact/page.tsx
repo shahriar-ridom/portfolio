@@ -7,8 +7,9 @@ import { profile, socials } from "@/data/profile";
 import { button, eyebrow, textLink } from "@/lib/ui";
 
 export const metadata: Metadata = pageMetadata({
-  title: "Contact",
-  description: "Ask Shahriar to check and fix accessibility problems in your Next.js or React online store.",
+  title: "Contact: ask about an accessibility check",
+  description:
+    "Ask Shahriar Ridom to check and fix accessibility problems in your Next.js or React online store. Tell me about your store and get a fixed quote.",
   path: "/contact",
 });
 

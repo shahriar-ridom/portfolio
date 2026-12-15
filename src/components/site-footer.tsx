@@ -25,13 +25,21 @@ export function SiteFooter() {
                 ["/work", "Case studies"],
                 ["/about", "About"],
                 ["/projects", "Side projects"],
+                ["/ai", "AI Image Detective"],
                 ["/contact", "Contact"],
                 ["/accessibility", "Accessibility statement"],
               ].map(([href, label]) => (
                 <li key={href}>
-                  <Link className={link} href={href}>
-                    {label}
-                  </Link>
+                  {/* /ai is a static app outside the Next router, so it gets a plain link (full page load). */}
+                  {href === "/ai" ? (
+                    <a className={link} href={href}>
+                      {label}
+                    </a>
+                  ) : (
+                    <Link className={link} href={href}>
+                      {label}
+                    </Link>
+                  )}
                 </li>
               ))}
             </ul>

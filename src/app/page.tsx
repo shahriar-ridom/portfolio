@@ -9,8 +9,9 @@ import { homeSchema } from "@/lib/schema";
 import { profile } from "@/data/profile";
 
 export const metadata: Metadata = pageMetadata({
-  title: `${profile.fullName} — Accessibility fixes for Next.js and React online stores`,
-  description: profile.siteDescription,
+  title: `WCAG 2.2 accessibility fixes for Next.js stores — ${profile.fullName}`,
+  description:
+    "I find and fix accessibility problems in Next.js and React online stores, in your own code and checked against WCAG 2.2 AA, so every customer can check out.",
   path: "/",
   absoluteTitle: true,
 });

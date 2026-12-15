@@ -8,7 +8,7 @@ import { pageMetadata } from "@/lib/seo";
 import { eyebrow, textLink } from "@/lib/ui";
 
 export const metadata: Metadata = pageMetadata({
-  title: "Case studies",
+  title: "Accessibility case studies: WCAG 2.2 fixes",
   description:
     "Accessibility work on real Next.js stores, with every fix tied to its WCAG 2.2 rule and linked to the code so you can check it.",
   path: "/work",

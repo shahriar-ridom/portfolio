@@ -10,7 +10,7 @@ import { about, profile, socials } from "@/data/profile";
 import { eyebrow, textLink } from "@/lib/ui";
 
 export const metadata: Metadata = pageMetadata({
-  title: "About",
+  title: "About: Next.js accessibility developer",
   description:
     "About Shahriar Ridom: a Next.js and React developer who finds and fixes accessibility problems in online stores, and builds native Linux tools in Rust on the side.",
   path: "/about",

@@ -23,6 +23,9 @@ export const metadata: Metadata = {
     description: profile.siteDescription,
   },
   twitter: { card: "summary_large_image", title: `${profile.fullName} — ${profile.role}`, description: profile.siteDescription },
+  ...(process.env.GOOGLE_SITE_VERIFICATION
+    ? { verification: { google: process.env.GOOGLE_SITE_VERIFICATION } }
+    : {}),
   robots: isIndexable
     ? { index: true, follow: true, googleBot: { index: true, follow: true, "max-image-preview": "large", "max-snippet": -1 } }
     : { index: false, follow: false },

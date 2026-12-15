@@ -15,7 +15,18 @@ export const personSchema = {
   jobTitle: "Web accessibility developer",
   knowsAbout: ["Web accessibility", "WCAG 2.2", "Next.js", "React", "TypeScript", "Rust", "Linux", "GTK"],
   sameAs: [socials.github.href, socials.linkedin.href],
+  knowsLanguage: ["en", "bn"],
+  homeLocation: { "@type": "Country", name: "Bangladesh" },
 };
+
+/** Home > page breadcrumb trail. `trail` is the path after Home, as [name, path] pairs. */
+export const breadcrumbSchema = (trail: [name: string, path: string][]) => ({
+  "@type": "BreadcrumbList",
+  itemListElement: [
+    { "@type": "ListItem", position: 1, name: "Home", item: siteUrl },
+    ...trail.map(([name, path], i) => ({ "@type": "ListItem", position: i + 2, name, item: `${siteUrl}${path}` })),
+  ],
+});
 
 export const websiteSchema = {
   "@context": "https://schema.org",
@@ -77,10 +88,10 @@ const faqSchema = {
   })),
 };
 
-/** Person + project list. Used by the home page and /projects. */
+/** Person + project list. Used by /projects. */
 export const projectsSchema = (projects: Project[]) => ({
   "@context": "https://schema.org",
-  "@graph": [personSchema, projectList(projects)],
+  "@graph": [personSchema, projectList(projects), breadcrumbSchema([["Side projects", "/projects"]])],
 });
 
 /** Home page: person and service. */
@@ -92,23 +103,46 @@ export const homeSchema = {
 /** Services page: the service, its offers and the FAQ. */
 export const servicesSchema = {
   "@context": "https://schema.org",
-  "@graph": [personSchema, serviceSchema, faqSchema],
+  "@graph": [personSchema, serviceSchema, faqSchema, breadcrumbSchema([["Services", "/services"]])],
 };
 
 export const aboutSchema = {
   "@context": "https://schema.org",
-  "@type": "ProfilePage",
-  url: `${siteUrl}/about`,
-  name: `About ${profile.name}`,
-  mainEntity: personSchema,
+  "@graph": [
+    {
+      "@type": "ProfilePage",
+      url: `${siteUrl}/about`,
+      name: `About ${profile.fullName}`,
+      mainEntity: personSchema,
+    },
+    breadcrumbSchema([["About", "/about"]]),
+  ],
 };
 
 export const contactSchema = {
   "@context": "https://schema.org",
-  "@type": "ContactPage",
-  url: `${siteUrl}/contact`,
-  name: `Contact ${profile.name}`,
-  about: { "@id": personId },
+  "@graph": [
+    {
+      "@type": "ContactPage",
+      url: `${siteUrl}/contact`,
+      name: `Contact ${profile.fullName}`,
+      about: { "@id": personId },
+    },
+    breadcrumbSchema([["Contact", "/contact"]]),
+  ],
+};
+
+export const accessibilitySchema = {
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebPage",
+      url: `${siteUrl}/accessibility`,
+      name: "Accessibility statement",
+      about: { "@id": `${siteUrl}/#website` },
+    },
+    breadcrumbSchema([["Accessibility statement", "/accessibility"]]),
+  ],
 };
 
 export const projectSchema = (p: Project) => ({
@@ -127,14 +161,10 @@ export const projectSchema = (p: Project) => ({
       ...(p.live ? { sameAs: [p.live] } : {}),
     },
     personSchema,
-    {
-      "@type": "BreadcrumbList",
-      itemListElement: [
-        { "@type": "ListItem", position: 1, name: "Home", item: siteUrl },
-        { "@type": "ListItem", position: 2, name: "Side projects", item: `${siteUrl}/projects` },
-        { "@type": "ListItem", position: 3, name: p.name, item: `${siteUrl}/projects/${p.slug}` },
-      ],
-    },
+    breadcrumbSchema([
+      ["Side projects", "/projects"],
+      [p.name, `/projects/${p.slug}`],
+    ]),
   ],
 });
 
@@ -162,6 +192,7 @@ export const caseStudiesSchema = (caseStudies: CaseStudy[]) => ({
       name: "Case studies",
       itemListElement: caseStudies.map((c, i) => ({ "@type": "ListItem", position: i + 1, item: caseStudyArticle(c) })),
     },
+    breadcrumbSchema([["Case studies", "/work"]]),
   ],
 });
 
@@ -170,13 +201,9 @@ export const caseStudySchema = (c: CaseStudy) => ({
   "@graph": [
     caseStudyArticle(c),
     personSchema,
-    {
-      "@type": "BreadcrumbList",
-      itemListElement: [
-        { "@type": "ListItem", position: 1, name: "Home", item: siteUrl },
-        { "@type": "ListItem", position: 2, name: "Case studies", item: `${siteUrl}/work` },
-        { "@type": "ListItem", position: 3, name: c.title, item: `${siteUrl}/work/${c.slug}` },
-      ],
-    },
+    breadcrumbSchema([
+      ["Case studies", "/work"],
+      [c.title, `/work/${c.slug}`],
+    ]),
   ],
 });

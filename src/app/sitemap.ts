@@ -6,10 +6,11 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const [projects, caseStudies] = await Promise.all([getProjects(), getCaseStudies()]);
   const latest = projects.reduce((m, p) => (p.updatedAt > m ? p.updatedAt : m), "");
   const lastModified = latest ? new Date(latest) : undefined;
+  const newestStudy = caseStudies.reduce((m, c) => (c.updatedAt > m ? c.updatedAt : m), "");
   return [
     { url: siteUrl, lastModified, priority: 1 },
     { url: `${siteUrl}/services`, priority: 0.9 },
-    { url: `${siteUrl}/work`, priority: 0.9 },
+    { url: `${siteUrl}/work`, lastModified: newestStudy ? new Date(newestStudy) : undefined, priority: 0.9 },
     ...caseStudies.map((c) => ({
       url: `${siteUrl}/work/${c.slug}`,
       lastModified: new Date(c.updatedAt),
@@ -24,5 +25,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     { url: `${siteUrl}/about`, priority: 0.5 },
     { url: `${siteUrl}/contact`, priority: 0.6 },
     { url: `${siteUrl}/accessibility`, priority: 0.3 },
+    // The AI Image Detective, a static app served from public/ai.
+    { url: `${siteUrl}/ai`, priority: 0.5 },
   ];
 }

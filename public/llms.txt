@@ -1,0 +1,20 @@
+# Shahriar Ridom
+
+> Shahriar Ridom finds and fixes accessibility problems in Next.js and React online stores, in the store's own code, checked against WCAG 2.2 AA. Based in Bangladesh (UTC+6), working by email and pull requests.
+
+## Main pages
+
+- [Services](https://www.ridom.dev/services): an accessibility check, or a check and fix, covering home, category, product, cart and checkout pages. Fixed quote after a look at the store.
+- [Case studies](https://www.ridom.dev/work): accessibility work on real Next.js store code, each fix tied to its WCAG 2.2 rule and linked to the code.
+- [About](https://www.ridom.dev/about): who Shahriar is and how he works.
+- [Contact](https://www.ridom.dev/contact): ask about a check, or email info@ridom.dev.
+- [Accessibility statement](https://www.ridom.dev/accessibility): how this site is built and tested.
+
+## Free tools
+
+- [AI Image Detective](https://www.ridom.dev/ai): checks a photo for Content Credentials, AI labels, edit history and camera data, in the browser. Photos are never uploaded.
+
+## Optional
+
+- [Side projects](https://www.ridom.dev/projects): web apps, native Linux apps and Rust tools.
+- [Source code of this site](https://github.com/shahriar-ridom/portfolio)

@@ -10,7 +10,7 @@ import { servicesSchema } from "@/lib/schema";
 import { eyebrow, textLink } from "@/lib/ui";
 
 export const metadata: Metadata = pageMetadata({
-  title: "Services",
+  title: "Accessibility audit and fixes for Next.js stores",
   description:
     "An accessibility check, or a check and fix, for Next.js and React online stores: tested by hand against WCAG 2.2 AA and fixed in your own code.",
   path: "/services",

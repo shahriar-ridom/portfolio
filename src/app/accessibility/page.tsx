@@ -1,4 +1,6 @@
 import type { Metadata } from "next";
+import { JsonLd } from "@/components/json-ld";
+import { accessibilitySchema } from "@/lib/schema";
 import { pageMetadata } from "@/lib/seo";
 import { profile, socials } from "@/data/profile";
 import { eyebrow, textLink } from "@/lib/ui";
@@ -19,6 +21,7 @@ const list = "mt-3 list-disc space-y-2 pl-6 leading-relaxed text-ink-soft marker
 export default function AccessibilityPage() {
   return (
     <article className="max-w-3xl pb-8 pt-8 md:pt-20">
+      <JsonLd data={accessibilitySchema} />
       <p className={eyebrow}>Accessibility statement</p>
       <h1 className="mt-3 text-h2-lg font-semibold leading-[1.1] tracking-[-0.02em] text-ink sm:text-display">
         This site should work for everyone.
