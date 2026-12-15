@@ -1,12 +1,13 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { ArrowLeft, ArrowUpRight } from "lucide-react";
+import { ArrowLeft, ArrowRight, ArrowUpRight } from "lucide-react";
 import { Github } from "@/components/icons";
 import { JsonLd } from "@/components/json-ld";
 import { ProjectVisual } from "@/components/illustrations/project-visual";
 import { StatusBadge } from "@/components/status-badge";
 import { getProjectBySlug, getProjects } from "@/db/queries";
+import { productPages } from "@/data/product-pages";
 import { projectSchema } from "@/lib/schema";
 import { pageMetadata } from "@/lib/seo";
 
@@ -57,6 +58,12 @@ export default async function ProjectPage({ params }: PageProps<"/projects/[slug
             ))}
           </ul>
           <div className="mt-7 flex flex-wrap items-center gap-x-6 gap-y-2">
+            {productPages[project.slug] && (
+              <Link href={productPages[project.slug].href} className={linkClass}>
+                {productPages[project.slug].label}
+                <ArrowRight size={17} strokeWidth={1.5} aria-hidden />
+              </Link>
+            )}
             {project.github && (
               <a href={project.github} target="_blank" rel="noreferrer" className={linkClass}>
                 <Github size={17} />

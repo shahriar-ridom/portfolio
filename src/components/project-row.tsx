@@ -1,7 +1,8 @@
 import Link from "next/link";
-import { ArrowUpRight } from "lucide-react";
+import { ArrowRight, ArrowUpRight } from "lucide-react";
 import { Github } from "./icons";
 import type { Project } from "@/lib/project-types";
+import { productPages } from "@/data/product-pages";
 import { ProjectVisual } from "./illustrations/project-visual";
 import { StatusBadge } from "./status-badge";
 
@@ -42,6 +43,13 @@ export function ProjectRow({
           ))}
         </ul>
         <div className="mt-6 flex flex-wrap items-center gap-x-6 gap-y-2">
+          {productPages[project.slug] && (
+            <Link href={productPages[project.slug].href} className={linkClass}>
+              {productPages[project.slug].label}
+              <span className="sr-only"> for {project.name}</span>
+              <ArrowRight size={17} strokeWidth={1.5} aria-hidden />
+            </Link>
+          )}
           {project.github && (
             <a href={project.github} target="_blank" rel="noreferrer" className={linkClass}>
               <Github size={17} />

@@ -39,7 +39,7 @@ I also have a private **admin panel (`/admin`)**. After I sign in with a passwor
 
 ### Highlights
 
-- **Fast.** Pages are cached, CSS is inlined, there are no raster images (illustrations are inline SVG), and there is very little client-side JavaScript.
+- **Fast.** Pages are cached, CSS is inlined, illustrations are inline SVG (the only raster images are the Luma screenshots on `/luma`, served as sized WebP files), and there is very little client-side JavaScript.
 - **Accessible.** It has a skip link, visible focus outlines, proper landmarks, AA contrast, labelled form fields, and it respects "reduce motion".
 - **SEO-ready.** It has page titles and descriptions, canonical URLs, a sitemap, `robots.txt`, generated social share images, and structured data (JSON-LD).
 - **Safe.** Contact and login are rate-limited, and the contact form has a honeypot to catch bots. Admin sessions are signed cookies, and uploaded SVG doodles are sanitized. The server refuses to start in production with a broken config.

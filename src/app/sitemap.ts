@@ -27,5 +27,6 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     { url: `${siteUrl}/accessibility`, priority: 0.3 },
     // The AI Image Detective, a static app served from public/ai.
     { url: `${siteUrl}/ai`, priority: 0.5 },
+    { url: `${siteUrl}/luma`, priority: 0.6 },
   ];
 }

@@ -26,6 +26,7 @@ export function SiteFooter() {
                 ["/about", "About"],
                 ["/projects", "Side projects"],
                 ["/ai", "AI Image Detective"],
+                ["/luma", "Luma file manager"],
                 ["/contact", "Contact"],
                 ["/accessibility", "Accessibility statement"],
               ].map(([href, label]) => (

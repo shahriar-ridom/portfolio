@@ -207,3 +207,49 @@ export const caseStudySchema = (c: CaseStudy) => ({
     ]),
   ],
 });
+
+/** /luma: the Luma product page as a SoftwareApplication, with its maker and breadcrumb. */
+export const lumaSchema = ({
+  name,
+  description,
+  license,
+  repo,
+  version,
+  downloadUrl,
+  screenshots,
+}: {
+  name: string;
+  description: string;
+  license: string;
+  repo: string;
+  version: string | null;
+  downloadUrl: string;
+  screenshots: string[];
+}) => ({
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "SoftwareApplication",
+      "@id": `${siteUrl}/luma#app`,
+      url: `${siteUrl}/luma`,
+      name,
+      description,
+      applicationCategory: "UtilitiesApplication",
+      applicationSubCategory: "File manager",
+      operatingSystem: "Linux",
+      offers: { "@type": "Offer", price: "0", priceCurrency: "USD" },
+      license: `https://spdx.org/licenses/${license}.html`,
+      isAccessibleForFree: true,
+      downloadUrl,
+      screenshot: screenshots,
+      sameAs: [repo],
+      author: { "@id": personId },
+      ...(version ? { softwareVersion: version } : {}),
+    },
+    personSchema,
+    breadcrumbSchema([
+      ["Side projects", "/projects"],
+      [name, "/luma"],
+    ]),
+  ],
+});

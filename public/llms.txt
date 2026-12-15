@@ -14,6 +14,10 @@
 
 - [AI Image Detective](https://www.ridom.dev/ai): checks a photo for Content Credentials, AI labels, edit history and camera data, in the browser. Photos are never uploaded.
 
+## Software
+
+- [Luma](https://www.ridom.dev/luma): a free, native file manager for Linux built in Rust with GTK4 and libadwaita. Four views, Quick Look, a convert wheel, Git badges, undo and Disk Manager. Downloads for Debian, Ubuntu, Fedora, Arch and any distribution via AppImage.
+
 ## Optional
 
 - [Side projects](https://www.ridom.dev/projects): web apps, native Linux apps and Rust tools.
