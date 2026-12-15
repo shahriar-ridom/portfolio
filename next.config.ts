@@ -11,7 +11,7 @@ function r2Origin(): string {
   }
 }
 
-// Next inlines its bootstrap scripts, the JSON-LD and (with inlineCss) the stylesheet, and a nonce
+// Next inlines its bootstrap scripts and the JSON-LD, and React writes inline style attributes; a nonce
 // would force every page to render per request, so script/style keep 'unsafe-inline'. Everything
 // else is locked down: no plugins, no framing, no foreign forms, same-origin connections only.
 const csp = [
@@ -63,8 +63,9 @@ const nextConfig: NextConfig = {
   compress: true,
   reactStrictMode: true,
   experimental: {
-    // Tailwind output is tiny: inline it so CSS never blocks first paint.
-    inlineCss: true,
+    // inlineCss is off on purpose: on Next 16.4 it put the whole Tailwind sheet (~44 KB) into every
+    // page three times (a <style> tag plus twice in the RSC payload). As a linked file it is sent once,
+    // cached as immutable by the browser and Vercel's CDN, and reused on every page.
     // Case study image uploads are capped at 4 MB in the app; leave room for the form around them.
     serverActions: { bodySizeLimit: "5mb" },
   },
