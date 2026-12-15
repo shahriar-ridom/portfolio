@@ -12,6 +12,8 @@ const eslintConfig = defineConfig([
     "out/**",
     "build/**",
     "next-env.d.ts",
+    // Prebuilt AI Image Detective bundle (built from its own project).
+    "public/ai/**",
   ]),
 ]);
 

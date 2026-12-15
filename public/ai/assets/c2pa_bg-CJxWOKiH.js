@@ -1,0 +1,1 @@
+var e=`/ai/assets/c2pa_bg-B6h_sFLB.wasm`;export{e as default};

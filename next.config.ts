@@ -38,6 +38,24 @@ const securityHeaders = [
   { key: "Permissions-Policy", value: "camera=(), microphone=(), geolocation=(), payment=(), usb=()" },
 ];
 
+// The AI Image Detective at /ai is a prebuilt static app in public/ai (source: ai-image-detective).
+// It reads Content Credentials with a WebAssembly module in a Web Worker, so its pages need
+// 'wasm-unsafe-eval' and blob: workers. Nothing else changes, and no image ever leaves the browser.
+const detectiveCsp = [
+  "default-src 'self'",
+  "script-src 'self' 'wasm-unsafe-eval'",
+  "worker-src 'self' blob:",
+  "connect-src 'self'",
+  "img-src 'self' blob: data:",
+  "style-src 'self'",
+  "font-src 'self'",
+  "object-src 'none'",
+  "base-uri 'none'",
+  "form-action 'none'",
+  "frame-ancestors 'none'",
+  "upgrade-insecure-requests",
+].join("; ");
+
 const nextConfig: NextConfig = {
   cacheComponents: true,
   partialPrefetching: true,
@@ -58,8 +76,20 @@ const nextConfig: NextConfig = {
       },
     },
   },
+  async rewrites() {
+    return [{ source: "/ai", destination: "/ai/index.html" }];
+  },
   async headers() {
-    return [{ source: "/:path*", headers: securityHeaders }];
+    return [
+      { source: "/:path*", headers: securityHeaders },
+      // Later entries win for the same header key, so these override the site-wide CSP on /ai.
+      { source: "/ai", headers: [{ key: "Content-Security-Policy", value: detectiveCsp }] },
+      { source: "/ai/:path*", headers: [{ key: "Content-Security-Policy", value: detectiveCsp }] },
+      {
+        source: "/ai/assets/:path*",
+        headers: [{ key: "Cache-Control", value: "public, max-age=31536000, immutable" }],
+      },
+    ];
   },
 };
 

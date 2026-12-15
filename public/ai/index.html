@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>AI Image Detective: check if a photo is AI-made</title>
+    <meta name="description" content="Free, private check for AI images. Reads Content Credentials (C2PA), IPTC AI labels, AI generator settings, edit history and camera data in your browser. Your photo is never uploaded." />
+    <meta name="theme-color" content="#3730a3" />
+    <meta property="og:title" content="AI Image Detective" />
+    <meta property="og:description" content="Check a photo for AI labels, Content Credentials, edit history and camera data. Private: runs in your browser." />
+    <meta property="og:type" content="website" />
+    <link rel="icon" href="/ai/favicon.svg" type="image/svg+xml" />
+    <script type="module" crossorigin src="/ai/assets/index-BiGUPFVw.js"></script>
+    <link rel="stylesheet" crossorigin href="/ai/assets/index-DS86pNgh.css">
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to main content</a>
+    <header class="site-header">
+      <div class="wrap header-inner">
+        <a class="brand" href="/ai" aria-label="AI Image Detective home">
+          <svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true" focusable="false"><circle cx="13" cy="13" r="9" /><path d="M20 20l8 8" /><path d="M13 8l1.4 3.6L18 13l-3.6 1.4L13 18l-1.4-3.6L8 13l3.6-1.4z" /></svg>
+          <span>AI Image Detective</span>
+        </a>
+        <p class="privacy-pill"><span aria-hidden="true">●</span> Runs in your browser. Nothing is uploaded.</p>
+      </div>
+    </header>
+
+    <main id="main" class="wrap">
+      <section id="upload" class="hero" aria-labelledby="page-title">
+        <h1 id="page-title">Is this photo real, or made with AI?</h1>
+        <p class="lede">Drop in a photo to see the evidence it carries: signed Content Credentials, AI labels from Google, OpenAI, Midjourney and others, AI generator settings, edit history and camera data. No guesswork score, just what the file says and how much to trust it.</p>
+
+        <label id="drop-zone" class="drop-zone" for="file-input">
+          <svg class="drop-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 16V4 M7 9l5-5 5 5 M4 16v4h16v-4" /></svg>
+          <span class="drop-title">Choose a photo</span>
+          <span class="drop-hint">or drag it here, or paste it with Ctrl+V / Cmd+V. JPEG, PNG, WebP, HEIC, AVIF and TIFF.</span>
+        </label>
+        <input id="file-input" class="file-input" type="file" accept="image/*,.heic,.heif,.avif" aria-describedby="privacy-note" />
+        <p id="privacy-note" class="muted small">Your photo is read on this device and never sent to a server.</p>
+
+        <div class="samples">
+          <p class="small-heading" id="samples-label">No photo handy? Try a sample:</p>
+          <ul class="sample-list" aria-labelledby="samples-label">
+            <li><button type="button" class="button secondary" data-sample="ai-content-credentials.jpg">AI image with Content Credentials</button></li>
+            <li><button type="button" class="button secondary" data-sample="stable-diffusion.png">Stable Diffusion PNG</button></li>
+            <li><button type="button" class="button secondary" data-sample="phone-photo.jpg">Phone camera photo</button></li>
+          </ul>
+        </div>
+        <p id="status" class="status" role="status" aria-live="polite"></p>
+      </section>
+
+      <div id="report-root" class="report-root"></div>
+
+      <section class="about" aria-labelledby="about-heading">
+        <h2 id="about-heading">How it works, and what it can’t do</h2>
+        <div class="faq">
+          <details>
+            <summary>What does it check?</summary>
+            <ul>
+              <li><strong>Content Credentials (C2PA):</strong> signed records added by Google (Gemini, Pixel), OpenAI (ChatGPT, DALL·E), Adobe Firefly, Microsoft, Samsung, Leica, Sony and others. They’re verified against the official C2PA trust list.</li>
+              <li><strong>IPTC AI labels:</strong> the “digital source type” field that Google, Midjourney, Meta and stock sites use to mark AI images.</li>
+              <li><strong>AI generator settings:</strong> prompts and settings saved by Stable Diffusion WebUI, ComfyUI, InvokeAI, NovelAI and similar tools.</li>
+              <li><strong>Camera and edit data:</strong> EXIF camera, lens and date, editing software, edit history and location.</li>
+            </ul>
+          </details>
+          <details>
+            <summary>Why is there no “AI probability” score?</summary>
+            <p>Pixel-based AI detectors guess, and they are often wrong in both directions. This tool shows only evidence it can point to, and says how strong each piece is, so you can judge for yourself.</p>
+          </details>
+          <details>
+            <summary>If it finds nothing, is the photo real?</summary>
+            <p>No. Social networks, chat apps and screenshots remove metadata from real photos and AI images alike. “No markers” means “no evidence”, not “real”. Use the reverse image search and SynthID links in the report for more.</p>
+          </details>
+          <details>
+            <summary>What about invisible watermarks like SynthID?</summary>
+            <p>Google’s SynthID is hidden in the pixels and can only be read by Google. The report links to the free check in the Gemini app. If an image’s Content Credentials say a watermark was added, the report shows that too.</p>
+          </details>
+          <details>
+            <summary>Is my photo private?</summary>
+            <p>Yes. Everything runs in your browser with open-source libraries (the Content Authenticity Initiative’s c2pa-web and exifr). There are no uploads, no accounts and no tracking.</p>
+          </details>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="wrap">
+        <p>Built by <a href="https://ridom.dev">Shahriar at ridom.dev</a>. A detector only: it reads labels, it never removes them.</p>
+      </div>
+    </footer>
+    <div class="drag-overlay" aria-hidden="true"><p>Drop the photo to check it</p></div>
+  </body>
+</html>
