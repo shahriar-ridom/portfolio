@@ -122,48 +122,47 @@ export default async function LumaPage() {
       </nav>
 
       {/* Hero: name, promise, one download action, then the app itself. */}
-      <header className="mt-4 md:mt-6">
-        <div className="flex items-center gap-4">
-          {/* eslint-disable-next-line @next/next/no-img-element -- 96px app icon */}
-          <img
-            src="/images/luma/luma-icon-192.webp"
-            width={64}
-            height={64}
-            alt=""
-            className="size-14 sm:size-16"
-            fetchPriority="high"
-          />
-          <p className={eyebrow}>File manager for Linux</p>
+      <header className="mt-4 grid gap-6 md:mt-6 lg:grid-cols-[1fr_1fr] lg:items-end lg:gap-14">
+        <div>
+          <div className="flex items-center gap-4">
+            {/* eslint-disable-next-line @next/next/no-img-element -- 64px app icon */}
+            <img
+              src="/images/luma/luma-icon-192.webp"
+              width={64}
+              height={64}
+              alt=""
+              className="size-14 sm:size-16"
+              fetchPriority="high"
+            />
+            <p className={eyebrow}>File manager for Linux</p>
+          </div>
+          <h1 className="animate-slide mt-6 text-h1 font-semibold leading-[1.1] tracking-[-0.02em] text-ink sm:text-display lg:text-hero">
+            Luma
+          </h1>
+          <p
+            className="animate-rise mt-4 max-w-[22ch] text-h3 font-semibold leading-[1.2] text-ink sm:text-h2"
+            style={{ ["--delay" as string]: "50ms" }}
+          >
+            {luma.tagline}
+          </p>
         </div>
-        <h1 className="animate-slide mt-6 text-h1 font-semibold leading-[1.1] tracking-[-0.02em] text-ink sm:text-display lg:text-hero">
-          Luma
-        </h1>
-        <p
-          className="animate-rise mt-4 max-w-[24ch] text-h3 font-semibold leading-[1.2] text-ink sm:text-h2"
-          style={{ ["--delay" as string]: "50ms" }}
-        >
-          {luma.tagline}
-        </p>
-        <p className="animate-rise mt-5 max-w-[62ch] text-lead text-ink-soft" style={{ ["--delay" as string]: "100ms" }}>
-          {luma.summary}
-        </p>
-        <div
-          className="animate-rise mt-8 flex flex-col items-stretch gap-4 sm:flex-row sm:flex-wrap sm:items-center sm:gap-x-6"
-          style={{ ["--delay" as string]: "150ms" }}
-        >
-          <a href="#download" className={button.primary}>
-            <Download size={18} strokeWidth={2} aria-hidden />
-            Download for Linux
-          </a>
-          <a href={lumaRepo} target="_blank" rel="noreferrer" className={button.secondary}>
-            <Github size={18} />
-            View the source<span className="sr-only"> on GitHub (opens in a new tab)</span>
-          </a>
+        <div className="animate-rise" style={{ ["--delay" as string]: "100ms" }}>
+          <p className="max-w-[62ch] text-lead text-ink-soft">{luma.summary}</p>
+          <div className="mt-8 flex flex-col items-stretch gap-4 sm:flex-row sm:flex-wrap sm:items-center sm:gap-x-6">
+            <a href="#download" className={button.primary}>
+              <Download size={18} strokeWidth={2} aria-hidden />
+              Download for Linux
+            </a>
+            <a href={lumaRepo} target="_blank" rel="noreferrer" className={button.secondary}>
+              <Github size={18} />
+              View the source<span className="sr-only"> on GitHub (opens in a new tab)</span>
+            </a>
+          </div>
+          <p className="mt-5 text-secondary text-ink-soft">
+            {release.version ? `Version ${release.version}` : "Latest release"}
+            {released && <>, released {released}</>}. Free and open source under {luma.license}. For x86_64 and ARM64.
+          </p>
         </div>
-        <p className="mt-5 text-secondary text-ink-soft">
-          {release.version ? `Version ${release.version}` : "Latest release"}
-          {released && <>, released {released}</>}. Free and open source under {luma.license}. For x86_64 and ARM64.
-        </p>
       </header>
 
       <figure className="animate-rise mt-10 md:mt-14" style={{ ["--delay" as string]: "150ms" }}>
@@ -202,7 +201,7 @@ export default async function LumaPage() {
             <div
               key={f.id}
               id={f.id}
-              className="grid scroll-mt-24 items-center gap-8 border-t border-line py-12 first:border-t-0 md:py-16 lg:grid-cols-[0.85fr_1.15fr] lg:gap-14"
+              className="grid scroll-mt-24 items-center gap-8 border-t border-line py-12 first:border-t-0 first:pt-8 md:py-16 md:first:pt-10 lg:grid-cols-[0.85fr_1.15fr] lg:gap-14"
             >
               <div className={i % 2 === 1 ? "lg:order-2" : ""}>
                 <p className="font-mono text-meta font-semibold uppercase tracking-[0.12em] text-ink-soft">{f.eyebrow}</p>
