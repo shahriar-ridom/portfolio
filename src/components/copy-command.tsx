@@ -28,7 +28,7 @@ export function CopyCommand({ command, label }: { command: string; label: string
 
   return (
     <div className="flex min-w-0 items-stretch overflow-hidden rounded-xl border border-line bg-wash">
-      <code className="min-w-0 flex-1 overflow-x-auto whitespace-nowrap px-3.5 py-2.5 font-mono text-secondary leading-6 text-ink">
+      <code className="min-w-0 flex-1 px-3.5 py-2.5 [overflow-wrap:anywhere] font-mono text-secondary leading-6 text-ink">
         {command}
       </code>
       <button

@@ -30,7 +30,7 @@ export default async function OpenGraphImage() {
           </div>
           <div style={{ display: "flex", alignItems: "center", fontSize: 26, color: inkSoft }}>
             <div style={{ width: 14, height: 14, background: highlight, marginRight: 14 }} />
-            Free and open source · ridom.dev/luma
+            Free and open source
           </div>
         </div>
         <img
