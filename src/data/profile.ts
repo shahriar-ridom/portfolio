@@ -190,15 +190,17 @@ export const about = {
   ],
 } as const;
 
+/**
+ * The one address the live site answers on. Vercel redirects ridom.dev to www, so canonicals,
+ * og:url, the sitemap and robots.txt must all use www, or every one of them points at a redirect.
+ */
+export const productionSiteUrl = "https://www.ridom.dev";
+
 function resolveSiteUrl(): string {
+  const vercel = process.env.VERCEL_ENV;
+  if (vercel === "production") return productionSiteUrl;
   const explicit = process.env.NEXT_PUBLIC_SITE_URL;
   if (explicit) return explicit.replace(/\/$/, "");
-  const vercel = process.env.VERCEL_ENV;
-  if (vercel === "production") {
-    if (process.env.VERCEL_PROJECT_PRODUCTION_URL) return `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}`;
-    // A production build must never ship canonicals, sitemap and JSON-LD pointing at localhost.
-    throw new Error("NEXT_PUBLIC_SITE_URL must be set for production builds. See .env.example.");
-  }
   if (vercel === "preview" && process.env.VERCEL_URL) return `https://${process.env.VERCEL_URL}`;
   return "http://localhost:3000";
 }
