@@ -158,7 +158,7 @@ export type DistroRow = {
 export const lumaInstall = {
   command: "curl -fsSL https://raw.githubusercontent.com/shahriar-ridom/luma/main/install.sh | sh",
   script: `${lumaRepo}/blob/main/install.sh`,
-  body: "It picks the package for your distribution, checks it against the release's checksums and installs it. Ubuntu, Debian, Fedora and Arch get their own package; other distributions get the portable tarball or the AppImage. Run it again to update.",
+  body: "It picks the package for your distribution, checks it against the release's checksums and installs it. Ubuntu, Debian, Fedora and Arch get their own package; other distributions get the portable tarball or the AppImage, and systems no prebuilt file runs on, such as Alpine, build it from source. Run it again to update.",
 } as const;
 
 /** Install commands from the README's "Get Luma" table. */
