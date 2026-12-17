@@ -8,6 +8,7 @@ import {
   luma,
   lumaFaq,
   lumaFeatures,
+  lumaInstall,
   lumaMore,
   lumaRepo,
   lumaSafety,
@@ -289,18 +290,33 @@ export default async function LumaPage() {
         <h2 id="download-heading" className={`${h2} mt-3`}>
           Get Luma.
         </h2>
-        <p className={sectionLead}>
-          Pick the package for your distribution, download it, then run the command in the folder you saved it to.
+        <p className={sectionLead}>Paste one command into a terminal, or download a package yourself.</p>
+        <div className="mt-8 rounded-[24px] border border-line bg-surface p-5 sm:p-6">
+          <h3 className="text-body font-semibold text-ink">Install with one command</h3>
+          <p className="mt-1 max-w-[70ch] text-secondary text-ink-soft">
+            {lumaInstall.body}{" "}
+            <a href={lumaInstall.script} target="_blank" rel="noreferrer" className={textLink}>
+              Read the script<span className="sr-only"> on GitHub (opens in a new tab)</span>
+            </a>
+            .
+          </p>
+          <div className="mt-4">
+            <CopyCommand command={lumaInstall.command} label="one-line" />
+          </div>
+        </div>
+        <h3 className="mt-10 text-body font-semibold text-ink">Or download a package</h3>
+        <p className="mt-1 text-secondary text-ink-soft">
+          Download the file for your distribution, then run its command in the folder you saved it to.
           {release.version && ` These links are for version ${release.version} on x86_64.`}
         </p>
-        <ul className="mt-8 divide-y divide-line overflow-hidden rounded-[24px] border border-line bg-surface">
+        <ul className="mt-4 divide-y divide-line overflow-hidden rounded-[24px] border border-line bg-surface">
           {release.downloads.map((d) => (
             <li
               key={d.id}
               className="grid gap-4 p-5 sm:p-6 lg:grid-cols-[minmax(0,15rem)_minmax(0,1fr)_auto] lg:items-center lg:gap-8"
             >
               <div>
-                <h3 className="text-body font-semibold text-ink">{d.label}</h3>
+                <h4 className="text-body font-semibold text-ink">{d.label}</h4>
                 <p className="mt-0.5 text-secondary text-ink-soft">{d.distros}</p>
               </div>
               <CopyCommand command={d.install} label={d.label} />

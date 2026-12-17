@@ -1,6 +1,6 @@
 import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
-import { luma, lumaDistros, lumaRepo, lumaShots } from "@/data/luma";
+import { luma, lumaDistros, lumaInstall, lumaRepo, lumaShots } from "@/data/luma";
 import { siteUrl } from "@/data/profile";
 import { fallbackRelease, matchDownloads, type ReleaseAsset } from "@/lib/luma-release";
 import { lumaSchema } from "@/lib/schema";
@@ -36,6 +36,22 @@ describe("matchDownloads", () => {
     expect(rows).toHaveLength(lumaDistros.length);
     expect(rows.every((r) => r.fileName === null && r.href === `${lumaRepo}/releases/latest`)).toBe(true);
     expect(fallbackRelease.version).toBeNull();
+  });
+});
+
+describe("one-line install", () => {
+  it("pipes the repo's install.sh from main into sh, over https only", () => {
+    expect(lumaInstall.command).toBe(
+      "curl -fsSL https://raw.githubusercontent.com/shahriar-ridom/luma/main/install.sh | sh",
+    );
+    expect(lumaInstall.script).toBe(`${lumaRepo}/blob/main/install.sh`);
+  });
+
+  it("is shown in the Download section above the package list", () => {
+    const page = readFileSync("src/app/luma/page.tsx", "utf8");
+    const command = page.indexOf("lumaInstall.command");
+    expect(command).toBeGreaterThan(page.indexOf('id="download"'));
+    expect(command).toBeLessThan(page.indexOf("release.downloads.map"));
   });
 });
 

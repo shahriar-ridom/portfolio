@@ -154,6 +154,13 @@ export type DistroRow = {
   install: string;
 };
 
+/** The README's one-line install: install.sh in the repo picks the package for the distribution. */
+export const lumaInstall = {
+  command: "curl -fsSL https://raw.githubusercontent.com/shahriar-ridom/luma/main/install.sh | sh",
+  script: `${lumaRepo}/blob/main/install.sh`,
+  body: "It picks the package for your distribution, checks it against the release's checksums and installs it. Ubuntu, Debian, Fedora and Arch get their own package; other distributions get the portable tarball or the AppImage. Run it again to update.",
+} as const;
+
 /** Install commands from the README's "Get Luma" table. */
 export const lumaDistros: DistroRow[] = [
   {
