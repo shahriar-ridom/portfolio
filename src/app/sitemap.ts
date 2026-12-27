@@ -1,5 +1,6 @@
 import type { MetadataRoute } from "next";
 import { getCaseStudies, getProjects } from "@/db/queries";
+import { formStudy } from "@/data/email-repair";
 import { siteUrl } from "@/data/profile";
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
@@ -10,7 +11,9 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   return [
     { url: siteUrl, lastModified, priority: 1 },
     { url: `${siteUrl}/services`, priority: 0.9 },
+    { url: `${siteUrl}/services/accessibility`, priority: 0.8 },
     { url: `${siteUrl}/work`, lastModified: newestStudy ? new Date(newestStudy) : undefined, priority: 0.9 },
+    { url: `${siteUrl}${formStudy.path}`, lastModified: new Date(formStudy.publishedAt), priority: 0.8 },
     ...caseStudies.map((c) => ({
       url: `${siteUrl}/work/${c.slug}`,
       lastModified: new Date(c.updatedAt),

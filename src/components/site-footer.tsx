@@ -14,14 +14,15 @@ export function SiteFooter() {
           <div className="col-span-2 md:col-span-1">
             <p className="text-title font-semibold text-ink">{profile.fullName}</p>
             <p className="mt-2 max-w-sm text-ink-soft">
-              {profile.role}. Based in {profile.location}, working by email and pull requests.
+              {profile.role}. Based in {profile.location}, working by email.
             </p>
           </div>
           <nav aria-label="Site">
             <h2 className={heading}>Site</h2>
             <ul className="mt-3">
               {[
-                ["/services", "Services"],
+                ["/services", "Contact form repairs"],
+                ["/services/accessibility", "Accessibility for stores"],
                 ["/work", "Case studies"],
                 ["/about", "About"],
                 ["/projects", "Side projects"],

@@ -9,8 +9,21 @@ const paper = "#fbfaf7";
 const line = "#e5e2da";
 const highlight = "#ffd23f";
 
+const emailTags = ["Contact forms", "SPF, DKIM, DMARC", "WordPress", "Next.js"];
+export const accessibilityTags = ["WCAG 2.2 AA", "Next.js", "React", "Online stores"];
+
 /** The shared link-preview card: the site's paper background, SR badge and yellow-shadow panel. */
-export function ogCard({ eyebrow, title, subtitle }: { eyebrow: string; title: string; subtitle: string }) {
+export function ogCard({
+  eyebrow,
+  title,
+  subtitle,
+  tags = emailTags,
+}: {
+  eyebrow: string;
+  title: string;
+  subtitle: string;
+  tags?: string[];
+}) {
   const titleSize = title.length > 60 ? 54 : 62;
   return new ImageResponse(
     (
@@ -72,7 +85,7 @@ export function ogCard({ eyebrow, title, subtitle }: { eyebrow: string; title: s
         </div>
 
         <div style={{ display: "flex" }}>
-          {["WCAG 2.2 AA", "Next.js", "React", "Online stores"].map((tag) => (
+          {tags.map((tag) => (
             <div
               key={tag}
               style={{

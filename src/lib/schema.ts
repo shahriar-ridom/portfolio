@@ -1,4 +1,6 @@
-import { profile, service, siteUrl, socials } from "@/data/profile";
+import { accessibility } from "@/data/accessibility";
+import { emailRepair, formStudy } from "@/data/email-repair";
+import { profile, siteUrl, socials } from "@/data/profile";
 import type { Project } from "./project-types";
 import type { CaseStudy } from "./case-study-types";
 
@@ -11,9 +13,9 @@ export const personSchema = {
   alternateName: profile.name,
   url: siteUrl,
   email: `mailto:${profile.email}`,
-  description: profile.summary,
-  jobTitle: "Web accessibility developer",
-  knowsAbout: ["Web accessibility", "WCAG 2.2", "Next.js", "React", "TypeScript", "Rust", "Linux", "GTK"],
+  description: profile.siteDescription,
+  jobTitle: "Web developer",
+  knowsAbout: ["Email deliverability", "SPF, DKIM and DMARC", "Web accessibility", "WCAG 2.2", "Next.js", "React", "TypeScript", "Rust", "Linux", "GTK"],
   sameAs: [socials.github.href, socials.linkedin.href],
   knowsLanguage: ["en", "bn"],
   homeLocation: { "@type": "Country", name: "Bangladesh" },
@@ -58,35 +60,56 @@ const projectList = (projects: Project[]) => ({
   })),
 });
 
-/** The accessibility service, described in full on /services. */
-export const serviceSchema = {
+/** The contact form repair service, described in full on /services. */
+const emailServiceSchema = {
+  "@type": "Service",
+  "@id": `${siteUrl}/#email-service`,
+  name: emailRepair.name,
+  serviceType: "Website contact form email repair",
+  description: emailRepair.description,
+  provider: { "@id": personId },
+  audience: { "@type": "BusinessAudience", audienceType: "Web agencies" },
+  url: `${siteUrl}/services`,
+  offers: emailRepair.offer.prices.map((p) => ({
+    "@type": "Offer",
+    name: p.name,
+    description: p.note,
+    price: String(p.amount),
+    priceCurrency: "USD",
+    url: `${siteUrl}/services#offer`,
+  })),
+};
+
+/** The accessibility service, described in full on /services/accessibility. */
+const storeServiceSchema = {
   "@type": "Service",
   "@id": `${siteUrl}/#service`,
   name: "Accessibility fixes for Next.js and React online stores",
   serviceType: "Web accessibility audit and remediation",
-  description: profile.siteDescription,
+  description:
+    "I find and fix accessibility problems in Next.js and React online stores, in your own code and checked against WCAG 2.2 AA.",
   provider: { "@id": personId },
   areaServed: ["United States", "European Union"],
-  url: `${siteUrl}/services`,
+  url: `${siteUrl}/services/accessibility`,
   hasOfferCatalog: {
     "@type": "OfferCatalog",
     name: "Accessibility services",
-    itemListElement: service.offers.items.map((o) => ({
+    itemListElement: accessibility.offers.items.map((o) => ({
       "@type": "Offer",
       itemOffered: { "@type": "Service", name: o.name, description: o.forWho },
     })),
   },
 };
 
-/** FAQ shown on the services page. */
-const faqSchema = {
+/** The questions shown on a service page. */
+const faqSchema = (items: readonly { q: string; a: string }[]) => ({
   "@type": "FAQPage",
-  mainEntity: service.faq.map((f) => ({
+  mainEntity: items.map((f) => ({
     "@type": "Question",
     name: f.q,
     acceptedAnswer: { "@type": "Answer", text: f.a },
   })),
-};
+});
 
 /** Person + project list. Used by /projects. */
 export const projectsSchema = (projects: Project[]) => ({
@@ -94,16 +117,30 @@ export const projectsSchema = (projects: Project[]) => ({
   "@graph": [personSchema, projectList(projects), breadcrumbSchema([["Side projects", "/projects"]])],
 });
 
-/** Home page: person and service. */
+/** Home page: person and both services. */
 export const homeSchema = {
   "@context": "https://schema.org",
-  "@graph": [personSchema, serviceSchema],
+  "@graph": [personSchema, emailServiceSchema, storeServiceSchema],
 };
 
-/** Services page: the service, its offers and the FAQ. */
+/** Services page: the form repair service, its prices and the FAQ. */
 export const servicesSchema = {
   "@context": "https://schema.org",
-  "@graph": [personSchema, serviceSchema, faqSchema, breadcrumbSchema([["Services", "/services"]])],
+  "@graph": [personSchema, emailServiceSchema, faqSchema(emailRepair.faq), breadcrumbSchema([["Services", "/services"]])],
+};
+
+/** /services/accessibility: the accessibility service, its offers and the FAQ. */
+export const accessibilityServiceSchema = {
+  "@context": "https://schema.org",
+  "@graph": [
+    personSchema,
+    storeServiceSchema,
+    faqSchema(accessibility.faq),
+    breadcrumbSchema([
+      ["Services", "/services"],
+      ["Accessibility", "/services/accessibility"],
+    ]),
+  ],
 };
 
 export const aboutSchema = {
@@ -182,6 +219,31 @@ const caseStudyArticle = (c: CaseStudy) => ({
   isBasedOn: c.links[0]?.href,
 });
 
+/** The write-up of this site's own contact form. */
+const formStudyArticle = {
+  "@type": "TechArticle",
+  "@id": `${siteUrl}${formStudy.path}#article`,
+  url: `${siteUrl}${formStudy.path}`,
+  headline: formStudy.title,
+  description: formStudy.summary,
+  datePublished: formStudy.publishedAt,
+  inLanguage: "en",
+  author: { "@id": personId },
+  about: ["Email deliverability", "SPF, DKIM and DMARC", "Contact forms"],
+};
+
+export const formStudySchema = {
+  "@context": "https://schema.org",
+  "@graph": [
+    formStudyArticle,
+    personSchema,
+    breadcrumbSchema([
+      ["Case studies", "/work"],
+      [formStudy.title, formStudy.path],
+    ]),
+  ],
+};
+
 /** /work: person and the list of case studies. */
 export const caseStudiesSchema = (caseStudies: CaseStudy[]) => ({
   "@context": "https://schema.org",
@@ -190,7 +252,11 @@ export const caseStudiesSchema = (caseStudies: CaseStudy[]) => ({
     {
       "@type": "ItemList",
       name: "Case studies",
-      itemListElement: caseStudies.map((c, i) => ({ "@type": "ListItem", position: i + 1, item: caseStudyArticle(c) })),
+      itemListElement: [formStudyArticle, ...caseStudies.map(caseStudyArticle)].map((item, i) => ({
+        "@type": "ListItem",
+        position: i + 1,
+        item,
+      })),
     },
     breadcrumbSchema([["Case studies", "/work"]]),
   ],

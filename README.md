@@ -1,17 +1,20 @@
 # Shahriar Ridom's Portfolio
 
-A personal website where I offer accessibility fixes for online stores built with Next.js and React, show the software I build, and let people get in touch.
+A personal website where I offer two services, contact form email repairs for small web agencies and accessibility fixes for Next.js and React online stores. It also shows the software I build and lets people get in touch.
 
-It is a clean, light, editorial site built to show the work: real text examples of report findings instead of stock images. It is fast, works well with a keyboard and screen readers, and is easy for me to update without touching code.
+It is a clean, light, editorial site built to show the work: a real test message followed to the inbox and real text examples instead of stock images. It is fast, works well with a keyboard and screen readers, and is easy for me to update without touching code.
 
 ## What is this site?
 
 Visitors can:
 
-- **Home (`/`)**: the accessibility service for online stores: why it matters, the two offers (`/#services`), the process (`/#process`), an example report finding (`/#report`), proof you can check, and an FAQ (`/#faq`).
+- **Home (`/`)**: the contact form repair service: a lost message beside a delivered one, where form email gets lost, Microsoft's dates, what a repair includes, case studies, and a short pointer to the accessibility service.
+- **Services (`/services`)**: form repairs in full: what's included, prices (`/services#offer`), the process, a real repair record and an FAQ.
+- **Accessibility (`/services/accessibility`)**: the check, and the check and fix, for online stores.
+- **Case studies (`/work`)**: this site's own form (`/work/ridom-dev-contact-form`, a page in the code) and the case studies written in the admin panel.
 - **Projects (`/projects`)**: browse everything I've built. Each project also has its own page (`/projects/<name>`) with a description, the tech used, its status, and links to the source code and live demo.
 - **About (`/about`)**: read how I work, what I'm interested in, and the tools I use.
-- **Contact (`/contact`)**: send me a message about your store through a form that is delivered straight to my inbox.
+- **Contact (`/contact`)**: send me a message about a form or a store through a form that is delivered straight to my inbox.
 - **Accessibility statement (`/accessibility`)**: the standard this site aims for, how it's tested and how to report a problem.
 
 I also have a private **admin panel (`/admin`)**. After I sign in with a password, I can add, edit, reorder and delete projects from the browser. I can also pick or upload a small doodle for each one. No code change or redeploy is needed.
@@ -113,7 +116,8 @@ npm test            # run the tests
 - **Personal info** (name, email, bio, social links, About page text): edit `src/data/profile.ts`.
 - **Case studies**: write them in the admin panel at `/admin/case-studies`. Drafts stay hidden until you publish, and Preview shows the page exactly as it will look. The status (under review, merged, not merged, delivered) drives every label, so the site never claims more than it should.
 - **Side projects**: also in the admin panel. They show on the About page and at `/projects`.
-- **Service copy** (offers, process, FAQ, facts and their sources): edit `service` in `src/data/profile.ts`. Keep every claim true.
+- **Contact form repairs** (prices, dates, process, FAQ, the write-up's record): edit `src/data/email-repair.ts`. Microsoft's dates carry their source, so check it again before you change them.
+- **Accessibility service** (offers, process, FAQ, facts and their sources): edit `src/data/accessibility.ts`. Keep every claim true.
 - **Look and feel** (colours, spacing, fonts): the design tokens are in `src/app/globals.css`. Every text colour pair is at least 4.5:1 against its background; re-check contrast if you change one. Shared button and link styles live in `src/lib/ui.ts`.
 
 ## Project layout
@@ -123,7 +127,7 @@ src/
   app/            Pages and routes (home, services, case studies, about, contact, admin)
   components/     UI pieces (header, footer, hero, project rows, forms, admin tools)
   components/illustrations/   Hand-drawn SVG art
-  data/profile.ts Personal info and About content
+  data/           Personal info and About text, and the copy for each service
   db/             Database connection, schema and queries
   lib/            Auth, rate limiting, validation, SEO, doodle handling
 ```

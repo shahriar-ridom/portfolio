@@ -1,18 +1,17 @@
 import type { Metadata } from "next";
-import Link from "next/link";
 import { CtaBand } from "@/components/cta-band";
+import { AccessibilityBrief, OfferSection, RecordSection } from "@/components/email-sections";
 import { FaqSection } from "@/components/faq-section";
 import { JsonLd } from "@/components/json-ld";
-import { ReportSection } from "@/components/report-section";
-import { ProcessSection, ServicesSection } from "@/components/services-section";
+import { ProcessSection } from "@/components/process-section";
+import { emailRepair } from "@/data/email-repair";
 import { pageMetadata } from "@/lib/seo";
 import { servicesSchema } from "@/lib/schema";
-import { eyebrow, textLink } from "@/lib/ui";
 
 export const metadata: Metadata = pageMetadata({
-  title: "Accessibility audit and fixes for Next.js stores",
+  title: "Contact form email repair for web agencies",
   description:
-    "An accessibility check, or a check and fix, for Next.js and React online stores: tested by hand against WCAG 2.2 AA and fixed in your own code.",
+    "What a contact form repair includes, what it costs and how it works: the form's sending, the domain's SPF, DKIM and DMARC records, and tests before and after.",
   path: "/services",
 });
 
@@ -20,24 +19,20 @@ export default function ServicesPage() {
   return (
     <>
       <JsonLd data={servicesSchema} />
-      <header className="max-w-3xl pb-4 pt-8 md:pt-20">
-        <p className={eyebrow}>Services</p>
-        <h1 className="mt-3 text-h2-lg font-semibold leading-[1.1] tracking-[-0.02em] text-ink sm:text-display">
-          Find the barriers, then fix them in your code.
+      <header className="max-w-3xl pb-10 pt-8 md:pb-14 md:pt-20">
+        <h1 className="text-balance text-h2-lg font-semibold leading-[1.1] tracking-[-0.02em] text-ink sm:text-display">
+          Contact form repairs for small web agencies.
         </h1>
         <p className="mt-5 text-lead leading-relaxed text-ink-soft">
-          I check the pages where people buy, write up every problem against WCAG 2.2 AA, and can fix them for you as
-          pull requests your team reviews. For a real example, read the{" "}
-          <Link href="/work" className={textLink}>
-            case studies
-          </Link>
-          .
+          You look after the site and the client. I find out why the form&apos;s email isn&apos;t arriving, fix it and
+          give you a record you can pass on.
         </p>
       </header>
-      <ServicesSection label="Options" />
-      <ReportSection />
-      <ProcessSection />
-      <FaqSection />
+      <OfferSection bordered />
+      <ProcessSection process={emailRepair.process} honesty={emailRepair.process.honesty} />
+      <RecordSection />
+      <FaqSection heading="Common questions." items={emailRepair.faq} />
+      <AccessibilityBrief />
       <CtaBand />
     </>
   );

@@ -1,7 +1,8 @@
 import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
+import { emailRepair } from "@/data/email-repair";
 import { siteUrl } from "@/data/profile";
-import { breadcrumbSchema, servicesSchema } from "@/lib/schema";
+import { accessibilityServiceSchema, breadcrumbSchema, formStudySchema, servicesSchema } from "@/lib/schema";
 import { pageMetadata } from "@/lib/seo";
 
 describe("breadcrumbSchema", () => {
@@ -19,6 +20,23 @@ describe("breadcrumbSchema", () => {
 
   it("is part of the services page graph", () => {
     expect(servicesSchema["@graph"].some((n) => n["@type"] === "BreadcrumbList")).toBe(true);
+  });
+});
+
+describe("service pages", () => {
+  it("puts the prices shown on the page in the structured data", () => {
+    const json = JSON.stringify(servicesSchema);
+    for (const p of emailRepair.offer.prices) expect(json).toContain(`"price":"${p.amount}"`);
+  });
+
+  it("keeps the accessibility service on its own page", () => {
+    const json = JSON.stringify(accessibilityServiceSchema);
+    expect(json).toContain(`${siteUrl}/services/accessibility`);
+    expect(json).toContain("WCAG 2.2 AA");
+  });
+
+  it("gives the form write-up an article and a breadcrumb", () => {
+    expect(formStudySchema["@graph"].map((n) => n["@type"])).toEqual(["TechArticle", "Person", "BreadcrumbList"]);
   });
 });
 

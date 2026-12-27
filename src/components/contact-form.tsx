@@ -15,7 +15,7 @@ import {
 import { button } from "@/lib/ui";
 
 const initial: ContactState = { status: "idle" };
-const fields: ContactField[] = ["name", "email", "store", "service", "message"];
+const fields: ContactField[] = ["name", "email", "site", "service", "message"];
 
 const inputClass =
   "block w-full rounded-2xl border border-control bg-surface px-4 py-3 text-body text-ink placeholder:text-[#6b717c] hover:border-ink focus:border-ink aria-[invalid=true]:border-2 aria-[invalid=true]:border-fail";
@@ -87,7 +87,7 @@ export function ContactForm() {
     <form
       action={action}
       noValidate
-      aria-label="Tell me about your store"
+      aria-label="Tell me about the website"
       className="space-y-6 rounded-[28px] border border-line bg-surface p-5 shadow-[6px_6px_0_var(--color-highlight)] sm:p-9 sm:shadow-[8px_8px_0_var(--color-highlight)]"
       onSubmit={(e) => {
         const f = new FormData(e.currentTarget);
@@ -112,17 +112,17 @@ export function ContactForm() {
           <input {...props("email")} defaultValue={v?.email} type="email" autoComplete="email" spellCheck={false} className={inputClass} />
         </Field>
       </div>
-      <Field id="store" label="Your store's web address" optional error={errors.store}>
+      <Field id="site" label="Website address" optional error={errors.site}>
         <input
-          {...props("store", { required: false })}
-          defaultValue={v?.store}
+          {...props("site", { required: false })}
+          defaultValue={v?.site}
           type="text"
           inputMode="url"
           autoComplete="url"
           spellCheck={false}
-          maxLength={contactLimits.store}
+          maxLength={contactLimits.site}
           className={inputClass}
-          placeholder="yourstore.com"
+          placeholder="example.com"
         />
       </Field>
       <Field id="service" label="What do you need?" optional error={errors.service}>
@@ -137,7 +137,7 @@ export function ContactForm() {
       <Field
         id="message"
         label="Message"
-        hint="What your store is built with, and anything customers have had trouble with."
+        hint="Say what goes wrong and what the site is built with. Please leave passwords out."
         error={errors.message}
       >
         <textarea {...props("message", { hint: true })} defaultValue={v?.message} rows={6} maxLength={contactLimits.message} className={`${inputClass} resize-y`} />

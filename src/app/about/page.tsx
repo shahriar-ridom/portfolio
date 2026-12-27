@@ -7,12 +7,12 @@ import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 import { getFeaturedProjects, getProjects } from "@/db/queries";
 import { about, profile, socials } from "@/data/profile";
-import { eyebrow, textLink } from "@/lib/ui";
+import { textLink } from "@/lib/ui";
 
 export const metadata: Metadata = pageMetadata({
-  title: "About: Next.js accessibility developer",
+  title: "About: contact form and accessibility developer",
   description:
-    "About Shahriar Ridom: a Next.js and React developer who finds and fixes accessibility problems in online stores, and builds native Linux tools in Rust on the side.",
+    "About Shahriar Ridom: a web developer who repairs contact forms that stopped sending email, fixes accessibility in online stores and builds Linux tools in Rust.",
   path: "/about",
 });
 
@@ -24,8 +24,7 @@ export default async function AboutPage() {
       <JsonLd data={aboutSchema} />
       <div className="grid gap-12 pb-12 pt-8 md:pt-20 lg:grid-cols-[0.8fr_1.2fr] lg:gap-20">
         <header className="lg:sticky lg:top-10 lg:self-start">
-          <p className={eyebrow}>About</p>
-          <h1 className="mt-3 text-h2-lg font-semibold leading-[1.1] tracking-[-0.02em] text-ink sm:text-display">
+          <h1 className="text-h2-lg font-semibold leading-[1.1] tracking-[-0.02em] text-ink sm:text-display">
             Hi, I&apos;m {profile.name}.
           </h1>
           <p className="mt-5 text-lead text-ink-soft">
@@ -121,7 +120,7 @@ export default async function AboutPage() {
                         <span className="block font-semibold text-ink underline decoration-transparent decoration-2 underline-offset-4 group-hover:decoration-ink">
                           {p.name}
                         </span>
-                        <span className="mt-0.5 block font-mono text-secondary text-ink-soft">{p.tech.join(" · ")}</span>
+                        <span className="mt-0.5 block text-secondary text-ink-soft">{p.tech.join(", ")}</span>
                       </span>
                       <ArrowRight size={18} strokeWidth={1.75} aria-hidden className="mt-1 shrink-0 text-ink-soft transition-transform duration-150 ease-out group-hover:translate-x-0.5" />
                     </Link>

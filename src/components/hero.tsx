@@ -1,64 +1,56 @@
 import Link from "next/link";
-import { Check } from "lucide-react";
-import { profile, service } from "@/data/profile";
-import { bleed, button, eyebrowNight } from "@/lib/ui";
-import { FindingCard, cartFinding } from "./finding-card";
+import { formStudy, emailRepair, lostTrace, ownTrace } from "@/data/email-repair";
+import { profile } from "@/data/profile";
+import { bleed, button } from "@/lib/ui";
+import { MessageTrace } from "./message-trace";
 
-/** Dark band with the promise and one example finding, then four checkable statements. */
+/** Dark band with the offer, then two messages traced side by side: one lost, one delivered. */
 export function Hero() {
   return (
     <section aria-labelledby="hero-heading" className="sm:pt-8 md:pt-10">
-      <div className={`on-night ${bleed} bg-night px-5 pb-10 pt-10 text-white sm:px-10 sm:py-14 lg:px-14 lg:py-16`}>
-        <div className="grid items-center gap-10 lg:grid-cols-[1.05fr_0.95fr] lg:gap-14">
+      <div className={`on-night ${bleed} bg-night px-5 pb-12 pt-10 text-white sm:px-10 sm:py-14 lg:px-14 lg:py-16`}>
+        <div className="grid gap-6 lg:grid-cols-[1.3fr_1fr] lg:items-end lg:gap-14">
+          <h1
+            id="hero-heading"
+            className="max-w-[14ch] text-balance text-h2-lg font-semibold tracking-[-0.02em] sm:text-display lg:text-hero"
+          >
+            {profile.headline}
+          </h1>
           <div>
-            <p className={`${eyebrowNight} animate-rise`}>{profile.role}</p>
-            <h1
-              id="hero-heading"
-              className="animate-slide mt-5 max-w-[15ch] text-h2-lg font-semibold tracking-[-0.02em] sm:mt-6 sm:text-display lg:text-hero"
-              style={{ ["--delay" as string]: "50ms" }}
-            >
-              {profile.headline}
-            </h1>
-            <p className="animate-rise mt-5 max-w-xl text-lead text-night-soft sm:mt-6" style={{ ["--delay" as string]: "100ms" }}>
-              {profile.summary}
-            </p>
-            <div
-              className="animate-rise mt-8 flex flex-col items-stretch gap-4 sm:mt-9 sm:flex-row sm:flex-wrap sm:items-center sm:gap-x-8"
-              style={{ ["--delay" as string]: "150ms" }}
-            >
+            <p className="max-w-xl text-lead text-night-soft">{profile.summary}</p>
+            <div className="mt-6 flex flex-col items-stretch gap-3 sm:flex-row sm:flex-wrap sm:items-center sm:gap-x-7">
               <Link href="/contact" className={button.accent}>
-                Tell me about your store
+                {emailRepair.offer.cta}
               </Link>
               <Link
-                href="/work"
+                href="/services"
                 className="inline-flex min-h-11 items-center justify-center font-semibold text-white underline decoration-white/50 decoration-2 underline-offset-4 hover:decoration-highlight sm:justify-start"
               >
-                See the case studies
+                See what a repair includes
               </Link>
             </div>
           </div>
-          <div className="animate-rise text-ink" style={{ ["--delay" as string]: "150ms" }}>
-            <FindingCard
-              finding={cartFinding}
-              caption="Example of one finding, written the way it appears in a report."
-              className="mx-auto max-w-[34rem]"
-              onNight
-            />
+        </div>
+
+        <div className="mt-10 rounded-[24px] bg-surface text-ink shadow-[6px_6px_0_var(--color-highlight)] sm:mt-12 sm:shadow-[8px_8px_0_var(--color-highlight)]">
+          <div className="p-5 sm:p-8">
+            <h2 className="text-title font-semibold tracking-tight">A message that never arrives</h2>
+            <p className="mb-6 mt-1 text-ink-soft">Example of one common fault, with the error text Microsoft published.</p>
+            <MessageTrace stops={lostTrace} label="Example of a lost message" />
+          </div>
+          <div className="border-t border-line p-5 sm:p-8">
+            <h2 className="text-title font-semibold tracking-tight">A message from this site&apos;s own form</h2>
+            <p className="mb-6 mt-1 text-ink-soft">
+              My real test on {formStudy.testedOn}. Times are in UTC.{" "}
+              <Link href={formStudy.path} className="font-semibold text-ink underline decoration-control decoration-2 underline-offset-4 hover:decoration-ink">
+                Read how I set it up
+              </Link>
+              .
+            </p>
+            <MessageTrace stops={ownTrace} label="Delivered test message" />
           </div>
         </div>
       </div>
-
-      <ul aria-label="How I work" className="mt-5 grid gap-px overflow-hidden rounded-[24px] border border-line bg-line sm:mt-6 sm:grid-cols-2 lg:grid-cols-4">
-        {service.proof.map((p) => (
-          <li key={p.title} className="bg-surface px-5 py-4 sm:p-6">
-            <p className="flex items-center gap-2 font-semibold text-ink">
-              <Check size={18} strokeWidth={2.25} aria-hidden className="shrink-0 text-pass" />
-              {p.title}
-            </p>
-            <p className="mt-1 text-secondary text-ink-soft sm:text-body">{p.body}</p>
-          </li>
-        ))}
-      </ul>
     </section>
   );
 }

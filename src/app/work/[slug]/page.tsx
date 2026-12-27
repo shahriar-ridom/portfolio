@@ -26,7 +26,7 @@ export default async function CaseStudyPage({ params }: PageProps<"/work/[slug]"
     <>
       <JsonLd data={caseStudySchema(study)} />
       <CaseStudyArticle study={study} />
-      <CtaBand headingId="case-study-cta-heading" />
+      <CtaBand headingId="case-study-cta-heading" service="accessibility" />
     </>
   );
 }

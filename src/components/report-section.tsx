@@ -1,15 +1,14 @@
-import { service } from "@/data/profile";
-import { eyebrow, h2, sectionLead } from "@/lib/ui";
+import { accessibility } from "@/data/accessibility";
+import { h2, sectionLead } from "@/lib/ui";
 import { FindingCard, errorFinding } from "./finding-card";
 
 export function ReportSection() {
-  const { report } = service;
+  const { report } = accessibility;
   return (
     <section id="report" aria-labelledby="report-heading" className="border-t border-line py-14 md:py-24">
       <div className="grid items-start gap-12 lg:grid-cols-2 lg:gap-20">
         <div>
-          <p className={eyebrow}>The report</p>
-          <h2 id="report-heading" className={`${h2} mt-3`}>
+          <h2 id="report-heading" className={h2}>
             {report.heading}
           </h2>
           <p className={sectionLead}>{report.lead}</p>
@@ -25,7 +24,7 @@ export function ReportSection() {
         <FindingCard
           finding={errorFinding}
           caption="Example of one finding. Your report lists every issue this way, in priority order."
-          className="lg:mt-24"
+          className=""
         />
       </div>
     </section>

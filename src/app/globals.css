@@ -122,7 +122,7 @@
   }
 }
 
-/* One short entrance for the hero and one fade for page changes, both within the 300ms motion budget. */
+/* Short entrances: the message trace draws its lines, the Luma hero rises and pages fade in, all within the 300ms budget. */
 @keyframes rise {
   from {
     opacity: 0;
@@ -139,6 +139,16 @@
   }
   to {
     transform: none;
+  }
+}
+@keyframes trace-down {
+  from {
+    transform: scaleY(0);
+  }
+}
+@keyframes trace-across {
+  from {
+    transform: scaleX(0);
   }
 }
 @keyframes page-in {
@@ -161,6 +171,17 @@
   .animate-slide {
     animation: slide 300ms var(--ease-out) both;
     animation-delay: var(--delay, 0ms);
+  }
+  /* The message trace draws its lines once, stop by stop: down on phones, across from 1024px. */
+  .trace-line {
+    transform-origin: top left;
+    animation: trace-down 300ms var(--ease-out) backwards;
+    animation-delay: calc(var(--i, 0) * 200ms + 200ms);
+  }
+  @media (min-width: 1024px) {
+    .trace-line {
+      animation-name: trace-across;
+    }
   }
 }
 

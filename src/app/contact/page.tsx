@@ -4,18 +4,18 @@ import { JsonLd } from "@/components/json-ld";
 import { pageMetadata } from "@/lib/seo";
 import { contactSchema } from "@/lib/schema";
 import { profile, socials } from "@/data/profile";
-import { button, eyebrow, textLink } from "@/lib/ui";
+import { button, textLink } from "@/lib/ui";
 
 export const metadata: Metadata = pageMetadata({
-  title: "Contact: ask about an accessibility check",
+  title: "Contact: ask about a form or an accessibility check",
   description:
-    "Ask Shahriar Ridom to check and fix accessibility problems in your Next.js or React online store. Tell me about your store and get a fixed quote.",
+    "Tell Shahriar Ridom about a contact form that stopped sending email, or an online store with accessibility problems, and get a reply with questions or a price.",
   path: "/contact",
 });
 
 const next = [
-  "I read your message and look at your store.",
-  "I reply by email with questions, or with a fixed quote and a date.",
+  "I read your message and look at the site.",
+  "I reply by email with questions, or with the price and a date.",
   "Nothing starts, and nothing is charged, until you say yes.",
 ];
 
@@ -42,9 +42,9 @@ function EmailPanel() {
         with:
       </p>
       <ul className="mt-4 list-disc space-y-2 pl-5 leading-relaxed text-ink marker:text-ink-soft">
-        <li>your store&apos;s web address</li>
-        <li>what it&apos;s built with, like Next.js or a headless Shopify front end</li>
-        <li>anything customers have had trouble with</li>
+        <li>the website&apos;s address, and the page the form is on</li>
+        <li>what it&apos;s built with, like WordPress or Next.js</li>
+        <li>what goes wrong, and when you first noticed it</li>
       </ul>
       <a className={`${button.primary} mt-8`} href={socials.email.href}>
         Email {profile.email}
@@ -59,9 +59,8 @@ export default function ContactPage() {
     <div className="grid gap-12 pb-4 pt-8 md:pt-20 lg:grid-cols-[0.85fr_1.15fr] lg:gap-20">
       <JsonLd data={contactSchema} />
       <div>
-        <p className={eyebrow}>Contact</p>
-        <h1 className="mt-3 text-h2-lg font-semibold leading-[1.1] tracking-[-0.02em] text-ink sm:text-display">
-          Tell me about your store.
+        <h1 className="text-h2-lg font-semibold leading-[1.1] tracking-[-0.02em] text-ink sm:text-display">
+          Tell me about the website.
         </h1>
         <p className="mt-5 max-w-md text-lead leading-relaxed text-ink-soft">
           {formReady ? (

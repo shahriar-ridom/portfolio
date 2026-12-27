@@ -1,13 +1,15 @@
 # Shahriar Ridom
 
-> Shahriar Ridom finds and fixes accessibility problems in Next.js and React online stores, in the store's own code, checked against WCAG 2.2 AA. Based in Bangladesh (UTC+6), working by email and pull requests.
+> Shahriar Ridom repairs website contact forms that stopped delivering email, mainly for small web agencies, and fixes accessibility problems in Next.js and React online stores. Based in Bangladesh (UTC+6), working by email.
 
 ## Main pages
 
-- [Services](https://www.ridom.dev/services): an accessibility check, or a check and fix, covering home, category, product, cart and checkout pages. Fixed quote after a look at the store.
-- [Case studies](https://www.ridom.dev/work): accessibility work on real Next.js store code, each fix tied to its WCAG 2.2 rule and linked to the code.
+- [Contact form repairs](https://www.ridom.dev/services): finding where a form's email gets lost, repairing the sending and the domain's SPF, DKIM and DMARC records, and testing the live form before and after. Includes prices, the process and common questions.
+- [Accessibility for online stores](https://www.ridom.dev/services/accessibility): an accessibility check, or a check and fix, covering home, category, product, cart and checkout pages. Fixed quote after a look at the store.
+- [Case studies](https://www.ridom.dev/work): work with the code behind it.
+- [How this site's contact form got its email working](https://www.ridom.dev/work/ridom-dev-contact-form): the cause, the DNS records, the code and a test message followed to the inbox.
 - [About](https://www.ridom.dev/about): who Shahriar is and how he works.
-- [Contact](https://www.ridom.dev/contact): ask about a check, or email info@ridom.dev.
+- [Contact](https://www.ridom.dev/contact): ask about a form or a store, or email info@ridom.dev.
 - [Accessibility statement](https://www.ridom.dev/accessibility): how this site is built and tested.
 
 ## Free tools

@@ -7,8 +7,8 @@ export const contentType = "image/png";
 
 export default function OpenGraphImage() {
   return ogCard({
-    eyebrow: "Accessibility fixes",
+    eyebrow: "For web agencies",
     title: profile.headline,
-    subtitle: "I find and fix accessibility problems in Next.js and React online stores, in your own code.",
+    subtitle: "I repair the sending and the domain's mail records, then test the live form.",
   });
 }

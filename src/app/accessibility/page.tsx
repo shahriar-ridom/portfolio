@@ -3,7 +3,7 @@ import { JsonLd } from "@/components/json-ld";
 import { accessibilitySchema } from "@/lib/schema";
 import { pageMetadata } from "@/lib/seo";
 import { profile, socials } from "@/data/profile";
-import { eyebrow, textLink } from "@/lib/ui";
+import { textLink } from "@/lib/ui";
 
 export const metadata: Metadata = pageMetadata({
   title: "Accessibility statement",
@@ -22,12 +22,12 @@ export default function AccessibilityPage() {
   return (
     <article className="max-w-3xl pb-8 pt-8 md:pt-20">
       <JsonLd data={accessibilitySchema} />
-      <p className={eyebrow}>Accessibility statement</p>
-      <h1 className="mt-3 text-h2-lg font-semibold leading-[1.1] tracking-[-0.02em] text-ink sm:text-display">
+      <h1 className="text-h2-lg font-semibold leading-[1.1] tracking-[-0.02em] text-ink sm:text-display">
         This site should work for everyone.
       </h1>
       <p className="mt-5 text-lead leading-relaxed text-ink-soft">
-        I fix accessibility problems for a living, so this site is held to the same standard as the stores I work on.
+        Accessibility fixes are one of my two services, so this site is held to the same standard as the stores I work
+        on.
         Last reviewed: {lastReviewed}.
       </p>
 

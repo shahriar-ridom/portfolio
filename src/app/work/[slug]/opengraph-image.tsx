@@ -1,5 +1,5 @@
 import { getCaseStudyBySlug } from "@/db/queries";
-import { ogCard, ogSize } from "@/lib/og";
+import { accessibilityTags, ogCard, ogSize } from "@/lib/og";
 
 export const alt = "Case study by Shahriar Ridom";
 export const size = ogSize;
@@ -11,5 +11,6 @@ export default async function CaseStudyImage({ params }: { params: Promise<{ slu
     eyebrow: "Case study",
     title: study?.title ?? "Accessibility case study",
     subtitle: study ? `${study.projectName} · checked against ${study.standard}` : "Shahriar Ridom",
+    tags: accessibilityTags,
   });
 }

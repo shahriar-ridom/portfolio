@@ -1,17 +1,17 @@
 import type { Metadata } from "next";
 import { CaseStudySection } from "@/components/case-study-section";
 import { CtaBand } from "@/components/cta-band";
+import { AccessibilityBrief, FaultsSection, MicrosoftSection, OfferSection } from "@/components/email-sections";
 import { Hero } from "@/components/hero";
 import { JsonLd } from "@/components/json-ld";
-import { ProcessStrip, ServicesBrief, WhySection } from "@/components/services-section";
 import { pageMetadata } from "@/lib/seo";
 import { homeSchema } from "@/lib/schema";
 import { profile } from "@/data/profile";
 
 export const metadata: Metadata = pageMetadata({
-  title: `WCAG 2.2 accessibility fixes for Next.js stores — ${profile.fullName}`,
+  title: `Contact form not sending email? Repairs for web agencies — ${profile.fullName}`,
   description:
-    "I find and fix accessibility problems in Next.js and React online stores, in your own code and checked against WCAG 2.2 AA, so every customer can check out.",
+    "I repair website contact forms whose emails never arrive: the sending, the SPF, DKIM and DMARC records, and tests through the live form. For small web agencies.",
   path: "/",
   absoluteTitle: true,
 });
@@ -21,10 +21,11 @@ export default function Home() {
     <>
       <JsonLd data={homeSchema} />
       <Hero />
-      <WhySection />
-      <ServicesBrief />
+      <FaultsSection />
+      <MicrosoftSection />
+      <OfferSection />
       <CaseStudySection />
-      <ProcessStrip />
+      <AccessibilityBrief />
       <CtaBand />
     </>
   );

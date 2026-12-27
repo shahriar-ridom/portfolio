@@ -16,7 +16,7 @@ export async function sendMessage(_prev: ContactState, data: FormData): Promise<
   const values: ContactValues = {
     name: read(data, "name"),
     email: read(data, "email"),
-    store: read(data, "store"),
+    site: read(data, "site"),
     service: read(data, "service"),
     message: read(data, "message"),
   };
@@ -51,10 +51,10 @@ export async function sendMessage(_prev: ContactState, data: FormData): Promise<
         from,
         to,
         reply_to: values.email.trim(),
-        subject: `[Portfolio] Store enquiry from ${values.name.replace(/[\r\n]+/g, " ").trim()}`,
+        subject: `[Portfolio] Website enquiry from ${values.name.replace(/[\r\n]+/g, " ").trim()}`,
         text: [
           `From: ${values.name.trim()} <${values.email.trim()}>`,
-          `Store: ${values.store.trim() || "not given"}`,
+          `Website: ${values.site.trim() || "not given"}`,
           `Interested in: ${serviceOptions.find((o) => o.value === values.service)?.label ?? "Not sure yet"}`,
           "",
           values.message.trim(),

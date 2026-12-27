@@ -1,21 +1,31 @@
 import Link from "next/link";
 import { profile, socials } from "@/data/profile";
-import { bleed, button, eyebrowNight } from "@/lib/ui";
+import { bleed, button } from "@/lib/ui";
 
-export function CtaBand({ headingId = "cta-heading" }: { headingId?: string }) {
+const copy = {
+  email: {
+    heading: "Which form stopped sending?",
+    body: "Send the page address and what's going wrong. I'll reply with questions, or with the price and a date. Please leave passwords out.",
+    action: "Tell me about the form",
+  },
+  accessibility: {
+    heading: "Tell me about your store.",
+    body: "Send the address and what it's built with. I'll reply with questions or a fixed quote, and nothing starts until you say yes.",
+    action: "Get in touch",
+  },
+} as const;
+
+export function CtaBand({ headingId = "cta-heading", service = "email" }: { headingId?: string; service?: keyof typeof copy }) {
+  const { heading, body, action } = copy[service];
   return (
     <section aria-labelledby={headingId} className={`on-night ${bleed} mt-8 bg-night px-5 py-12 text-white sm:px-14 sm:py-20`}>
-      <p className={eyebrowNight}>Next step</p>
-      <h2 id={headingId} className="mt-4 max-w-2xl text-h2 font-semibold leading-[1.1] tracking-tight sm:text-h1">
-        Tell me about your store.
+      <h2 id={headingId} className="max-w-2xl text-balance text-h2 font-semibold leading-[1.1] tracking-tight sm:text-h1">
+        {heading}
       </h2>
-      <p className="mt-4 max-w-xl text-lead leading-relaxed text-night-soft">
-        Send the address and what it&apos;s built with. I&apos;ll reply with questions or a fixed quote, and nothing
-        starts until you say yes.
-      </p>
+      <p className="mt-4 max-w-xl text-lead leading-relaxed text-night-soft">{body}</p>
       <div className="mt-8 flex flex-col items-stretch gap-4 sm:mt-9 sm:flex-row sm:flex-wrap sm:items-center sm:gap-x-8">
         <Link href="/contact" className={button.accent}>
-          Get in touch
+          {action}
         </Link>
         <a
           href={socials.email.href}

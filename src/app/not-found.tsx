@@ -1,14 +1,12 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { eyebrow } from "@/lib/ui";
 
 export const metadata: Metadata = { title: "Page not found" };
 
 export default function NotFound() {
   return (
     <section className="pb-10 pt-20 md:pt-28">
-      <p className={eyebrow}>Error 404</p>
-      <h1 className="mt-3 text-h2-lg font-semibold leading-[1.12] tracking-tight text-ink sm:text-h1">
+      <h1 className="text-h2-lg font-semibold leading-[1.12] tracking-tight text-ink sm:text-h1">
         That page doesn&apos;t exist.
       </h1>
       <p className="mt-4 max-w-md text-body text-ink-soft">
