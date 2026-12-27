@@ -18,7 +18,7 @@ export default async function ProjectsPage() {
     <section aria-labelledby="projects-page-heading" className="pt-8 md:pt-20">
       <JsonLd data={projectsSchema(projects)} />
       <div className="max-w-xl">
-        <h1 id="projects-page-heading" className="text-h2-lg font-semibold leading-[1.1] tracking-[-0.02em] text-ink sm:text-display">
+        <h1 id="projects-page-heading" className="text-balance text-h2-lg font-semibold leading-[1.1] tracking-[-0.02em] text-ink sm:text-display">
           Things I build for myself.
         </h1>
         <p className="mt-5 text-lead leading-relaxed text-ink-soft">

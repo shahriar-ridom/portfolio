@@ -22,7 +22,7 @@ export default function AccessibilityPage() {
   return (
     <article className="max-w-3xl pb-8 pt-8 md:pt-20">
       <JsonLd data={accessibilitySchema} />
-      <h1 className="text-h2-lg font-semibold leading-[1.1] tracking-[-0.02em] text-ink sm:text-display">
+      <h1 className="text-balance text-h2-lg font-semibold leading-[1.1] tracking-[-0.02em] text-ink sm:text-display">
         This site should work for everyone.
       </h1>
       <p className="mt-5 text-lead leading-relaxed text-ink-soft">

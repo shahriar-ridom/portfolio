@@ -12,7 +12,7 @@ import { ExampleCard } from "./example-card";
 import { Prose } from "./prose";
 
 const h2 = "text-h2 font-semibold leading-tight tracking-tight text-ink sm:text-h2";
-const label = "font-mono text-meta uppercase tracking-[0.1em]";
+const label = "text-secondary font-semibold";
 const externalLink =
   "inline-flex items-center gap-1.5 font-semibold text-white underline decoration-white/40 decoration-2 underline-offset-4 hover:decoration-highlight";
 
@@ -108,7 +108,7 @@ export function CaseStudyArticle({ study }: { study: CaseStudy }) {
             {study.fixes.map((f, i) => (
               <li key={i} className="rounded-[20px] border border-line bg-surface p-5 sm:p-6">
                 <div className="flex items-start gap-4">
-                  <span aria-hidden className="grid size-9 shrink-0 place-items-center rounded-full bg-highlight font-mono text-secondary font-semibold text-ink">
+                  <span aria-hidden className="grid size-9 shrink-0 place-items-center rounded-full bg-highlight text-secondary font-semibold tabular-nums text-ink">
                     {i + 1}
                   </span>
                   <div>

@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { formStudy, emailRepair, lostTrace, ownTrace } from "@/data/email-repair";
+import { emailRepair, formStudy, lostTrace, ownTrace } from "@/data/email-repair";
 import { profile } from "@/data/profile";
 import { bleed, button } from "@/lib/ui";
 import { MessageTrace } from "./message-trace";
@@ -12,7 +12,7 @@ export function Hero() {
         <div className="grid gap-6 lg:grid-cols-[1.3fr_1fr] lg:items-end lg:gap-14">
           <h1
             id="hero-heading"
-            className="max-w-[14ch] text-balance text-h2-lg font-semibold tracking-[-0.02em] sm:text-display lg:text-hero"
+            className="text-balance text-h2-lg font-semibold tracking-[-0.02em] sm:text-display lg:text-hero"
           >
             {profile.headline}
           </h1>

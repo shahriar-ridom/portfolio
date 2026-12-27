@@ -4,7 +4,7 @@ import { container } from "@/lib/ui";
 
 /** 44px rows on touch screens (a finger needs the room), tighter where a mouse is the pointer. */
 const link = "inline-flex min-h-11 items-center text-ink-soft underline-offset-4 hover:text-ink hover:underline [@media(pointer:fine)]:min-h-8";
-const heading = "font-mono text-meta font-semibold uppercase tracking-[0.12em] text-ink";
+const heading = "font-semibold text-ink";
 
 export function SiteFooter() {
   return (

@@ -59,7 +59,7 @@ export default function ContactPage() {
     <div className="grid gap-12 pb-4 pt-8 md:pt-20 lg:grid-cols-[0.85fr_1.15fr] lg:gap-20">
       <JsonLd data={contactSchema} />
       <div>
-        <h1 className="text-h2-lg font-semibold leading-[1.1] tracking-[-0.02em] text-ink sm:text-display">
+        <h1 className="text-balance text-h2-lg font-semibold leading-[1.1] tracking-[-0.02em] text-ink sm:text-display">
           Tell me about the website.
         </h1>
         <p className="mt-5 max-w-md text-lead leading-relaxed text-ink-soft">
@@ -79,7 +79,7 @@ export default function ContactPage() {
         <ol className="mt-4 space-y-4">
           {next.map((step, i) => (
             <li key={step} className="flex gap-4">
-              <span aria-hidden className="grid size-8 shrink-0 place-items-center rounded-full bg-highlight font-mono text-secondary font-semibold text-ink">
+              <span aria-hidden className="grid size-8 shrink-0 place-items-center rounded-full bg-highlight text-secondary font-semibold tabular-nums text-ink">
                 {i + 1}
               </span>
               <span className="pt-0.5 leading-relaxed text-ink">{step}</span>

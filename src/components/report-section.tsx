@@ -24,7 +24,6 @@ export function ReportSection() {
         <FindingCard
           finding={errorFinding}
           caption="Example of one finding. Your report lists every issue this way, in priority order."
-          className=""
         />
       </div>
     </section>

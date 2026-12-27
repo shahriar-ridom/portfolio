@@ -39,9 +39,12 @@ const changes = [
 ];
 
 const code = `body: JSON.stringify({
-  from,                          // contact@ridom.dev
-  to,                            // my own inbox
-  reply_to: values.email.trim(), // the visitor
+  // contact@ridom.dev
+  from,
+  // my own inbox
+  to,
+  // the visitor
+  reply_to: values.email.trim(),
   subject,
   text,
 }),`;

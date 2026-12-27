@@ -42,8 +42,8 @@ export const emailRepair = {
   },
 
   microsoft: {
-    heading: "Microsoft's old sign-in starts going off in late January.",
-    lead: "This affects forms that send through Microsoft 365 with a saved password. Microsoft's name for it is Basic authentication for SMTP AUTH.",
+    heading: "Microsoft starts refusing saved passwords in late January.",
+    lead: "This affects forms that send through Microsoft 365 with a saved password. Microsoft calls this sign-in Basic authentication for SMTP AUTH.",
     dates: [
       {
         when: "Late January 2027",

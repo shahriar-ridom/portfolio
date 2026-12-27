@@ -24,7 +24,7 @@ export default async function AboutPage() {
       <JsonLd data={aboutSchema} />
       <div className="grid gap-12 pb-12 pt-8 md:pt-20 lg:grid-cols-[0.8fr_1.2fr] lg:gap-20">
         <header className="lg:sticky lg:top-10 lg:self-start">
-          <h1 className="text-h2-lg font-semibold leading-[1.1] tracking-[-0.02em] text-ink sm:text-display">
+          <h1 className="text-balance text-h2-lg font-semibold leading-[1.1] tracking-[-0.02em] text-ink sm:text-display">
             Hi, I&apos;m {profile.name}.
           </h1>
           <p className="mt-5 text-lead text-ink-soft">

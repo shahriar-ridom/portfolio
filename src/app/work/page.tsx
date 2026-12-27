@@ -22,7 +22,7 @@ export default async function WorkPage() {
       <div className="max-w-2xl">
         <h1
           id="work-page-heading"
-          className="text-h2-lg font-semibold leading-[1.1] tracking-[-0.02em] text-ink sm:text-display"
+          className="text-balance text-h2-lg font-semibold leading-[1.1] tracking-[-0.02em] text-ink sm:text-display"
         >
           Real fixes, in code you can check.
         </h1>
