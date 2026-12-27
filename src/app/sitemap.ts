@@ -7,12 +7,12 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const [projects, caseStudies] = await Promise.all([getProjects(), getCaseStudies()]);
   const latest = projects.reduce((m, p) => (p.updatedAt > m ? p.updatedAt : m), "");
   const lastModified = latest ? new Date(latest) : undefined;
-  const newestStudy = caseStudies.reduce((m, c) => (c.updatedAt > m ? c.updatedAt : m), "");
+  const newestStudy = caseStudies.reduce<string>((m, c) => (c.updatedAt > m ? c.updatedAt : m), formStudy.publishedAt);
   return [
     { url: siteUrl, lastModified, priority: 1 },
     { url: `${siteUrl}/services`, priority: 0.9 },
     { url: `${siteUrl}/services/accessibility`, priority: 0.8 },
-    { url: `${siteUrl}/work`, lastModified: newestStudy ? new Date(newestStudy) : undefined, priority: 0.9 },
+    { url: `${siteUrl}/work`, lastModified: new Date(newestStudy), priority: 0.9 },
     { url: `${siteUrl}${formStudy.path}`, lastModified: new Date(formStudy.publishedAt), priority: 0.8 },
     ...caseStudies.map((c) => ({
       url: `${siteUrl}/work/${c.slug}`,

@@ -10,5 +10,6 @@ export default function FormStudyImage() {
     eyebrow: formStudy.badge,
     title: formStudy.title,
     subtitle: "From no way to send email to a delivered test, with the records and the code.",
+    tags: ["Resend", "SPF, DKIM, DMARC", "Cloudflare DNS", "Next.js"],
   });
 }

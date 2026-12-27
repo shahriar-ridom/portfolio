@@ -21,7 +21,7 @@ export function FaqSection({ heading, items }: { heading: string; items: readonl
                   className="shrink-0 transition-transform duration-150 ease-out group-open:rotate-45"
                 />
               </summary>
-              <p className="max-w-2xl pb-6 leading-relaxed text-ink-soft">{f.a}</p>
+              <p className="max-w-2xl pb-6 pt-2 leading-relaxed text-ink-soft">{f.a}</p>
             </details>
           ))}
         </div>
