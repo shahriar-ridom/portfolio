@@ -93,7 +93,7 @@ export function caseStudyStatusSentence(study: Pick<CaseStudy, "status" | "revie
     case "delivered":
       return `The fixes were handed over to ${study.reviewer} on ${on}.`;
     default:
-      return `The pull request is open and waiting on ${study.reviewer}'s maintainers, so these fixes aren't in their code yet.`;
+      return `The pull request is open and waiting on ${study.reviewer}'s maintainers, so these fixes aren’t in their code yet.`;
   }
 }
 

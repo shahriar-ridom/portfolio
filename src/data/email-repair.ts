@@ -12,46 +12,46 @@ const microsoftSource = {
 export const emailRepair = {
   name: "Contact form email repair",
   description:
-    "I find where a contact form's emails get lost, repair the sending and the domain's mail records, and test the live form before and after. For small web agencies and the sites they look after.",
+    "I find where a contact form’s emails get lost, repair the sending and the domain’s mail records, and test the live form before and after. For small web agencies and the sites they look after.",
 
   faults: {
-    heading: "Where a form's email gets lost.",
+    heading: "Where a form’s email gets lost",
     lead: "The visitor often sees “Message sent” either way, so the site owner may not know that anything is missing.",
     items: [
       {
-        title: "The saved sign-in stops working",
+        title: "The saved sign-\u2060in stops working",
         problem: "The form logs in to a Microsoft 365 mailbox with a stored username and password. Microsoft is switching that method off.",
-        fix: "Move the form to a sending service with its own key, or to Microsoft's newer sign-in if the form supports it.",
+        fix: "Move the form to a sending service with its own key, or to Microsoft’s newer sign-\u2060in if the form supports it.",
       },
       {
         title: "Nothing was ever set up to send",
-        problem: "Unless someone changes it, WordPress asks the web server to send mail. Some servers can't, and others send mail that gets treated as spam.",
+        problem: "Unless someone changes it, WordPress asks the web server to send mail. Some servers can’t, and others send mail that gets treated as spam.",
         fix: "Connect the site to a sending service, on an account that you or your client own.",
       },
       {
-        title: "The domain doesn't list the sender",
-        problem: "Inboxes check a domain's SPF, DKIM and DMARC records. If the sending service is missing from them, the message can be junked or refused.",
+        title: "The domain doesn’t list the sender",
+        problem: "Inboxes check a domain’s SPF, DKIM and DMARC records. If the sending service is missing from them, the message can be junked or refused.",
         fix: "Write down the old records, then add or correct only the ones the form needs.",
       },
       {
         title: "The form signs as the visitor",
-        problem: "Some forms put the visitor's own address in the From line. To the inbox, that looks like a forged message.",
-        fix: "Send from your client's domain and put the visitor in Reply-To, so pressing Reply still works.",
+        problem: "Some forms put the visitor’s own address in the From line. To the inbox, that looks like a forged message.",
+        fix: "Send from your client’s domain and put the visitor in Reply-\u2060To, so pressing Reply still works.",
       },
     ],
   },
 
   microsoft: {
-    heading: "Microsoft starts refusing saved passwords in late January.",
+    heading: "Microsoft starts refusing saved passwords in late January",
     lead: "This affects forms that send through Microsoft 365 with a saved password. Microsoft calls this sign-in Basic authentication for SMTP AUTH.",
     dates: [
       {
         when: "Late January 2027",
-        what: "Microsoft starts turning the old sign-in off by default. It says the rollout will be slow and gradual, so your clients won't all be affected on the same day.",
+        what: "Microsoft starts turning the old sign-in off by default. It says the rollout will be slow and gradual, so your clients won’t all be affected on the same day.",
       },
       {
         when: "31 March 2027",
-        what: "Exemptions end. Until then, a company's Microsoft 365 admin can keep up to 50 mailboxes on the old sign-in.",
+        what: "Exemptions end. Until then, a company’s Microsoft 365 admin can keep up to 50 mailboxes on the old sign-in.",
       },
     ],
     check: {
@@ -62,18 +62,18 @@ export const emailRepair = {
   },
 
   offer: {
-    heading: "What a repair includes.",
+    heading: "What a repair includes",
     lead: "The price is for the whole site, including every form that shares its mail setup. If a site needs something outside this list, I tell you before I start.",
     includes: [
       "A test message through the live form, to find where it stops",
       "The form moved to a sending service or a newer sign-in, on an account you or your client own",
-      "The domain's SPF, DKIM and DMARC records checked and corrected, with the old values written down first",
+      "The domain’s SPF, DKIM and DMARC records checked and corrected, with the old values written down first",
       "New test messages to the inboxes you choose",
       "A one-page record of the cause, the changes and what arrived when",
     ],
     excludes:
-      "Office printers and scanners, moving mailboxes and newsletters aren't included. If the sending service charges a fee, that stays with you or your client.",
-    /** Suggested prices, waiting for Shahriar's yes. The page, the FAQ and the structured data all read them from here. */
+      "Office printers and scanners, moving mailboxes and newsletters aren’t included. If the sending service charges a fee, that stays with you or your client.",
+    /** Prices confirmed by Shahriar on 27 December 2026. The page, the FAQ and the structured data all read them from here. */
     prices: [
       { id: "one", name: "One site", amount: 90, note: "One website and the forms on it." },
       { id: "five", name: "Five sites", amount: 350, note: "For agencies: any five client sites, at $70 each." },
@@ -82,19 +82,19 @@ export const emailRepair = {
   },
 
   process: {
-    heading: "How a repair works.",
+    heading: "How a repair works",
     steps: [
       {
         title: "You send me the page",
-        body: "I need the form's address and what's going wrong. Leave passwords out of the message.",
+        body: "I need the form’s address and what’s going wrong. Leave passwords out of the message.",
       },
       {
         title: "I trace a test message",
-        body: "I send one through the live form and follow it until it stops. You hear the likely cause and what I'd change, and nothing changes until you say yes.",
+        body: "I send one through the live form and follow it until it stops. You hear the likely cause and what I’d change, and nothing changes until you say yes.",
       },
       {
         title: "I make the repair",
-        body: "You give me my own login to the site, and to the domain's DNS if records need changing. Remove it as soon as we're done.",
+        body: "You give me my own login to the site, and to the domain’s DNS if records need changing. Remove it as soon as we’re done.",
       },
       {
         title: "I test again and write it up",
@@ -102,7 +102,7 @@ export const emailRepair = {
       },
     ],
     honesty:
-      "I can't promise that every message will land in the main inbox, because the receiving mail service decides that. I can show you that the form sent it, whether the domain checks passed and where each test landed.",
+      "I can’t promise that every message will land in the main inbox, because the receiving mail service decides that. I can show you that the form sent it, whether the domain checks passed and where each test landed.",
   },
 
   faq: [
@@ -116,11 +116,11 @@ export const emailRepair = {
     },
     {
       q: "What access do you need?",
-      a: "My own login to the website, and to the domain's DNS if a record has to change. Please don't send me anyone else's password. You can remove my access when the work is done.",
+      a: "My own login to the website, and to the domain’s DNS if a record has to change. Please don’t send me anyone else’s password. You can remove my access when the work is done.",
     },
     {
-      q: "Can changing mail records break the company's email?",
-      a: "It can, if it's done carelessly. I write down every existing record first, change only what the form needs and leave the records that bring mail in alone.",
+      q: "Can changing mail records break the company’s email?",
+      a: "It can, if it’s done carelessly. I write down every existing record first, change only what the form needs and leave the records that bring mail in alone.",
     },
     {
       q: "Does my client have to leave Microsoft 365?",
@@ -132,7 +132,7 @@ export const emailRepair = {
     },
     {
       q: "Where are you based?",
-      a: "I'm in Bangladesh (UTC+6). I work by email, so we don't need to be online at the same time.",
+      a: "I’m in Bangladesh (UTC+6). I work by email, so we don’t need to be online at the same time.",
     },
   ],
 } as const;
@@ -153,7 +153,7 @@ export const lostTrace: readonly TraceStop[] = [
   { name: "The form", detail: "The visitor sees “Message sent”.", state: "ok" },
   {
     name: "Mail service",
-    detail: "Microsoft 365 refuses the saved password: “550 5.7.30 Basic authentication is not supported for Client Submission.”",
+    detail: "Microsoft 365 refuses the saved password: “550\u00a05.7.30 Basic authentication is not supported for Client Submission.”",
     state: "stop",
   },
   { name: "Domain check", detail: "Never reached.", state: "missed" },
@@ -191,16 +191,18 @@ export const ownTrace: readonly TraceStop[] = [
 /** The write-up of this site's own form. It's a page in the code, not a database case study, so it says "my own site". */
 export const formStudy = {
   path: "/work/ridom-dev-contact-form",
-  title: "How this site's contact form got its email working",
+  title: "How this site’s contact form got its email working",
   summary:
-    "My own site, not a client's. The form had no way to send email, so I connected a sending service, added three DNS records and followed a test message to the inbox.",
-  badge: "My own site",
-  meta: "Resend, Cloudflare DNS, Next.js",
+    "My own site, not a client’s. The form had no way to send email, so I connected a sending service, added three DNS records and followed a test message to the inbox.",
+  /** The card already carries the badge below, so it skips "My own site, not a client’s." */
+  cardSummary:
+    "The form had no way to send email, so I connected a sending service, added three DNS records and followed a test message to the inbox.",
+  badge: "My own site, not a client’s",
   publishedAt: "2026-12-27",
   testedOn: "15 December 2026",
   record: [
     { term: "Form", body: "ridom.dev/contact" },
-    { term: "Cause", body: "No sending service was connected, so the form couldn't send." },
+    { term: "Cause", body: "No sending service was connected, so the form couldn’t send." },
     { term: "Changed", body: "Connected Resend, added one DKIM record and two sending records, and set the sender to contact@ridom.dev." },
     { term: "Left alone", body: "The records that bring mail in to info@ridom.dev." },
     { term: "Test", body: "Sent 15 December 2026 at 05:17:04 UTC. SPF, DKIM and DMARC passed." },

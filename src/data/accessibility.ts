@@ -12,7 +12,7 @@ export const accessibility = {
   ],
 
   why: {
-    heading: "Shoppers leave when they can't get through checkout.",
+    heading: "Shoppers leave when they can’t get through checkout",
     lead: "A missing label or a pop-up that traps the keyboard can end a sale before it starts. It also carries legal risk.",
     facts: [
       {
@@ -34,8 +34,8 @@ export const accessibility = {
   },
 
   offers: {
-    heading: "Two ways to work together.",
-    lead: "Both cover the pages where people buy: home, category, product, cart and checkout. You get a fixed quote once I've seen your store.",
+    heading: "Two ways to work together",
+    lead: "Both cover the pages where people buy: home, category, product, cart and checkout. You get a fixed quote once I’ve seen your store.",
     items: [
       {
         id: "check",
@@ -43,7 +43,7 @@ export const accessibility = {
         forWho: "For stores with developers who can make the fixes.",
         includes: [
           "Manual testing of your key pages with a keyboard, NVDA and zoom",
-          "An automated axe scan to catch what's quick to find",
+          "An automated axe scan to catch what’s quick to find",
           "A report of each issue: where it is, the WCAG 2.2 rule, who it affects and how to fix it",
           "Issues in priority order, starting with anything that blocks checkout",
         ],
@@ -68,11 +68,11 @@ export const accessibility = {
   },
 
   process: {
-    heading: "How it works.",
+    heading: "How it works",
     steps: [
       {
         title: "You tell me about your store",
-        body: "Send the address, what it's built with and any trouble customers have mentioned. I reply with questions or a fixed quote. Nothing starts until you say yes.",
+        body: "Send the address, what it’s built with and any trouble customers have mentioned. I reply with questions or a fixed quote. Nothing starts until you say yes.",
       },
       {
         title: "I test the pages that make you money",
@@ -90,8 +90,8 @@ export const accessibility = {
   },
 
   report: {
-    heading: "What you get for every issue.",
-    lead: "Not a score. A list your team can act on, one finding at a time. Here's what each finding covers.",
+    heading: "What you get for every issue",
+    lead: "Not a score. A list your team can act on, one finding at a time. Here’s what each finding covers.",
     fields: [
       { term: "Where", body: "The page, the component and the steps to see the problem." },
       { term: "Rule", body: "The WCAG 2.2 success criterion it breaks, and its level." },
@@ -103,32 +103,32 @@ export const accessibility = {
   },
 
   honesty:
-    "I won't promise that my work protects you from a lawsuit, because no developer honestly can. What you get is a store more people can use, and a written record of what was found and fixed.",
+    "I won’t promise that my work protects you from a lawsuit, because no developer honestly can. What you get is a store more people can use, and a written record of what was found and fixed.",
 
   faq: [
     {
       q: "Which stores do you work on?",
-      a: "Online stores built with Next.js or React, including headless Shopify stores with a Next.js or React front end. I don't work on theme-based Shopify, WordPress or Wix sites.",
+      a: "Online stores built with Next.js or React, including headless Shopify stores with a Next.js or React front end. I don’t work on theme-based Shopify, WordPress or Wix sites.",
     },
     {
       q: "What do you need from me?",
-      a: "Your store's address to start. For fixes, access to the code repository, or a copy of it, and ideally a staging site where changes can be tested before they go live.",
+      a: "Your store’s address to start. For fixes, access to the code repository, or a copy of it, and ideally a staging site where changes can be tested before they go live.",
     },
     {
       q: "Will this make my store compliant, or stop a lawsuit?",
-      a: "I test and fix against WCAG 2.2 AA, the newest version of the standard that US settlements and the EU's rules build on. But no developer can honestly promise you won't be sued, and I don't. What I can give you is a store more people can use and a dated record of the work.",
+      a: "I test and fix against WCAG 2.2 AA, the newest version of the standard that US settlements and the EU’s rules build on. But no developer can honestly promise you won’t be sued, and I don’t. What I can give you is a store more people can use and a dated record of the work.",
     },
     {
       q: "Why not just install an accessibility widget?",
-      a: "Overlay widgets sit on top of your store and don't change the code a screen reader reads, so the barriers stay where they are. I fix the code itself.",
+      a: "Overlay widgets sit on top of your store and don’t change the code a screen reader reads, so the barriers stay where they are. I fix the code itself.",
     },
     {
       q: "How much does it cost, and how long does it take?",
-      a: "It depends on how many templates your store has and how many problems they have. After I've looked at your store, you get a fixed quote and a date before any work starts.",
+      a: "It depends on how many templates your store has and how many problems they have. After I’ve looked at your store, you get a fixed quote and a date before any work starts.",
     },
     {
       q: "Where are you based?",
-      a: "I'm in Bangladesh (UTC+6). I work by email and pull requests, so we don't need to be online at the same time.",
+      a: "I’m in Bangladesh (UTC+6). I work by email and pull requests, so we don’t need to be online at the same time.",
     },
   ],
 } as const;

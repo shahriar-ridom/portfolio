@@ -9,6 +9,6 @@ export default function OpenGraphImage() {
   return ogCard({
     eyebrow: "For web agencies",
     title: profile.headline,
-    subtitle: "I repair the sending and the domain's mail records, then test the live form.",
+    subtitle: "I repair the sending and the domain’s mail records, then test the live form.",
   });
 }

@@ -15,7 +15,7 @@ export function SiteHeader() {
       <div className={`${container} flex min-h-16 items-center justify-between gap-4 py-2.5 md:min-h-20`}>
         <Link
           href="/"
-          className="inline-flex min-h-11 items-center gap-2.5 whitespace-nowrap text-title font-semibold tracking-tight text-ink"
+          className="inline-flex min-h-11 items-center gap-2.5 whitespace-nowrap text-title font-semibold text-ink max-[359px]:text-lead"
         >
           <span aria-hidden className="grid size-8 place-items-center rounded-lg bg-ink font-mono text-secondary font-semibold text-highlight">
             SR

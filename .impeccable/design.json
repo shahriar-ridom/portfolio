@@ -1,0 +1,260 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-19T07:04:00.000Z",
+  "title": "Design System: Shahriar Ridom Portfolio",
+  "extensions": {
+    "colorMeta": {
+      "paper": {
+        "role": "neutral",
+        "displayName": "Warm Paper",
+        "canonical": "#fbfaf7",
+        "tonalRamp": ["#24221e", "#403c35", "#5e584e", "#7d766a", "#a39c90", "#c9c4ba", "#e8e5de", "#fbfaf7"]
+      },
+      "surface": {
+        "role": "neutral",
+        "displayName": "Pure Surface",
+        "canonical": "#ffffff",
+        "tonalRamp": ["#262626", "#454545", "#636363", "#828282", "#a6a6a6", "#cccccc", "#ededed", "#ffffff"]
+      },
+      "wash": {
+        "role": "neutral",
+        "displayName": "Paper Wash",
+        "canonical": "#f3f1ec",
+        "tonalRamp": ["#24211b", "#403b31", "#5e5749", "#7d7463", "#a39a89", "#c9c2b4", "#e3dfd7", "#f3f1ec"]
+      },
+      "ink": {
+        "role": "neutral",
+        "displayName": "Deep Ink",
+        "canonical": "#15181d",
+        "tonalRamp": ["#15181d", "#242933", "#38404f", "#4f596e", "#6d778c", "#959eb0", "#c6cbd6", "#eef0f4"]
+      },
+      "ink-soft": {
+        "role": "neutral",
+        "displayName": "Soft Ink",
+        "canonical": "#4a5160",
+        "tonalRamp": ["#1a1d24", "#2e333d", "#4a5160", "#616a7d", "#7e879c", "#a3abc0", "#ccd1de", "#edf0f5"]
+      },
+      "line": {
+        "role": "neutral",
+        "displayName": "Hairline",
+        "canonical": "#e5e2da",
+        "tonalRamp": ["#26241f", "#454139", "#635e53", "#827c6e", "#a6a091", "#c7c2b6", "#e5e2da", "#f5f4f0"]
+      },
+      "line-strong": {
+        "role": "neutral",
+        "displayName": "Strong Hairline",
+        "canonical": "#c9c5bb",
+        "tonalRamp": ["#262420", "#45423a", "#635f54", "#827d70", "#a6a194", "#c9c5bb", "#e3e0d8", "#f4f2ee"]
+      },
+      "control": {
+        "role": "neutral",
+        "displayName": "Control Border",
+        "canonical": "#767b85",
+        "tonalRamp": ["#1d1f24", "#343740", "#4f5460", "#767b85", "#9095a0", "#b2b6bf", "#d6d8de", "#f0f1f4"]
+      },
+      "placeholder": {
+        "role": "neutral",
+        "displayName": "Placeholder Slate",
+        "canonical": "#6b717c",
+        "tonalRamp": ["#1b1d22", "#31353d", "#4c515c", "#6b717c", "#888e99", "#adb2bc", "#d2d5dc", "#eff0f3"]
+      },
+      "highlight": {
+        "role": "primary",
+        "displayName": "Highlighter Yellow",
+        "canonical": "#ffd23f",
+        "tonalRamp": ["#332700", "#5e4900", "#8c6d00", "#bd9400", "#e6b60d", "#ffd23f", "#ffe587", "#fff6cf"]
+      },
+      "highlight-wash": {
+        "role": "primary",
+        "displayName": "Highlighter Wash",
+        "canonical": "#fff4c7",
+        "tonalRamp": ["#332d12", "#594e1f", "#82722e", "#ad9942", "#d4bf63", "#edd98a", "#f7ebc0", "#fff4c7"]
+      },
+      "pass": {
+        "role": "semantic",
+        "displayName": "Pass Green",
+        "canonical": "#0d6b45",
+        "tonalRamp": ["#062417", "#0a422b", "#0d6b45", "#1c875a", "#3fa67a", "#71c4a0", "#aadbc5", "#e5f2eb"]
+      },
+      "pass-wash": {
+        "role": "semantic",
+        "displayName": "Pass Wash",
+        "canonical": "#e5f2eb",
+        "tonalRamp": ["#12241b", "#214231", "#33634b", "#498768", "#6cab8c", "#9ac9b2", "#c8e3d6", "#e5f2eb"]
+      },
+      "fail": {
+        "role": "semantic",
+        "displayName": "Fail Red",
+        "canonical": "#a3271d",
+        "tonalRamp": ["#300a07", "#5c140e", "#851e16", "#a3271d", "#c74d44", "#de7b73", "#efb2ad", "#fbebe8"]
+      },
+      "fail-wash": {
+        "role": "semantic",
+        "displayName": "Fail Wash",
+        "canonical": "#fbebe8",
+        "tonalRamp": ["#2e1915", "#542f28", "#7d483e", "#a86659", "#c98b7f", "#e3b5ac", "#f2d6d0", "#fbebe8"]
+      },
+      "night": {
+        "role": "neutral",
+        "displayName": "Night Band",
+        "canonical": "#15181d",
+        "tonalRamp": ["#15181d", "#242933", "#38404f", "#4f596e", "#6d778c", "#959eb0", "#c6cbd6", "#eef0f4"]
+      },
+      "night-soft": {
+        "role": "neutral",
+        "displayName": "Night Soft",
+        "canonical": "#c3c8d1",
+        "tonalRamp": ["#1e2126", "#363b45", "#515766", "#70778a", "#9298a8", "#b2b8c4", "#c3c8d1", "#edf0f4"]
+      }
+    },
+    "typographyMeta": {
+      "hero": { "displayName": "Hero", "purpose": "Desktop homepage hero headline only." },
+      "display": { "displayName": "Display", "purpose": "Tablet hero and standalone showcase headlines." },
+      "h1": { "displayName": "Page Title (H1)", "purpose": "Primary heading on interior pages and case studies." },
+      "h2": { "displayName": "Section Heading (H2)", "purpose": "Major editorial section titles." },
+      "h3": { "displayName": "Sub-section Heading (H3)", "purpose": "Cards, dialogs, and minor section titles." },
+      "title": { "displayName": "Title", "purpose": "Wordmark, footer headings, and compact card titles." },
+      "lead": { "displayName": "Lead", "purpose": "Hero summaries and section intro copy." },
+      "body": { "displayName": "Body", "purpose": "Default reading text, links, and form inputs." },
+      "secondary": { "displayName": "Secondary", "purpose": "Captions, hints, proofs, and admin controls." },
+      "meta": { "displayName": "Meta (Mono)", "purpose": "Uppercase tracked labels, rule tags, and 12px floor." }
+    },
+    "shadows": [
+      {
+        "name": "offset-highlight-sm",
+        "value": "6px 6px 0 var(--color-highlight)",
+        "purpose": "Mobile signature offset shadow on the contact form panel."
+      },
+      {
+        "name": "offset-highlight-md",
+        "value": "8px 8px 0 var(--color-highlight)",
+        "purpose": "Desktop signature offset shadow on the hero finding card and contact form panel."
+      },
+      {
+        "name": "menu-drop",
+        "value": "0 12px 24px -12px rgba(21,24,29,0.06)",
+        "purpose": "Subtle ground shadow under the expanded mobile disclosure drawer."
+      },
+      {
+        "name": "focus-halo",
+        "value": "0 0 0 7px var(--color-focus)",
+        "purpose": "Two-tone WCAG 2.4.13 focus halo around the 3px ink outline."
+      }
+    ],
+    "motion": [
+      { "name": "ease-out", "value": "cubic-bezier(0.23, 1, 0.32, 1)", "purpose": "Entrances and state arrivals (150–300ms)." },
+      { "name": "ease-in-out", "value": "cubic-bezier(0.77, 0, 0.175, 1)", "purpose": "On-screen movement and state transitions." },
+      { "name": "ease-in", "value": "cubic-bezier(0.7, 0, 0.84, 0)", "purpose": "Exits within the 300ms motion budget." },
+      { "name": "duration-tap", "value": "150ms", "purpose": "Button active scale press feedback." },
+      { "name": "duration-page", "value": "200ms", "purpose": "Subtle page fade-in and status arrivals." },
+      { "name": "duration-rise", "value": "300ms", "purpose": "Hero rise and doodle stroke draw." }
+    ],
+    "breakpoints": [
+      { "name": "sm", "value": "640px" },
+      { "name": "md", "value": "768px" },
+      { "name": "lg", "value": "1024px" },
+      { "name": "wide", "value": "1280px" }
+    ]
+  },
+  "components": [
+    {
+      "name": "Primary Button",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "Main action on light surfaces.",
+      "html": "<button class=\"ds-btn-primary\">Send message</button>",
+      "css": ".ds-btn-primary { display: inline-flex; align-items: center; justify-content: center; min-height: 44px; padding: 10px 24px; border-radius: 9999px; border: none; background: var(--color-ink, #15181d); color: #ffffff; font-family: inherit; font-size: 1rem; font-weight: 600; cursor: pointer; transition: background-color 150ms cubic-bezier(0.16, 1, 0.3, 1), transform 150ms cubic-bezier(0.16, 1, 0.3, 1); } .ds-btn-primary:hover { background: #2c313a; } .ds-btn-primary:active { transform: scale(0.98); } .ds-btn-primary:focus-visible { outline: 3px solid #15181d; outline-offset: 2px; box-shadow: 0 0 0 7px #ffd23f; }"
+    },
+    {
+      "name": "Secondary Button",
+      "kind": "button",
+      "refersTo": "button-secondary",
+      "description": "Outlined action on light surfaces.",
+      "html": "<button class=\"ds-btn-secondary\">See case studies</button>",
+      "css": ".ds-btn-secondary { display: inline-flex; align-items: center; justify-content: center; min-height: 44px; padding: 10px 24px; border-radius: 9999px; border: 1px solid var(--color-ink, #15181d); background: transparent; color: var(--color-ink, #15181d); font-family: inherit; font-size: 1rem; font-weight: 600; cursor: pointer; transition: background-color 150ms cubic-bezier(0.16, 1, 0.3, 1), color 150ms cubic-bezier(0.16, 1, 0.3, 1), transform 150ms cubic-bezier(0.16, 1, 0.3, 1); } .ds-btn-secondary:hover { background: var(--color-ink, #15181d); color: #ffffff; } .ds-btn-secondary:active { transform: scale(0.98); } .ds-btn-secondary:focus-visible { outline: 3px solid #15181d; outline-offset: 2px; box-shadow: 0 0 0 7px #ffd23f; }"
+    },
+    {
+      "name": "Accent Button",
+      "kind": "button",
+      "refersTo": "button-accent",
+      "description": "Single primary CTA on dark night bands.",
+      "html": "<button class=\"ds-btn-accent\">Tell me about your store</button>",
+      "css": ".ds-btn-accent { display: inline-flex; align-items: center; justify-content: center; min-height: 44px; padding: 10px 24px; border-radius: 9999px; border: none; background: var(--color-highlight, #ffd23f); color: var(--color-ink, #15181d); font-family: inherit; font-size: 1rem; font-weight: 600; cursor: pointer; transition: background-color 150ms cubic-bezier(0.16, 1, 0.3, 1), transform 150ms cubic-bezier(0.16, 1, 0.3, 1); } .ds-btn-accent:hover { background: #ffdd66; } .ds-btn-accent:active { transform: scale(0.98); } .ds-btn-accent:focus-visible { outline: 3px solid #ffd23f; outline-offset: 2px; box-shadow: 0 0 0 7px #15181d; }"
+    },
+    {
+      "name": "Text Input",
+      "kind": "input",
+      "refersTo": "input-field",
+      "description": "Accessible form input with AA placeholder and two-tone focus ring.",
+      "html": "<input class=\"ds-input\" type=\"text\" placeholder=\"yourstore.com…\" />",
+      "css": ".ds-input { width: 100%; padding: 12px 16px; border-radius: 16px; border: 1px solid var(--color-control, #767b85); background: var(--color-surface, #ffffff); color: var(--color-ink, #15181d); font-family: inherit; font-size: 1rem; } .ds-input::placeholder { color: var(--color-placeholder, #6b717c); } .ds-input:hover, .ds-input:focus { border-color: var(--color-ink, #15181d); } .ds-input:focus-visible { outline: 3px solid #15181d; outline-offset: 2px; box-shadow: 0 0 0 7px #ffd23f; }"
+    },
+    {
+      "name": "Navigation Link",
+      "kind": "nav",
+      "refersTo": "nav-link",
+      "description": "Desktop header link with highlighter underline for current page.",
+      "html": "<a class=\"ds-nav-link\" aria-current=\"page\" href=\"#\">Case studies</a>",
+      "css": ".ds-nav-link { display: inline-flex; align-items: center; min-height: 44px; padding: 0 14px; border-radius: 9999px; color: var(--color-ink-soft, #4a5160); font-size: 1rem; text-decoration: none; } .ds-nav-link:hover { background: var(--color-wash, #f3f1ec); color: var(--color-ink, #15181d); } .ds-nav-link[aria-current='page'] { font-weight: 600; color: var(--color-ink, #15181d); box-shadow: inset 0 -3px 0 var(--color-highlight, #ffd23f); } .ds-nav-link:focus-visible { outline: 3px solid #15181d; outline-offset: 2px; box-shadow: 0 0 0 7px #ffd23f; }"
+    },
+    {
+      "name": "Section Label",
+      "kind": "chip",
+      "refersTo": "eyebrow",
+      "description": "Audit-report section marker with yellow square and mono text.",
+      "html": "<span class=\"ds-eyebrow\">WCAG 2.2 AA</span>",
+      "css": ".ds-eyebrow { display: inline-flex; align-items: center; gap: 8px; font-family: ui-monospace, Menlo, monospace; font-size: 0.75rem; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase; color: var(--color-ink-soft, #4a5160); } .ds-eyebrow::before { content: ''; width: 10px; height: 10px; border-radius: 2px; background: var(--color-highlight, #ffd23f); display: block; }"
+    },
+    {
+      "name": "Signature Finding Card",
+      "kind": "card",
+      "refersTo": "finding-card",
+      "description": "Hero report card with hard highlighter yellow offset shadow.",
+      "html": "<div class=\"ds-finding\"><div class=\"ds-finding-head\">Missing button label</div><div class=\"ds-diff-fail\">- &lt;button onClick={openCart}&gt;</div><div class=\"ds-diff-pass\">+ &lt;button aria-label=\"Open cart\"&gt;</div></div>",
+      "css": ".ds-finding { background: var(--color-surface, #ffffff); border: 1px solid var(--color-line, #e5e2da); border-radius: 24px; box-shadow: 8px 8px 0 var(--color-highlight, #ffd23f); padding: 20px; color: var(--color-ink, #15181d); font-family: inherit; } .ds-finding-head { font-weight: 600; margin-bottom: 12px; } .ds-diff-fail, .ds-diff-pass { font-family: ui-monospace, Menlo, monospace; font-size: 0.875rem; padding: 6px 10px; border-radius: 8px; margin-top: 6px; } .ds-diff-fail { background: var(--color-fail-wash, #fbebe8); color: var(--color-fail, #a3271d); } .ds-diff-pass { background: var(--color-pass-wash, #e5f2eb); color: var(--color-pass, #0d6b45); }"
+    }
+  ],
+  "narrative": {
+    "northStar": "The Annotated Audit Report",
+    "overview": "This site looks and reads like a well-printed accessibility audit laid on a warm desk: off-white paper, deep charcoal ink, crisp hairline rules, and one unmistakable highlighter yellow reserved for marks that matter. Instead of stock photography or decorative gradients, real code findings, structured before-and-after diffs, and authentic product screenshots carry the visual weight.\n\nDark \"night\" bands anchor the hero and case study headers so the promise and primary action land immediately, while the rest of each page breathes on calm, flat paper surfaces with hairline separation. Every color pair is verified at WCAG 2.2 AA or better (most exceed AAA), focus rings are engineered to stay unmistakable on both light and dark surfaces, and browser chrome (::selection, caret-color, themeColor) follows the exact palette.",
+    "keyCharacteristics": [
+      "Warm paper canvas (#fbfaf7) paired with deep ink (#15181d) and one brand accent (#ffd23f highlighter yellow).",
+      "Real artifacts over stock visuals: inline SVG doodles, diff-style finding cards, and pre-sized WebP product screenshots for Luma.",
+      "High-contrast two-tone focus rings (ink outline + focus yellow halo, inverted on dark bands) with forced-colors fallback.",
+      "Calm flat layout everywhere except the signature hard yellow offset shadow on the hero finding card and contact form panel.",
+      "Self-hosted variable Source Sans 3 with metric-matched fallback and ui-monospace reserved for labels, code, and dates."
+    ],
+    "rules": [
+      {
+        "name": "The Highlighter Rule",
+        "body": "Highlighter yellow (#ffd23f) is only ever a background behind ink text (#15181d), a mark on dark ink (#15181d), a focus halo, or a decorative block—never yellow text on white or paper.",
+        "section": "colors"
+      },
+      {
+        "name": "The Placeholder Contrast Rule",
+        "body": "Never use --color-control (#767b85, 4.25:1) for placeholder or body text; use --color-placeholder (#6b717c, 4.91:1) so form hints remain WCAG AA compliant.",
+        "section": "colors"
+      },
+      {
+        "name": "The Two-Shadow Rule",
+        "body": "Only the hero/contact signature panels (and their OG card counterpart) may wear the hard yellow offset shadow. Every other card, callout, and list stays flat on a 1px hairline border.",
+        "section": "elevation"
+      }
+    ],
+    "dos": [
+      "Do keep every text/background pair at >= 4.5:1 (>= 3:1 only for large text and non-text borders like --color-control).",
+      "Do reuse --color-placeholder (#6b717c) for placeholders and --color-fail (#a3271d) for errors across public and admin UI.",
+      "Do preserve min-h-11 (44px) touch targets on interactive controls, buttons, and footer links on coarse pointers.",
+      "Do keep .on-night on dark bands so :focus-visible and caret-color invert cleanly to highlighter yellow.",
+      "Do wrap profile.fullName and fixed brand tokens in translate=\"no\".",
+      "Do sync icon.svg, themeColor (#fbfaf7), and og.tsx whenever any core palette token changes."
+    ],
+    "donts": [
+      "Don't render #ffd23f (highlighter yellow) as text on #fbfaf7, #ffffff, or #f3f1ec.",
+      "Don't add outline-none to interactive controls or inputs without a high-contrast :focus-visible replacement.",
+      "Don't scatter the hard offset yellow shadow onto secondary cards or grids; keep it for signature hero/contact panels only.",
+      "Don't introduce font sizes below 12px (0.75rem) or literal hex colors outside globals.css tokens.",
+      "Don't add overlay widgets, decorative gradients, or infinite looping animations."
+    ]
+  }
+}

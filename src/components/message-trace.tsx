@@ -13,9 +13,18 @@ const spoken = { ok: "Passed: ", stop: "Stopped here: ", missed: "Not reached: "
  * One message followed from the form to the inbox: a column on phones, a row from 1024px.
  * Icons, dashes and words carry the result, so it never depends on red and green.
  */
-export function MessageTrace({ stops, label }: { stops: readonly TraceStop[]; label: string }) {
+export function MessageTrace({
+  stops,
+  label,
+  compact = false,
+}: {
+  stops: readonly TraceStop[];
+  label: string;
+  /** Smaller details and a wider mail service column from 1024px, so the home page hero fits a laptop screen. */
+  compact?: boolean;
+}) {
   return (
-    <ol aria-label={label} className="grid lg:grid-cols-4">
+    <ol aria-label={label} className={`grid ${compact ? "lg:grid-cols-[1.25fr_1.35fr_1fr_1fr]" : "lg:grid-cols-4"}`}>
       {stops.map((stop, i) => (
         <li key={stop.name} className="relative grid grid-cols-[1.75rem_1fr] gap-x-4 pb-6 last:pb-0 lg:block lg:pb-0 lg:pr-8 lg:last:pr-0">
           {i < stops.length - 1 && (
@@ -31,7 +40,7 @@ export function MessageTrace({ stops, label }: { stops: readonly TraceStop[]; la
             {stop.state === "ok" && <Check size={16} strokeWidth={3} />}
             {stop.state === "stop" && <X size={16} strokeWidth={3} />}
           </span>
-          <div className="min-w-0 lg:mt-3">
+          <div className="min-w-0 lg:mt-2">
             <p className={`flex flex-wrap items-baseline gap-x-2 font-semibold ${stop.state === "missed" ? "text-ink-soft" : "text-ink"}`}>
               <span>
                 <span className="sr-only">{spoken[stop.state]}</span>
@@ -43,7 +52,7 @@ export function MessageTrace({ stops, label }: { stops: readonly TraceStop[]; la
                 </time>
               )}
             </p>
-            <p className={`mt-0.5 text-body [overflow-wrap:anywhere] ${stop.state === "stop" ? "text-fail" : "text-ink-soft"}`}>{stop.detail}</p>
+            <p className={`mt-0.5 text-body ${compact ? "lg:text-secondary" : ""} [overflow-wrap:anywhere] ${stop.state === "stop" ? "text-fail" : "text-ink-soft"}`}>{stop.detail}</p>
           </div>
         </li>
       ))}

@@ -22,9 +22,9 @@ export default async function WorkPage() {
       <div className="max-w-2xl">
         <h1
           id="work-page-heading"
-          className="text-balance text-h2-lg font-semibold leading-[1.1] tracking-[-0.02em] text-ink sm:text-display"
+          className="text-h2-lg font-semibold text-ink sm:text-display"
         >
-          Real fixes, in code you can check.
+          Real fixes, in code you can check
         </h1>
         <p className="mt-5 text-lead leading-relaxed text-ink-soft">
           Each case study shows what was wrong, what I changed and how I tested it, with links to the code so you can
@@ -41,7 +41,7 @@ export default async function WorkPage() {
           </li>
         ))}
       </ul>
-      <p className="mt-12 max-w-2xl leading-relaxed text-ink-soft">
+      <p className="mt-12 max-w-prose leading-relaxed text-ink-soft">
         Have a form or a store with a problem like these?{" "}
         <Link href="/contact" className={textLink}>
           Tell me about it

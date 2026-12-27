@@ -16,7 +16,7 @@ export const cartFinding: Finding = {
   impact: "Blocks checkout",
   where: "Every page, site header",
   rule: "WCAG 4.1.2 Name, Role, Value (Level A)",
-  who: "Screen reader users hear only “button” and can't find their cart.",
+  who: "Screen reader users hear only “button” and can’t find their cart.",
   // Short lines on purpose: the card has to read on a 375px phone without scrolling sideways.
   diff: [
     { kind: "same", text: "<button" },
@@ -35,7 +35,7 @@ export const errorFinding: Finding = {
   impact: "Blocks checkout",
   where: "Checkout, shipping address form",
   rule: "WCAG 3.3.1 Error Identification (Level A)",
-  who: "Customers who can't see red, or use a screen reader, don't learn which field is wrong.",
+  who: "Customers who can’t see red, or use a screen reader, don’t learn which field is wrong.",
   diff: [
     { kind: "del", text: '<input className={err ? "border-red" : ""} />' },
     { kind: "add", text: "<input aria-invalid={!!err} aria-describedby=\"zip-error\" />" },
@@ -78,7 +78,7 @@ export function FindingCard({
           <CircleAlert size={15} strokeWidth={2} aria-hidden />
           {finding.impact}
         </p>
-        <p className="mt-3 text-title font-semibold leading-snug tracking-tight text-ink">{finding.title}</p>
+        <p className="mt-3 text-title font-semibold text-ink">{finding.title}</p>
         <dl className="mt-4 grid grid-cols-[6.5rem_1fr] gap-x-3 gap-y-2 text-secondary sm:grid-cols-[7.5rem_1fr] sm:gap-x-4 sm:text-body">
           <dt className="font-semibold text-ink">Where</dt>
           <dd className="text-ink-soft">{finding.where}</dd>

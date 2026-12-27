@@ -30,7 +30,7 @@ const changes = [
   },
   {
     title: "Sent from the domain, with the visitor in Reply-To",
-    body: "Every message comes from contact@ridom.dev, an address the domain's records cover. The visitor's address goes in Reply-To, so I can answer by pressing Reply.",
+    body: "Every message comes from contact@ridom.dev, an address the domain’s records cover. The visitor’s address goes in Reply-To, so I can answer by pressing Reply.",
   },
   {
     title: "Left incoming mail alone",
@@ -64,8 +64,8 @@ export default function FormStudyPage() {
         </nav>
 
         <header className={`on-night ${bleed} mt-2 bg-night px-5 py-10 text-white sm:mt-4 sm:px-10 sm:py-14`}>
-          <h1 className="max-w-4xl text-balance text-h2-lg font-semibold leading-[1.1] tracking-[-0.02em] sm:text-h1">{formStudy.title}</h1>
-          <p className="mt-5 max-w-3xl text-lead leading-relaxed text-night-soft">{formStudy.summary}</p>
+          <h1 className="max-w-4xl text-h2-lg font-semibold sm:text-h1">{formStudy.title}</h1>
+          <p className="mt-5 max-w-prose text-lead leading-relaxed text-night-soft">{formStudy.summary}</p>
           <p className="mt-6 text-secondary text-night-soft">
             Published <time dateTime={formStudy.publishedAt}>{formatCaseStudyDate(formStudy.publishedAt)}</time>
           </p>
@@ -93,7 +93,7 @@ export default function FormStudyPage() {
           <ol className="mt-6 max-w-4xl divide-y divide-line border-y border-line">
             {changes.map((c) => (
               <li key={c.title} className="grid gap-2 py-6 md:grid-cols-[1fr_1.4fr] md:gap-10">
-                <h3 className="text-title font-semibold tracking-tight text-ink">{c.title}</h3>
+                <h3 className="text-title font-semibold text-ink">{c.title}</h3>
                 <p className="text-ink-soft">{c.body}</p>
               </li>
             ))}
@@ -134,22 +134,22 @@ export default function FormStudyPage() {
 
         <section aria-labelledby="limits" className={sectionClass}>
           <h2 id="limits" className={h2}>
-            What the test doesn&apos;t show
+            What the test doesn’t show
           </h2>
           <ul className="mt-5 max-w-prose list-disc space-y-3 pl-5 text-lead leading-relaxed text-ink-soft marker:text-ink">
-            <li>It was one message to one Gmail inbox. I haven&apos;t tested Outlook or Yahoo yet.</li>
-            <li>Gmail filed it under Promotions, not in the main tab. The sender doesn&apos;t control that.</li>
-            <li>The domain&apos;s DMARC policy only reports failures for now. It doesn&apos;t ask inboxes to reject them.</li>
+            <li>It was one message to one Gmail inbox. I haven’t tested Outlook or Yahoo yet.</li>
+            <li>Gmail filed it under Promotions, not in the main tab. The sender doesn’t control that.</li>
+            <li>The domain’s DMARC policy only reports failures for now. It doesn’t ask inboxes to reject them.</li>
           </ul>
         </section>
 
         <section aria-labelledby="your-client" className={sectionClass}>
           <h2 id="your-client" className={h2}>
-            What this means for a client&apos;s form
+            What this means for a client’s form
           </h2>
           <p className={`${prose} mt-5`}>
             A WordPress site uses a plugin where mine uses a few lines of code. The rest is the same work: a sending
-            service, the domain&apos;s records, the right From and Reply-To addresses, and a test you can follow.{" "}
+            service, the domain’s records, the right From and Reply-To addresses, and a test you can follow.{" "}
             <Link href="/services" className={textLink}>
               See what a repair includes
             </Link>

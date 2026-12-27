@@ -41,9 +41,9 @@ export const eyebrow =
 export const eyebrowNight =
   "inline-flex items-center gap-2 font-mono text-meta font-semibold uppercase tracking-[0.12em] text-night-soft before:block before:size-2.5 before:rounded-[2px] before:bg-highlight before:content-['']";
 
-export const h2 = "text-h2 font-semibold tracking-tight text-ink sm:text-h2-lg";
+export const h2 = "text-h2 font-semibold text-ink sm:text-h2-lg";
 
-export const sectionLead = "mt-4 max-w-2xl text-lead text-ink-soft";
+export const sectionLead = "mt-4 max-w-prose text-lead text-ink-soft";
 
 export const navLinkClass =
   "inline-flex min-h-11 items-center rounded-full px-3.5 text-body text-ink-soft hover:bg-wash hover:text-ink aria-[current=page]:font-semibold aria-[current=page]:text-ink aria-[current=page]:shadow-[inset_0_-3px_0_var(--color-highlight)]";

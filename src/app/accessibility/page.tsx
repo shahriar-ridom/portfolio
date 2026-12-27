@@ -14,16 +14,16 @@ export const metadata: Metadata = pageMetadata({
 /** Update this date, and the lists below, whenever the site is tested again. Only list checks that were really done. */
 const lastReviewed = "December 2026";
 
-const h2 = "text-h3 font-semibold tracking-tight text-ink";
+const h2 = "text-h3 font-semibold text-ink";
 const body = "mt-3 leading-relaxed text-ink-soft";
 const list = "mt-3 list-disc space-y-2 pl-6 leading-relaxed text-ink-soft marker:text-ink-soft";
 
 export default function AccessibilityPage() {
   return (
-    <article className="max-w-3xl pb-8 pt-8 md:pt-20">
+    <article className="max-w-3xl [&_:is(p,li)]:max-w-prose pb-8 pt-8 md:pt-20">
       <JsonLd data={accessibilitySchema} />
-      <h1 className="text-balance text-h2-lg font-semibold leading-[1.1] tracking-[-0.02em] text-ink sm:text-display">
-        This site should work for everyone.
+      <h1 className="text-h2-lg font-semibold text-ink sm:text-display">
+        This site should work for everyone
       </h1>
       <p className="mt-5 text-lead leading-relaxed text-ink-soft">
         Accessibility fixes are one of my two services, so this site is held to the same standard as the stores I work
@@ -43,7 +43,7 @@ export default function AccessibilityPage() {
 
         <section aria-labelledby="built">
           <h2 id="built" className={h2}>
-            How it&apos;s built
+            How it’s built
           </h2>
           <ul className={list}>
             <li>A skip link, clear landmarks and one heading outline on every page.</li>
@@ -58,7 +58,7 @@ export default function AccessibilityPage() {
 
         <section aria-labelledby="tested">
           <h2 id="tested" className={h2}>
-            How it&apos;s tested
+            How it’s tested
           </h2>
           <ul className={list}>
             <li>
@@ -68,10 +68,10 @@ export default function AccessibilityPage() {
             <li>Colour contrast measured with the WCAG formula for every text colour pair.</li>
             <li>A check by hand using only a keyboard.</li>
             <li>A review of the code for headings, landmarks, labels and focus handling.</li>
-            <li>The accessibility rules that come with Next.js&apos;s code checker, run on every change.</li>
+            <li>The accessibility rules that come with Next.js’s code checker, run on every change.</li>
           </ul>
           <p className={body}>
-            Automated tools find only part of the problems, so these checks don&apos;t prove the site is fully
+            Automated tools find only part of the problems, so these checks don’t prove the site is fully
             accessible.
           </p>
         </section>
@@ -81,8 +81,8 @@ export default function AccessibilityPage() {
             Not tested yet
           </h2>
           <p className={body}>
-            I haven&apos;t yet tested this site with a screen reader such as NVDA, or at 400% browser zoom. This page
-            will say so when that&apos;s done.
+            I haven’t yet tested this site with a screen reader such as NVDA, or at 400% browser zoom. This page
+            will say so when that’s done.
           </p>
         </section>
 
@@ -91,8 +91,8 @@ export default function AccessibilityPage() {
             Known limits
           </h2>
           <p className={body}>
-            Project drawings are decorative. Each project&apos;s page describes it in text, so nothing is lost without
-            them. Links to GitHub and LinkedIn lead to sites I don&apos;t control.
+            Project drawings are decorative. Each project’s page describes it in text, so nothing is lost without
+            them. Links to GitHub and LinkedIn lead to sites I don’t control.
           </p>
         </section>
 
@@ -105,7 +105,7 @@ export default function AccessibilityPage() {
             <a className={textLink} href={socials.email.href}>
               {profile.email}
             </a>{" "}
-            with the page and what went wrong, and I&apos;ll fix it.
+            with the page and what went wrong, and I’ll fix it.
           </p>
         </section>
       </div>

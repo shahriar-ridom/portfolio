@@ -41,7 +41,8 @@
   --font-mono: ui-monospace, "SF Mono", "Cascadia Mono", "Segoe UI Mono", Menlo, Consolas, monospace;
 
   /* Type scale. Three text sizes (meta 12, secondary 14, body 16) and a short heading scale.
-     Use these utilities (text-body, text-h2...) instead of one-off rem values. Nothing goes below 12px. */
+     Use these utilities (text-body, text-h2...) instead of one-off rem values. Large headings carry
+     their own tracking and line height, so no tracking-* or leading-* class beside them. Nothing goes below 12px. */
   --text-meta: 0.75rem;
   --text-meta--line-height: 1.4;
   --text-secondary: 0.875rem;
@@ -56,14 +57,19 @@
   --text-h3--line-height: 1.25;
   --text-h2: 2rem;
   --text-h2--line-height: 1.15;
+  --text-h2--letter-spacing: -0.015em;
   --text-h2-lg: 2.5rem;
   --text-h2-lg--line-height: 1.1;
+  --text-h2-lg--letter-spacing: -0.02em;
   --text-h1: 3rem;
   --text-h1--line-height: 1.1;
+  --text-h1--letter-spacing: -0.02em;
   --text-display: 3.5rem;
   --text-display--line-height: 1.1;
+  --text-display--letter-spacing: -0.02em;
   --text-hero: 4rem;
   --text-hero--line-height: 1.1;
+  --text-hero--letter-spacing: -0.02em;
   /* Body copy sits at 1.6; headings and card titles stay between 1.1 and 1.3. */
   --leading-relaxed: 1.6;
   --leading-snug: 1.3;
@@ -89,6 +95,13 @@
     -webkit-font-smoothing: antialiased;
     font-size: 1rem;
     line-height: 1.6;
+  }
+  /* Even heading lines, and no lone last word in running text. */
+  :is(h1, h2, h3, h4, dt, figcaption) {
+    text-wrap: balance;
+  }
+  :is(p, li, dd) {
+    text-wrap: pretty;
   }
   /* Two-tone focus ring: a dark outline inside a yellow halo stays visible on light and dark
      backgrounds alike (meets WCAG 2.4.13 Focus Appearance, not just 2.4.7). */

@@ -15,7 +15,7 @@ export function WhySection() {
       <ul className="mt-8 grid gap-px overflow-hidden rounded-[24px] border border-line bg-line md:mt-12 md:grid-cols-3">
         {why.facts.map((f) => (
           <li key={f.figure} className="flex flex-col bg-surface p-5 sm:p-7">
-            <p className="text-h2-lg font-semibold leading-none tracking-tight text-ink">{f.figure}</p>
+            <p className="text-h2-lg font-semibold leading-none text-ink">{f.figure}</p>
             <p className="mt-3 flex-1 text-ink-soft md:mt-4">{f.body}</p>
             <p className="mt-4 text-secondary text-ink-soft md:mt-5">
               Source:{" "}
@@ -50,7 +50,7 @@ export function ServicesSection() {
                 featured ? "on-night bg-night text-white" : "border border-line bg-surface"
               }`}
             >
-              <h3 id={`offer-${o.id}`} className={`text-h3 font-semibold tracking-tight ${featured ? "text-white" : "text-ink"}`}>
+              <h3 id={`offer-${o.id}`} className={`text-h3 font-semibold ${featured ? "text-white" : "text-ink"}`}>
                 {o.name}
               </h3>
               <p className={`mt-2 text-body ${featured ? "text-night-soft" : "text-ink-soft"}`}>{o.forWho}</p>
@@ -77,7 +77,7 @@ export function ServicesSection() {
           );
         })}
       </ul>
-      <p className="mt-8 max-w-3xl leading-relaxed text-ink-soft">{offers.stores}</p>
+      <p className="mt-8 max-w-prose leading-relaxed text-ink-soft">{offers.stores}</p>
     </section>
   );
 }

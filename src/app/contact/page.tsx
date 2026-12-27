@@ -31,7 +31,7 @@ function EmailPanel() {
       aria-labelledby="email-heading"
       className="rounded-[28px] border border-line bg-surface p-5 shadow-[6px_6px_0_var(--color-highlight)] sm:p-9 sm:shadow-[8px_8px_0_var(--color-highlight)]"
     >
-      <h2 id="email-heading" className="text-h3 font-semibold tracking-tight text-ink">
+      <h2 id="email-heading" className="text-h3 font-semibold text-ink">
         Email me
       </h2>
       <p className="mt-3 leading-relaxed text-ink-soft">
@@ -42,8 +42,8 @@ function EmailPanel() {
         with:
       </p>
       <ul className="mt-4 list-disc space-y-2 pl-5 leading-relaxed text-ink marker:text-ink-soft">
-        <li>the website&apos;s address, and the page the form is on</li>
-        <li>what it&apos;s built with, like WordPress or Next.js</li>
+        <li>the website’s address, and the page the form is on</li>
+        <li>what it’s built with, like WordPress or Next.js</li>
         <li>what goes wrong, and when you first noticed it</li>
       </ul>
       <a className={`${button.primary} mt-8`} href={socials.email.href}>
@@ -59,8 +59,8 @@ export default function ContactPage() {
     <div className="grid gap-12 pb-4 pt-8 md:pt-20 lg:grid-cols-[0.85fr_1.15fr] lg:gap-20">
       <JsonLd data={contactSchema} />
       <div>
-        <h1 className="text-balance text-h2-lg font-semibold leading-[1.1] tracking-[-0.02em] text-ink sm:text-display">
-          Tell me about the website.
+        <h1 className="text-h2-lg font-semibold text-ink sm:text-display">
+          Tell me about the website
         </h1>
         <p className="mt-5 max-w-md text-lead leading-relaxed text-ink-soft">
           {formReady ? (
@@ -75,7 +75,7 @@ export default function ContactPage() {
             "A few lines are enough to start."
           )}
         </p>
-        <h2 className="mt-12 text-title font-semibold tracking-tight text-ink">What happens next</h2>
+        <h2 className="mt-12 text-title font-semibold text-ink">What happens next</h2>
         <ol className="mt-4 space-y-4">
           {next.map((step, i) => (
             <li key={step} className="flex gap-4">

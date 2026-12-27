@@ -45,7 +45,7 @@ export function CopyCommand({ command, label }: { command: string; label: string
         <span className="sr-only"> the {label} install command</span>
       </button>
       <span role="status" className="sr-only">
-        {state === "copied" ? "Command copied." : state === "failed" ? "Couldn't copy. Select the command instead." : ""}
+        {state === "copied" ? "Command copied." : state === "failed" ? "Couldn’t copy. Select the command instead." : ""}
       </span>
     </div>
   );

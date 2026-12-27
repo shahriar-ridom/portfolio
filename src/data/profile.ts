@@ -4,9 +4,9 @@ export const profile = {
   role: "Website email and accessibility fixes",
   email: "info@ridom.dev",
   location: "Bangladesh (UTC+6)",
-  headline: "I fix contact forms whose emails never arrive.",
+  headline: "I fix contact forms whose emails never arrive",
   summary:
-    "For small web agencies. I find where a client's message gets lost, repair the form and the domain's mail records, then send test messages through the live form and write down what arrived.",
+    "For small web agencies. I find where a client’s message gets lost, repair the form and the domain’s mail records, then send test messages through the live form and write down what arrived.",
   siteDescription:
     "Shahriar Ridom repairs website contact forms that stopped delivering email, mainly for small web agencies, and fixes accessibility problems in Next.js and React online stores.",
 } as const;
@@ -15,7 +15,7 @@ export const socials = {
   email: { label: "Email", href: `mailto:${profile.email}` },
   github: { label: "GitHub", href: "https://github.com/shahriar-ridom" },
   linkedin: { label: "LinkedIn", href: "https://www.linkedin.com/in/shahriar-ridom" },
-  source: { label: "This site's source code", href: "https://github.com/shahriar-ridom/portfolio" },
+  source: { label: "This site’s source code", href: "https://github.com/shahriar-ridom/portfolio" },
 } as const;
 
 export const navLinks = [
@@ -26,7 +26,7 @@ export const navLinks = [
 
 export const about = {
   introduction: [
-    "I'm a web developer with two services. I repair contact forms that stopped delivering email, so a small web agency can hand that job over. I also fix accessibility problems in Next.js and React online stores.",
+    "I’m a web developer with two services. I repair contact forms that stopped delivering email, so a small web agency can hand that job over. I also fix accessibility problems in Next.js and React online stores.",
     "Both kinds of fault are easy to miss. A form can say “Message sent” when nobody receives it, and a checkout that works with a mouse can stop someone who uses a keyboard. So I send the message, or put the mouse away, before I call anything done.",
     "Outside client work, I build native Linux tools in Rust and GTK4. They keep me close to how software really behaves: focus, input, memory and speed.",
   ],
@@ -37,7 +37,7 @@ export const about = {
     },
     {
       title: "Fix the cause",
-      body: "I change the setting or component that causes a problem, so it's fixed everywhere it's used.",
+      body: "I change the setting or component that causes a problem, so it’s fixed everywhere it’s used.",
     },
     {
       title: "Show the work",
@@ -45,7 +45,7 @@ export const about = {
     },
     {
       title: "Be honest",
-      body: "I tell you what I found, what I fixed and what still needs work. I don't promise what I can't deliver.",
+      body: "I tell you what I found, what I fixed and what still needs work. I don’t promise what I can’t deliver.",
     },
   ],
   toolbox: [

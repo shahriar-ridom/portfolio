@@ -27,8 +27,8 @@ export default function AccessibilityServicePage() {
       <JsonLd data={accessibilityServiceSchema} />
       <header className="grid items-center gap-10 pb-14 pt-8 md:pb-20 md:pt-20 lg:grid-cols-[1.05fr_0.95fr] lg:gap-14">
         <div>
-          <h1 className="text-balance text-h2-lg font-semibold leading-[1.1] tracking-[-0.02em] text-ink sm:text-display">
-            Your store, usable by every customer.
+          <h1 className="text-h2-lg font-semibold text-ink sm:text-display">
+            Your store, usable by every customer
           </h1>
           <p className="mt-5 max-w-xl text-lead leading-relaxed text-ink-soft">
             I find what stops people who shop with a screen reader, a keyboard or zoom from using your Next.js or React
@@ -57,7 +57,7 @@ export default function AccessibilityServicePage() {
       <ServicesSection />
       <ReportSection />
       <ProcessSection process={accessibility.process} honesty={accessibility.honesty} />
-      <FaqSection heading="Common questions." items={accessibility.faq} />
+      <FaqSection heading="Common questions" items={accessibility.faq} />
       <CtaBand service="accessibility" />
     </>
   );

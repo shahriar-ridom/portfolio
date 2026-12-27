@@ -46,12 +46,12 @@ export type LumaShot = {
 export const lumaShots = {
   list: {
     file: "list",
-    alt: "Luma in dark mode: a project folder in list view, with the sidebar, two tabs, the folder path and, in the title bar, the selected file's name and size.",
+    alt: "Luma in dark mode: a project folder in list view, with the sidebar, two tabs, the folder path and, in the title bar, the selected file’s name and size.",
   },
-  grid: { file: "grid", alt: "Luma's grid view showing a Pictures folder as large thumbnails." },
+  grid: { file: "grid", alt: "Luma’s grid view showing a Pictures folder as large thumbnails." },
   gallery: {
     file: "gallery",
-    alt: "Luma's gallery view: one large picture on top and a filmstrip of the rest of the folder below.",
+    alt: "Luma’s gallery view: one large picture on top and a filmstrip of the rest of the folder below.",
   },
   quickLook: {
     file: "quick-look",
@@ -63,7 +63,7 @@ export const lumaShots = {
   },
   menu: {
     file: "context-menu",
-    alt: "Luma's right-click menu on a file: Open, Open With, Cut, Copy, Paste, Rename, Move to Trash, Compress, Tags, More and Properties. Git badges mark one changed file and one new file.",
+    alt: "Luma’s right-click menu on a file: Open, Open With, Cut, Copy, Paste, Rename, Move to Trash, Compress, Tags, More and Properties. Git badges mark one changed file and one new file.",
   },
   light: { file: "light", alt: "Luma in light mode, showing the same project folder in list view." },
 } as const satisfies Record<string, LumaShot>;
@@ -73,7 +73,7 @@ export const lumaFeatures = [
   {
     id: "views",
     eyebrow: "Browse",
-    title: "Four views, one keystroke apart.",
+    title: "Four views, one keystroke apart",
     body: "Switch between icons, list, columns and gallery without leaving the folder. Thumbnails load in the background, and list columns stay readable in a narrow window.",
     points: [
       { text: "Grid, list, column and gallery views", keys: ["Ctrl", "1–4"] },
@@ -86,7 +86,7 @@ export const lumaFeatures = [
   {
     id: "quick-look",
     eyebrow: "Preview",
-    title: "Quick Look, with Space.",
+    title: "Quick Look, with Space",
     body: "Select a file and press Space for a preview, even of what is inside an archive. Arrow keys step through the folder, Enter opens the file, and Space or Esc closes it.",
     points: [
       { text: "Pictures, video and audio with album art" },
@@ -99,7 +99,7 @@ export const lumaFeatures = [
   {
     id: "convert",
     eyebrow: "Convert",
-    title: "Change a format without opening another app.",
+    title: "Change a format without opening another app",
     body: "Select files and press Ctrl+Shift+Space. A wheel of formats opens around the pointer: press 1 to 8, or pick Customize for size, quality and a file-size limit.",
     points: [
       { text: "Pictures: PNG, JPEG, WebP, AVIF, GIF, TIFF, BMP, ICO and PDF" },
@@ -112,11 +112,11 @@ export const lumaFeatures = [
   {
     id: "settings",
     eyebrow: "Make it yours",
-    title: "Your system's file manager, if you want it.",
-    body: "One switch in Settings makes Luma the folder handler for your desktop. Another lets browsers and editors use Luma's own Open and Save dialog. Turn either off and the old one comes back.",
+    title: "Your system’s file manager, if you want it",
+    body: "One switch in Settings makes Luma the folder handler for your desktop. Another lets browsers and editors use Luma’s own Open and Save dialog. Turn either off and the old one comes back.",
     points: [
       { text: "Light, dark or system theme, with your accent colour" },
-      { text: "Your icon theme, or Luma's own icons" },
+      { text: "Your icon theme, or Luma’s own icons" },
       { text: "Every shortcut can be changed or turned off" },
       { text: "Custom actions and opt-in plugins" },
     ],
@@ -158,7 +158,7 @@ export type DistroRow = {
 export const lumaInstall = {
   command: "curl -fsSL https://raw.githubusercontent.com/shahriar-ridom/luma/main/install.sh | sh",
   script: `${lumaRepo}/blob/main/install.sh`,
-  body: "It picks the package for your distribution, checks it against the release's checksums and installs it. Ubuntu, Debian, Fedora and Arch get their own package; other distributions get the portable tarball or the AppImage, and systems no prebuilt file runs on, such as Alpine, build it from source. Run it again to update.",
+  body: "It picks the package for your distribution, checks it against the release’s checksums and installs it. Ubuntu, Debian, Fedora and Arch get their own package; other distributions get the portable tarball or the AppImage, and systems no prebuilt file runs on, such as Alpine, build it from source. Run it again to update.",
 } as const;
 
 /** Install commands from the README's "Get Luma" table. */
@@ -229,7 +229,7 @@ export const lumaFaq = [
   },
   {
     q: "How does Luma update?",
-    a: "Once a day it checks GitHub for a new release and offers to install it. The download is checked against the release's SHA256SUMS, and your tabs come back after the restart. You can turn the daily check off in Settings.",
+    a: "Once a day it checks GitHub for a new release and offers to install it. The download is checked against the release’s SHA256SUMS, and your tabs come back after the restart. You can turn the daily check off in Settings.",
   },
   {
     q: "Some features say a tool is missing. Why?",

@@ -8,7 +8,7 @@ export function ExampleCard({ example, status, index }: { example: CaseStudyExam
   return (
     <figure className="min-w-0 rounded-[24px] border border-line bg-surface p-5 sm:p-7">
       <p className="text-secondary font-semibold text-ink-soft">Example {index + 1}</p>
-      <h3 className="mt-2 text-title font-semibold leading-snug tracking-tight text-ink">{example.title}</h3>
+      <h3 className="mt-2 text-title font-semibold text-ink">{example.title}</h3>
       <dl className="mt-4 grid gap-x-4 gap-y-2 text-body sm:grid-cols-[7.5rem_1fr]">
         {example.where && (
           <>

@@ -5,7 +5,7 @@ export function Prose({ text, className = "" }: { text: string; className?: stri
   const blocks = parseProse(text);
   if (blocks.length === 0) return null;
   return (
-    <div className={`space-y-4 leading-relaxed text-ink-soft ${className}`}>
+    <div className={`max-w-prose space-y-4 leading-relaxed text-ink-soft ${className}`}>
       {blocks.map((b, i) =>
         b.kind === "p" ? (
           <p key={i}>{b.text}</p>

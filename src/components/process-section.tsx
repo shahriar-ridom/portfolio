@@ -22,7 +22,7 @@ export function ProcessSection({ process, honesty }: { process: Process; honesty
               >
                 {i + 1}
               </span>
-              <h3 className="text-title font-semibold tracking-tight text-ink">
+              <h3 className="text-title font-semibold text-ink">
                 <span className="sr-only">Step {i + 1}: </span>
                 {s.title}
               </h3>

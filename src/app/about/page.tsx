@@ -24,8 +24,8 @@ export default async function AboutPage() {
       <JsonLd data={aboutSchema} />
       <div className="grid gap-12 pb-12 pt-8 md:pt-20 lg:grid-cols-[0.8fr_1.2fr] lg:gap-20">
         <header className="lg:sticky lg:top-10 lg:self-start">
-          <h1 className="text-balance text-h2-lg font-semibold leading-[1.1] tracking-[-0.02em] text-ink sm:text-display">
-            Hi, I&apos;m {profile.name}.
+          <h1 className="text-h2-lg font-semibold text-ink sm:text-display">
+            Hi, I’m {profile.name}
           </h1>
           <p className="mt-5 text-lead text-ink-soft">
             {profile.role}. Based in {profile.location}.
@@ -49,7 +49,7 @@ export default async function AboutPage() {
           </ul>
         </header>
 
-        <div className="max-w-2xl space-y-16">
+        <div className="max-w-prose space-y-16">
           <section aria-label="Introduction" className="space-y-5 text-lead leading-relaxed text-ink">
             {about.introduction.map((p) => (
               <p key={p}>{p}</p>
@@ -57,7 +57,7 @@ export default async function AboutPage() {
           </section>
 
           <section aria-labelledby="approach">
-            <h2 id="approach" className="text-h2 font-semibold tracking-tight text-ink">
+            <h2 id="approach" className="text-h2 font-semibold text-ink">
               How I work
             </h2>
             <dl className="mt-6 grid gap-6 sm:grid-cols-2">
@@ -71,7 +71,7 @@ export default async function AboutPage() {
           </section>
 
           <section aria-labelledby="test-this-site" className="rounded-[24px] border border-line bg-surface p-7 sm:p-8">
-            <h2 id="test-this-site" className="text-h2 font-semibold tracking-tight text-ink">
+            <h2 id="test-this-site" className="text-h2 font-semibold text-ink">
               Test this site before you trust me
             </h2>
             <p className="mt-4 leading-relaxed text-ink-soft">
@@ -93,7 +93,7 @@ export default async function AboutPage() {
           </section>
 
           <section aria-labelledby="toolbox">
-            <h2 id="toolbox" className="text-h2 font-semibold tracking-tight text-ink">
+            <h2 id="toolbox" className="text-h2 font-semibold text-ink">
               Tools I use
             </h2>
             <dl className="mt-6 divide-y divide-line border-y border-line">
@@ -108,7 +108,7 @@ export default async function AboutPage() {
 
           {projects.length > 0 && (
             <section aria-labelledby="side-projects">
-              <h2 id="side-projects" className="text-h2 font-semibold tracking-tight text-ink">
+              <h2 id="side-projects" className="text-h2 font-semibold text-ink">
                 Side projects
               </h2>
               <p className="mt-2 leading-relaxed text-ink-soft">Software I build outside client work, mostly native Linux tools.</p>

@@ -7,7 +7,7 @@ export const contentType = "image/png";
 export default function AccessibilityServiceImage() {
   return ogCard({
     eyebrow: "Accessibility fixes",
-    title: "Your store, usable by every customer.",
+    title: "Your store, usable by every customer",
     subtitle: "I find and fix accessibility problems in Next.js and React online stores, in your own code.",
     tags: accessibilityTags,
   });

@@ -12,7 +12,7 @@ export async function CaseStudySection() {
       <div className="flex flex-wrap items-end justify-between gap-6">
         <div>
           <h2 id="case-studies-heading" className={h2}>
-            Work you can check.
+            Work you can check
           </h2>
           <p className={sectionLead}>
             Each one shows what was wrong, what I changed and the code behind it.
@@ -22,7 +22,7 @@ export async function CaseStudySection() {
           See all case studies
         </Link>
       </div>
-      <ul className={`mt-10 grid gap-6 ${studies.length > 0 ? "lg:grid-cols-2" : "lg:max-w-3xl"}`}>
+      <ul className={`mt-8 grid gap-6 md:mt-12 ${studies.length > 0 ? "lg:grid-cols-2" : "lg:max-w-3xl"}`}>
         <li>
           <FormStudyCard />
         </li>

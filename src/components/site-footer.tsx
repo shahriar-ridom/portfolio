@@ -66,7 +66,7 @@ export function SiteFooter() {
               </li>
               <li>
                 <a className={link} href={socials.source.href} target="_blank" rel="noreferrer">
-                  This site&apos;s code<span className="sr-only"> (opens in a new tab)</span>
+                  This site’s code<span className="sr-only"> (opens in a new tab)</span>
                 </a>
               </li>
             </ul>

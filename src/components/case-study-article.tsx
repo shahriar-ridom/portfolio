@@ -11,7 +11,7 @@ import { CaseStudyStatus } from "./case-study-status";
 import { ExampleCard } from "./example-card";
 import { Prose } from "./prose";
 
-const h2 = "text-h2 font-semibold leading-tight tracking-tight text-ink sm:text-h2";
+const h2 = "text-h2 font-semibold text-ink";
 const label = "text-secondary font-semibold";
 const externalLink =
   "inline-flex items-center gap-1.5 font-semibold text-white underline decoration-white/40 decoration-2 underline-offset-4 hover:decoration-highlight";
@@ -49,10 +49,10 @@ export function CaseStudyArticle({ study }: { study: CaseStudy }) {
 
       <header className={`on-night ${bleed} mt-2 bg-night px-5 py-10 text-white sm:mt-4 sm:px-10 sm:py-14`}>
         <CaseStudyStatus study={study} onNight />
-        <h1 className="mt-5 max-w-4xl text-h2-lg font-semibold leading-[1.1] tracking-[-0.02em] sm:text-h1">
+        <h1 className="mt-5 max-w-4xl text-h2-lg font-semibold sm:text-h1">
           {study.title}
         </h1>
-        <p className="mt-5 max-w-3xl text-lead leading-relaxed text-night-soft">{study.summary}</p>
+        <p className="mt-5 max-w-prose text-lead leading-relaxed text-night-soft">{study.summary}</p>
         {study.links.length > 0 && (
           <div className="mt-8 border-t border-white/15 pt-6">
             <p className={`${label} text-night-soft`}>Check the work</p>
@@ -112,7 +112,7 @@ export function CaseStudyArticle({ study }: { study: CaseStudy }) {
                     {i + 1}
                   </span>
                   <div>
-                    <h3 className="text-lead font-semibold leading-snug tracking-tight text-ink">
+                    <h3 className="text-lead font-semibold leading-snug text-ink">
                       <span className="sr-only">{i + 1}. </span>
                       {f.title}
                     </h3>
@@ -141,7 +141,7 @@ export function CaseStudyArticle({ study }: { study: CaseStudy }) {
 
       {study.examples.length > 0 && (
         <Section id="examples" title="Before and after" wide>
-          <p className="max-w-3xl leading-relaxed text-ink-soft">
+          <p className="max-w-prose leading-relaxed text-ink-soft">
             {study.examples.length === 1 ? "One of the fixes" : `${study.examples.length} of the fixes`}, as they appear in
             the code. Lines are shortened to the part that changed.
           </p>
@@ -169,7 +169,7 @@ export function CaseStudyArticle({ study }: { study: CaseStudy }) {
       )}
 
       {study.notChanged && (
-        <Section id="not-changed" title="What I didn't change, and why">
+        <Section id="not-changed" title="What I didn’t change, and why">
           <Prose text={study.notChanged} />
         </Section>
       )}

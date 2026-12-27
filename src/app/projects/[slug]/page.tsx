@@ -45,11 +45,11 @@ export default async function ProjectPage({ params }: PageProps<"/projects/[slug
       <div className="mt-8 grid items-center gap-10 md:grid-cols-2 md:gap-14">
         <div className="max-w-md">
           <StatusBadge status={project.status} />
-          <h1 className="mt-4 text-h2-lg font-semibold leading-[1.1] tracking-tight text-ink sm:text-h1">
+          <h1 className="mt-4 text-h2-lg font-semibold text-ink sm:text-h1">
             {project.name}
           </h1>
           <p className="mt-4 text-body leading-relaxed text-ink-soft">{project.description}</p>
-          <ul className="mt-5 flex flex-wrap gap-x-3 gap-y-1 text-sm text-ink-soft" aria-label="Technologies">
+          <ul className="mt-5 flex flex-wrap gap-x-3 gap-y-1 text-secondary text-ink-soft" aria-label="Technologies">
             {project.tech.map((t, i) => (
               <li key={`${t}-${i}`} className="flex items-center gap-3">
                 {t}

@@ -90,7 +90,7 @@ describe("status wording", () => {
     const study = { reviewer: "Saleor", status: "under-review" as const, statusDate: "2026-12-12" };
     expect(caseStudyStatusLabel(study)).toBe("Under review by Saleor");
     expect(caseStudyFixStatus(study)).not.toMatch(/merged into/i);
-    expect(caseStudyStatusSentence(study)).toMatch(/aren't in their code yet/);
+    expect(caseStudyStatusSentence(study)).toMatch(/aren’t in their code yet/);
   });
 
   it("covers every status", () => {

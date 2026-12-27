@@ -6,8 +6,8 @@ export const metadata: Metadata = { title: "Page not found" };
 export default function NotFound() {
   return (
     <section className="pb-10 pt-20 md:pt-28">
-      <h1 className="text-h2-lg font-semibold leading-[1.12] tracking-tight text-ink sm:text-h1">
-        That page doesn&apos;t exist.
+      <h1 className="text-h2-lg font-semibold text-ink sm:text-h1">
+        That page doesn’t exist
       </h1>
       <p className="mt-4 max-w-md text-body text-ink-soft">
         It may have moved or never existed. Try one of these instead.

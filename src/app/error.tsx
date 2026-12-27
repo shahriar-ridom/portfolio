@@ -3,10 +3,10 @@
 export default function Error({ retry }: { error: Error & { digest?: string }; retry: () => void }) {
   return (
     <section className="pb-10 pt-20 md:pt-28">
-      <h1 className="text-h2-lg font-semibold leading-[1.12] tracking-tight text-ink sm:text-h1">
-        Something went wrong.
+      <h1 className="text-h2-lg font-semibold text-ink sm:text-h1">
+        Something went wrong
       </h1>
-      <p className="mt-4 max-w-md text-body text-ink-soft">The page couldn&apos;t load. Try again in a moment.</p>
+      <p className="mt-4 max-w-md text-body text-ink-soft">The page couldn’t load. Try again in a moment.</p>
       <button
         type="button"
         onClick={() => retry()}

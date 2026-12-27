@@ -137,7 +137,7 @@ export default async function LumaPage() {
             />
             <p className={eyebrow}>File manager for Linux</p>
           </div>
-          <h1 className="animate-slide mt-6 text-h1 font-semibold leading-[1.1] tracking-[-0.02em] text-ink sm:text-display lg:text-hero">
+          <h1 className="animate-slide mt-6 text-h1 font-semibold text-ink sm:text-display lg:text-hero">
             Luma
           </h1>
           <p
@@ -179,7 +179,7 @@ export default async function LumaPage() {
       <section aria-labelledby="why-heading" className="pt-16 md:pt-24">
         <p className={eyebrow}>Why Luma</p>
         <h2 id="why-heading" className={`${h2} mt-3 max-w-[22ch]`}>
-          Finder&apos;s polish, Dolphin&apos;s power.
+          Finder’s polish, Dolphin’s power
         </h2>
         <ul className="mt-8 grid gap-px overflow-hidden rounded-[24px] border border-line bg-line sm:grid-cols-2 lg:grid-cols-4">
           {lumaWhy.map((w) => (
@@ -195,7 +195,7 @@ export default async function LumaPage() {
       <section aria-labelledby="features-heading" className="pt-16 md:pt-24">
         <p className={eyebrow}>Features</p>
         <h2 id="features-heading" className={`${h2} mt-3`}>
-          What Luma does.
+          What Luma does
         </h2>
         <div className="mt-4">
           {lumaFeatures.map((f, i) => (
@@ -239,7 +239,7 @@ export default async function LumaPage() {
       <section aria-labelledby="more-heading" className="border-t border-line pt-16 md:pt-24">
         <p className={eyebrow}>And more</p>
         <h2 id="more-heading" className={`${h2} mt-3`}>
-          The rest of the toolbox.
+          The rest of the toolbox
         </h2>
         <p className={sectionLead}>Tools you would usually install separately, in the same window.</p>
         <div className="mt-8 grid gap-8 md:grid-cols-2 md:gap-6">
@@ -268,8 +268,8 @@ export default async function LumaPage() {
       {/* Safety: the promises that matter most for a file manager. */}
       <section aria-labelledby="safety-heading" className={`on-night ${bleed} mt-16 bg-night px-5 py-12 text-white sm:px-10 sm:py-14 md:mt-24 lg:px-14 lg:py-16`}>
         <p className={eyebrowNight}>Safety</p>
-        <h2 id="safety-heading" className="mt-4 max-w-[20ch] text-h2 font-semibold leading-[1.15] tracking-tight sm:text-h2-lg">
-          Careful with your files.
+        <h2 id="safety-heading" className="mt-4 max-w-[20ch] text-h2 font-semibold sm:text-h2-lg">
+          Careful with your files
         </h2>
         <ul className="mt-8 grid gap-x-10 gap-y-8 sm:grid-cols-2">
           {lumaSafety.map((s) => (
@@ -288,7 +288,7 @@ export default async function LumaPage() {
       <section id="download" aria-labelledby="download-heading" className="scroll-mt-24 pt-16 md:pt-24">
         <p className={eyebrow}>Download</p>
         <h2 id="download-heading" className={`${h2} mt-3`}>
-          Get Luma.
+          Get Luma
         </h2>
         <p className={sectionLead}>Paste one command into a terminal, or download a package yourself.</p>
         <div className="mt-8 rounded-[24px] border border-line bg-surface p-5 sm:p-6">
@@ -369,7 +369,7 @@ export default async function LumaPage() {
           <div>
             <p className={eyebrow}>Keyboard</p>
             <h2 id="shortcuts-heading" className={`${h2} mt-3`}>
-              Shortcuts worth learning.
+              Shortcuts worth learning
             </h2>
             <p className={sectionLead}>
               Every shortcut can be changed in Settings.{" "}
@@ -422,7 +422,7 @@ export default async function LumaPage() {
           <div>
             <p className={eyebrow}>FAQ</p>
             <h2 id="faq-heading" className={`${h2} mt-3`}>
-              Before you install.
+              Before you install
             </h2>
           </div>
           <div className="divide-y divide-line border-y border-line">
@@ -437,7 +437,7 @@ export default async function LumaPage() {
                     className="shrink-0 transition-transform duration-150 ease-out group-open:rotate-45"
                   />
                 </summary>
-                <p className="max-w-2xl pb-6 leading-relaxed text-ink-soft">{f.a}</p>
+                <p className="max-w-prose pb-6 leading-relaxed text-ink-soft">{f.a}</p>
               </details>
             ))}
           </div>
@@ -447,11 +447,11 @@ export default async function LumaPage() {
       {/* Closing call to action: the same download action as the hero. */}
       <section aria-labelledby="cta-heading" className={`on-night ${bleed} mt-16 bg-night px-5 py-12 text-white sm:px-14 sm:py-20 md:mt-24`}>
         <p className={eyebrowNight}>Try it</p>
-        <h2 id="cta-heading" className="mt-4 max-w-2xl text-h2 font-semibold leading-[1.1] tracking-tight sm:text-h1">
-          A file manager that stays out of your way.
+        <h2 id="cta-heading" className="mt-4 max-w-2xl text-h2 font-semibold sm:text-h1">
+          A file manager that stays out of your way
         </h2>
         <p className="mt-4 max-w-xl text-lead leading-relaxed text-night-soft">
-          Luma is free, and it&apos;s my own side project. Bug reports and ideas are welcome on GitHub.
+          Luma is free, and it’s my own side project. Bug reports and ideas are welcome on GitHub.
         </p>
         <div className="mt-8 flex flex-col items-stretch gap-4 sm:mt-9 sm:flex-row sm:flex-wrap sm:items-center sm:gap-x-8">
           <a href="#download" className={button.accent}>
@@ -469,7 +469,7 @@ export default async function LumaPage() {
           </a>
         </div>
         <p className="mt-8 text-secondary text-night-soft">
-          How it&apos;s built:{" "}
+          How it’s built:{" "}
           <Link
             href="/projects/luma"
             className="font-semibold text-white underline decoration-white/50 underline-offset-4 hover:decoration-highlight"

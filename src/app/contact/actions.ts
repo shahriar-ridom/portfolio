@@ -23,7 +23,7 @@ export async function sendMessage(_prev: ContactState, data: FormData): Promise<
 
   // 5 messages per hour per visitor keeps the Resend quota safe from scripted spam.
   if (hit(`contact:${await clientIp()}`, 5, 60 * 60 * 1000) > 0) {
-    return { status: "error", message: "You've sent a few messages already. Please try again later.", values };
+    return { status: "error", message: "You’ve sent a few messages already. Please try again later.", values };
   }
 
   const errors = validateContact(values);
@@ -38,7 +38,7 @@ export async function sendMessage(_prev: ContactState, data: FormData): Promise<
   if (!apiKey || !from) {
     return {
       status: "unavailable",
-      message: `The contact form isn't connected to an email service yet, so your message was not sent. Email ${profile.email} directly instead.`,
+      message: `The contact form isn’t connected to an email service yet, so your message was not sent. Email ${profile.email} directly instead.`,
       values,
     };
   }
@@ -65,7 +65,7 @@ export async function sendMessage(_prev: ContactState, data: FormData): Promise<
       console.error("Contact form: Resend responded", res.status, await res.text());
       return {
         status: "error",
-        message: `Your message couldn't be sent. Try again, or email ${profile.email} directly.`,
+        message: `Your message couldn’t be sent. Try again, or email ${profile.email} directly.`,
         values,
       };
     }
@@ -73,10 +73,10 @@ export async function sendMessage(_prev: ContactState, data: FormData): Promise<
     console.error("Contact form: request failed", err);
     return {
       status: "error",
-      message: `Couldn't reach the email service. Try again, or email ${profile.email} directly.`,
+      message: `Couldn’t reach the email service. Try again, or email ${profile.email} directly.`,
       values,
     };
   }
 
-  return { status: "success", message: "Thanks. Your message is on its way and I'll reply soon." };
+  return { status: "success", message: "Thanks. Your message is on its way and I’ll reply soon." };
 }
